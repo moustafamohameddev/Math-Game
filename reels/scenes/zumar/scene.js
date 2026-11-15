@@ -71,10 +71,14 @@
     const im = g.getImageData(0, 0, W, H); for (let i = 0; i < im.data.length; i += 4) { const n = (r() - 0.5) * 16; im.data[i] += n; im.data[i + 1] += n; im.data[i + 2] += n; } g.putImageData(im, 0, 0);
     g.strokeStyle = 'rgba(90,80,60,.35)'; g.lineWidth = 1; for (let i = 0; i < 260; i++) { const x = r() * W, y = r() * H, a = r() * 6.28, l = 2 + r() * 9; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l, y + Math.sin(a + 1) * l, x + Math.cos(a) * l * 2, y + Math.sin(a) * l * 2); g.stroke(); }
 
-    const bas = html('div', { class: 'basmala', text: 'سُورَةُ ٱلزُّمَرِ' }, stage);
-    const hd = html('div', { class: 'handle', text: '' }, stage); // no handle: published without a logo
-    const els = ITEMS.map(([id, x, y, t0, dur, kind, idle], i) => { const el = html('div', { class: 'el', html: ART[id] }, stage); el.style.left = x + 'px'; el.style.top = y + 'px'; return { el, t0, dur, kind, idle, ph: i * 1.7 }; });
-    const vs = VERSES.map(([txt, right, y, px, ts]) => { const el = html('div', { class: 'verse', text: txt }, stage); el.style.right = W - right + 'px'; el.style.top = y + 'px'; el.style.fontSize = px + 'px'; return { el, ts }; });
+    // Everything sits inside the area that stays clear of the platform UI on Reels / Shorts / Facebook
+    // (top bar, caption and buttons at the bottom, action column on the right).
+    const safe = html('div', {}, stage);
+    Object.assign(safe.style, { position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', transformOrigin: '0 0', transform: 'translate(40px,104px) scale(0.8)' });
+    const bas = html('div', { class: 'basmala', text: 'سُورَةُ ٱلزُّمَرِ' }, safe);
+    const hd = html('div', { class: 'handle', text: '' }, safe); // no handle: published without a logo
+    const els = ITEMS.map(([id, x, y, t0, dur, kind, idle], i) => { const el = html('div', { class: 'el', html: ART[id] }, safe); el.style.left = x + 'px'; el.style.top = y + 'px'; return { el, t0, dur, kind, idle, ph: i * 1.7 }; });
+    const vs = VERSES.map(([txt, right, y, px, ts]) => { const el = html('div', { class: 'verse', text: txt }, safe); el.style.right = W - right + 'px'; el.style.top = y + 'px'; el.style.fontSize = px + 'px'; return { el, ts }; });
 
     return {
       render(t) {
