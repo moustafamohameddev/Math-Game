@@ -116,7 +116,7 @@ body{background:#d9d4c7;font-family:'Tajawal',sans-serif;color:var(--ink);
 .duo .card{padding:28px 32px}
 [data-slide="6"] .list{gap:28px}
 [data-slide="6"] .card{padding:34px 30px}
-.duo .verse{font-size:40px}
+.duo .verse{font-size:38px;line-height:2.4}
 
 /* ===== CTA ===== */
 .challenge{background:var(--ink);color:#fff;border-radius:40px;padding:32px 44px;margin-top:0}
@@ -131,56 +131,85 @@ body{background:#d9d4c7;font-family:'Tajawal',sans-serif;color:var(--ink);
 .act small{display:block;font:500 26px 'Tajawal';color:var(--muted)}
 .act.main{background:var(--gold);border-color:var(--gold);color:#fff}
 .act.main small{color:#fff3d6}
+
+/* ===== v2: retention ===== */
+.prog{position:absolute;top:46px;inset-inline:100px;display:flex;gap:10px;z-index:2}
+.prog i{flex:1;height:7px;border-radius:6px;background:#ECE5D4}
+.prog i.on{background:var(--gold)}
+.peek{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:150px;background:var(--gold);
+  border-radius:0 80px 80px 0;display:grid;place-items:center;color:#fff;z-index:3;box-shadow:0 8px 24px rgba(168,129,47,.35)}
+.peek svg{width:30px;height:30px}
+.cover .tag{margin-top:44px}
+.cover .hook{font-size:120px;margin-top:24px}
+.cover-quiz{margin-top:46px;background:#fff;border:3px solid var(--line);border-radius:40px;padding:26px 34px 34px;box-shadow:0 24px 60px rgba(80,60,20,.10);position:relative}
+.cq-ref{position:absolute;top:-22px;right:40px;background:var(--gold);color:#fff;font:800 26px 'Tajawal';padding:6px 22px;border-radius:30px}
+.cq-verse{font-family:'Amiri Quran','Amiri',serif;font-size:54px;line-height:2.2;text-align:center}
+.cq-vs{margin:14px 0 0;gap:26px}
+.cq-vs .pill{font-size:60px;padding:0 34px 16px;display:flex;align-items:center;gap:18px}
+.lt{font:900 30px 'Tajawal';width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin-top:18px}
+.reveal{display:flex;align-items:center;gap:30px;border-radius:32px;padding:10px 36px 24px}
+.reveal .q{font-size:64px}
+.reveal.ok{background:var(--green-bg);border:3px solid #BFE3C9}
+.reveal.bad{background:#fff;border:3px dashed #E8B4AE;margin-top:18px}
+.rv-badge{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:900 36px 'Tajawal';color:#fff;margin-top:16px;flex-shrink:0}
+.ok .rv-badge{background:var(--green)} .bad .rv-badge{background:var(--red)}
+.hl-ok{background:#BFE3C9;border-radius:14px;padding:0 12px}
+.hl-bad{background:var(--red-soft);border-radius:14px;padding:0 12px}
+.twist{margin-top:44px;background:#FFF7F5;border:3px solid #F1D3CE;border-radius:36px;padding:28px 34px 32px}
+.tw-title{font:900 46px 'Tajawal';color:var(--red)}
+.twist p{font:500 34px/1.6 'Tajawal';color:#3a3a3a;margin-top:8px}
+.loop{margin-top:56px;font:700 44px/1.55 'Tajawal';text-align:center;color:#2a2a2a}
+.loop b{color:var(--gold)}
 </style>
 </head>
 <body>
 
-<!-- ============ SLIDE 1 — HOOK ============ -->
+<!-- ============ SLIDE 1 — HOOK (quiz on the cover) ============ -->
 <section class="slide cover" data-slide="1">
   <div class="head">
     <div class="avatar">م</div>
-    <div>
-      <div class="name"><span class="acc-name">مصطفى محمد</span>
-      </div>
-      <div class="handle">@moustafamohamed.official</div>
-    </div>
+    <div><div class="name"><span class="acc-name">مصطفى محمد</span></div><div class="handle">@moustafamohamed.official</div></div>
     <div class="counter">1 / 7</div>
   </div>
+  <div class="tag">⏱️ اختبار 3 ثوانٍ للحُفّاظ</div>
+  <h1 class="hook">حتى المُتقِن<br><em>يتلعثم</em> هنا!</h1>
 
-  <div class="tag">🔑 مفاتيح المتشابهات · الحلقة 1</div>
-  <h1 class="hook">كلمة واحدة<br><em>تُسقط</em> أغلب الحُفّاظ</h1>
-
-  <div class="vs">
-    <div class="pill a">دَارِهِمْ</div>
-    <div class="or">أم</div>
-    <div class="pill b">دِيَارِهِمْ</div>
+  <div class="cover-quiz">
+    <div class="cq-ref">الأعراف · 78</div>
+    <div class="cq-verse">فَأَخَذَتْهُمُ ٱلرَّجْفَةُ <span class="nw">فَأَصْبَحُوا۟ فِى <span class="blank">؟</span> جَٰثِمِينَ</span></div>
+    <div class="vs cq-vs">
+      <div class="pill a"><span class="lt">أ</span>دَارِهِمْ</div>
+      <div class="pill b"><span class="lt">ب</span>دِيَارِهِمْ</div>
+    </div>
   </div>
-  <p class="sub">5 مواضع في القرآن… و<span>حرف واحد</span> يحسمها للأبد</p>
-  <div class="save-hint">🔖 احفظ المنشور قبل ما يضيع منك</div>
+  <p class="sub" style="margin-top:40px">الإجابة + <span>قاعدة بحرف واحد</span> تحسمها للأبد</p>
 
-  <div class="foot"><span>مُتشابهات القرآن بطريقة سهلة</span><span class="swipe">اسحب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+  <div class="foot"><span>✍️ جاوب في التعليقات <b>أ</b> أو <b>ب</b> قبل ما تسحب</span><span class="swipe">الإجابة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
 </section>
 
-<!-- ============ SLIDE 2 — QUIZ ============ -->
+<!-- ============ SLIDE 2 — REVEAL + OPEN LOOP ============ -->
 <section class="slide" data-slide="2">
   <div class="head">
     <div class="avatar">م</div>
     <div><div class="name"><span class="acc-name">مصطفى محمد</span></div><div class="handle">@moustafamohamed.official</div></div>
     <div class="counter">2 / 7</div>
   </div>
-  <div class="title-row"><div class="kicker">اختبر نفسك أولاً 🧠</div><div class="q big-q" style="color:var(--muted);font-size:40px">الأعراف · 78</div></div>
+  <div class="title-row"><div class="kicker">الإجابة الصحيحة ✅</div></div>
 
-  <div class="quiz-verse">فَأَخَذَتْهُمُ ٱلرَّجْفَةُ <span class="nw">فَأَصْبَحُوا۟ فِى <span class="blank">؟</span> جَٰثِمِينَ</span></div>
-
-  <div class="opts">
-    <div class="opt"><div class="l">أ</div><div class="q">دَارِهِمْ</div></div>
-    <div class="opt"><div class="l">ب</div><div class="q">دِيَارِهِمْ</div></div>
+  <div class="reveal ok">
+    <div class="rv-badge">أ</div>
+    <div class="q">فِى <span class="hl-ok">دَارِهِمْ</span> جَٰثِمِينَ</div>
   </div>
 
-  <div class="timer">⏱️ جاوب في سرّك خلال 3 ثوانٍ… ثم اسحب</div>
-  <p class="note" style="text-align:center">لو تردّدت ولو لحظة — هذا المنشور لك 👇</p>
+  <div class="twist">
+    <div class="tw-title">⚠️ لكن انتظر…</div>
+    <p>نفس الجملة تقريبًا جاءت في سورة <b>هود</b> بكلمة مختلفة:</p>
+    <div class="reveal bad"><div class="rv-badge">ب</div><div class="q">فِى <span class="hl-bad">دِيَارِهِمْ</span> جَٰثِمِينَ</div></div>
+  </div>
 
-  <div class="foot"><span>اكتب إجابتك في التعليقات: <b>أ</b> أو <b>ب</b></span><span class="swipe">الإجابة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+  <div class="loop">فكيف تعرف أيّهما في أيّ موضع… <b>دون أن تخطئ مرة أخرى؟</b> 🤔</div>
+
+  <div class="foot"><span>السرّ في <b>حرف واحد</b> فقط</span><span class="swipe">اكشف السرّ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
 </section>
 
 <!-- ============ SLIDE 3 — THE RULE ============ -->
@@ -205,7 +234,7 @@ body{background:#d9d4c7;font-family:'Tajawal',sans-serif;color:var(--ink);
     <span class="q">ٱلرَّجْفَة</span> بلا ياء ← <span class="q">دَارِهِمْ</span> بلا ياء
   </div>
 
-  <div class="foot"><span>الإجابة الصحيحة: <b>أ — دَارِهِمْ</b></span><span class="swipe">المواضع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+  <div class="foot"><span>احفظ القاعدة… والآن <b>المواضع الثلاثة</b></span><span class="swipe">اسحب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
 </section>
 
 <!-- ============ SLIDE 4 — الرجفة ============ -->
@@ -228,7 +257,7 @@ body{background:#d9d4c7;font-family:'Tajawal',sans-serif;color:var(--ink);
 
   <p class="note">لاحظ: كلها تبدأ بـ <span class="q">فَأَخَذَتْهُمُ</span> — الفعل متصل بالضمير.</p>
 
-  <div class="foot"><span>الآن جاء دور <b>الصيحة</b></span><span class="swipe">اسحب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+  <div class="foot"><span>والصيحة؟ فيها <b>فخّ أخطر</b> 👀</span><span class="swipe">اسحب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
 </section>
 
 <!-- ============ SLIDE 5 — الصيحة ============ -->
@@ -252,7 +281,7 @@ body{background:#d9d4c7;font-family:'Tajawal',sans-serif;color:var(--ink);
     الموضعان في سورة واحدة! الأول <span class="q">وَأَخَذَ</span> بلا تاء،<br>والثاني <span class="q">وَأَخَذَتِ</span> — <b>الثاني زاد تاءً</b>.
   </div>
 
-  <div class="foot"><span>كلا الموضعين في <b>سورة هود</b></span><span class="swipe">اسحب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+  <div class="foot"><span>التالية: <b>الخلاصة في صورة واحدة</b> 📸</span><span class="swipe">اسحب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
 </section>
 
 <!-- ============ SLIDE 6 — SUMMARY (the screenshot-able one) ============ -->
@@ -277,7 +306,7 @@ body{background:#d9d4c7;font-family:'Tajawal',sans-serif;color:var(--ink);
 
   <div class="save-hint" style="margin-top:44px">🔁 أرسل هذه الصفحة لمن يراجع معك</div>
 
-  <div class="foot"><span>📸 خذ لقطة شاشة لهذه الصفحة</span><span class="swipe">التحدّي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+  <div class="foot"><span>بقي <b>تحدٍّ أخير</b> لك 🔥</span><span class="swipe">التحدّي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
 </section>
 
 <!-- ============ SLIDE 7 — CTA ============ -->
@@ -322,6 +351,12 @@ document.querySelectorAll('.acc-name').forEach(e=>e.textContent=ACCOUNT.name);
 document.querySelectorAll('.handle, .foot b:last-child').forEach(e=>{ if(e.textContent.startsWith('@')) e.textContent=ACCOUNT.handle });
 document.querySelectorAll('.avatar').forEach(e=>{
   e.innerHTML = ACCOUNT.photo ? `<img src="${ACCOUNT.photo}" alt="">` : ACCOUNT.initial;
+});
+document.querySelectorAll('.slide').forEach((sl,i,all)=>{
+  const p=document.createElement('div');p.className='prog';
+  p.innerHTML=Array.from({length:all.length},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');sl.prepend(p);
+  if(i<all.length-1){const k=document.createElement('div');k.className='peek';
+    k.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>';sl.append(k);}
 });
 </script>
 </body>
