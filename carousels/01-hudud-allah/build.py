@@ -47,38 +47,44 @@ STAR = '<svg class="star" viewBox="0 0 100 100"><g fill="none" stroke="currentCo
 ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 
 
-def chrome(n, teaser=None, dark=False):
+def chrome(n, teaser=None):
     bars = "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(TOTAL))
-    top = f'<div class="top"><div class="series">{STAR}متشابهات بتدبّر · الحلقة 1</div><div class="num">{n:02d} / {TOTAL:02d}</div></div><div class="prog">{bars}</div>'
-    nxt = f'<span class="next">{teaser} {ARROW}</span>' if teaser else ""
-    foot = f'<div class="foot"><span class="brand">{STAR}{ACCOUNT["name"]}</span>{nxt}</div>'
+    top = (f'<div class="prog">{bars}</div>'
+           f'<div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div>'
+           f'<div><div class="name">{ACCOUNT["name"]}</div><div class="handle" dir="ltr">{ACCOUNT["handle"]}</div></div>'
+           f'<div class="counter">{n} / {TOTAL}</div></div>')
+    nxt = f'<span class="swipe">{teaser} {ARROW}</span>' if teaser else f'<b dir="ltr">{ACCOUNT["handle"]}</b>'
+    foot = f'<div class="foot"><span>متشابهات بتدبّر · الحلقة 1</span>{nxt}</div>'
     return top, foot
+
+
+PEEK = '<div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div>'
 
 
 def slide(n, body, teaser=None, cls=""):
     top, foot = chrome(n, teaser)
-    if "cover" in cls:
-        foot = f'<div class="foot"><span></span><span class="next">{teaser} {ARROW}</span></div>'
-    return f'<section class="slide {cls}" data-n="{n}">{top}<div class="body">{body}</div>{foot}</section>'
+    peek = PEEK if n < TOTAL else ""
+    return f'<section class="slide {cls}" data-n="{n}">{top}<div class="body">{body}</div>{foot}{peek}</section>'
 
 
 S = []
 
 # 1 — HOOK --------------------------------------------------------------------
 S.append(slide(1, f'''
-  <div class="geo">{STAR}</div>
-  <h1 class="hook">نفس الجملة…<br>و<span class="g">كلمة مختلفة</span>.<br>لماذا؟</h1>
-  <div class="cover-verse q">{O}{TILKA}…{C}</div>
-  <div class="pair">
-    <div class="chip nahy"><span class="ref">البقرة 187</span><span class="q">{QARABU}</span></div>
-    <div class="vs">أم</div>
-    <div class="chip amr"><span class="ref">البقرة 229</span><span class="q">{ATADU}</span></div>
+  <div class="tag">🔑 متشابهات بتدبّر · الحلقة 1</div>
+  <h1 class="hook">نفس الجملة…<br>و<em>كلمة مختلفة</em>. لماذا؟</h1>
+  <div class="cover-card">
+    <div class="cq-ref">سورة البقرة</div>
+    <div class="cover-verse q">{O}{TILKA}…{C}</div>
+    <div class="pair">
+      <div class="chip nahy"><span class="ref">الآية 187</span><span class="q">{QARABU}</span></div>
+      <div class="vs">أم</div>
+      <div class="chip amr"><span class="ref">الآية 229</span><span class="q">{ATADU}</span></div>
+    </div>
   </div>
-  <div class="cover-bottom">
-    <p class="cover-sub">الجواب يثبّت حفظك<br>للموضعين… ويعطيك<br><b>قاعدة عملية</b> لحياتك.</p>
-    <figure class="portrait"><img src="assets/portrait.jpg" alt=""><figcaption><b>{ACCOUNT["name"]}</b><span dir="ltr">{ACCOUNT["handle"]}</span></figcaption></figure>
-  </div>
-''', "اسحب", "cover dark"))
+  <p class="cover-sub">الجواب يثبّت حفظك… ويعطيك <span>قاعدة عملية</span> لحياتك</p>
+  <div class="save-hint">🔖 احفظ المنشور قبل ما يضيع منك</div>
+''', "اسحب", "cover"))
 
 # 2 — PROBLEM -----------------------------------------------------------------
 S.append(slide(2, f'''
@@ -164,20 +170,22 @@ S.append(slide(7, f'''
 
 # 8 — TAKEAWAY ----------------------------------------------------------------
 S.append(slide(8, f'''
-  <div class="geo">{STAR}</div>
-  <p class="tk-k">الخلاصة في جملتين</p>
+  <div class="tk-box">
+  <p class="tk-k">🔑 الخلاصة في جملتين</p>
   <p class="tk">ما نهاك الله عنه…<br><span class="g">لا تقترب منه.</span></p>
   <p class="tk">وما حدّه لك…<br><span class="g">لا تتجاوزه.</span></p>
-  <div class="tk-refs"><span class="q">{O}{QARABU}{C}</span> البقرة 187 <span class="dot">·</span> <span class="q">{O}{ATADU}{C}</span> البقرة 229</div>
-  <p class="tk-shot">احفظ هذه الشريحة وارجع إليها في المراجعة</p>
-''', "قبل أن تذهب", "dark"))
+  </div>
+  <div class="tk-refs">
+    <div class="chip nahy"><span class="ref">البقرة 187</span><span class="q">{QARABU}</span></div>
+    <div class="chip amr"><span class="ref">البقرة 229</span><span class="q">{ATADU}</span></div>
+  </div>
+  <div class="save-hint">📸 خذ لقطة شاشة لهذه الشريحة</div>
+''', "قبل أن تذهب", "takeaway"))
 
 # 9 — CTA ---------------------------------------------------------------------
 S.append(slide(9, f'''
-  <div class="cta-head">
-    <img class="avatar-lg" src="assets/portrait.jpg" alt="">
-    <div><b>{ACCOUNT["name"]}</b><span dir="ltr">{ACCOUNT["handle"]}</span><em>سلسلة «متشابهات بتدبّر» · الحلقة 1</em></div>
-  </div>
+  <h2 class="t">قبل أن تذهب… 👇</h2>
+  <p class="lead" style="margin-bottom:34px">هذه <b>الحلقة الأولى</b> من سلسلة «متشابهات بتدبّر».</p>
   <div class="acts">
     <div class="act main"><span class="a-i">🔖</span><div><b>احفظ المنشور</b><small>لتراجع الموضعين قبل تسميع سورة البقرة</small></div></div>
     <div class="act"><span class="a-i">📤</span><div><b>أرسله لمن يراجع معك</b><small>الدالّ على الخير كفاعله</small></div></div>

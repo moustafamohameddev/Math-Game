@@ -7,7 +7,7 @@ const path = require('path');
   const p = await b.newPage({ viewport: { width: 1200, height: 1400 }, deviceScaleFactor: 1 });
   await p.goto('file://' + path.join(dir, 'carousel.html'), { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
-  const fonts = await p.evaluate(() => ['Amiri Quran', 'IBM Plex Sans Arabic'].map(f => f + ':' + document.fonts.check(`40px "${f}"`)));
+  const fonts = await p.evaluate(() => ['Amiri Quran', 'Tajawal'].map(f => f + ':' + document.fonts.check(`40px "${f}"`)));
   console.log('fonts', fonts.join(' '));
   const issues = await p.$$eval('.slide', ss => ss.map((s, i) => {
     const r = s.getBoundingClientRect(); const out = [];
