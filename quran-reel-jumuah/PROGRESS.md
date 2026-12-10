@@ -1,5 +1,5 @@
 # PROGRESS – quran-reel-jumuah   (updated 2026-12-10)
-Phase: final
+Phase: DONE (v1 delivered: 81.5 s, 1080x1920@30, -14.7 LUFS, peak -1.5 dBFS)
 Current version: v1 → output/Jumuah_9-11_vertical.mp4 (gitignored; sent to the user directly)
 Done:
 - Audio probed (81.5 s, 44.1 kHz stereo, no clipping); transcribed with word timings (ElevenLabs Scribe).
