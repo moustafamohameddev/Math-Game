@@ -1,0 +1,5 @@
+build/frames/
+build/preview/
+output/*.mp4
+__pycache__/
+build/*.jpg
