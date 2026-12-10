@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>وقفات قرآنية · 02 · شهر رجب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Light gold style — same identity as the first carousel */
+:root{
+  --gold:#A8812F; --gold-soft:#F3E7CC; --gold-bg:#FBF6EA; --gold-line:#EDD9AE;
+  --green:#2F7D4F; --green-soft:#CDEBD6; --green-bg:#EEF7F0; --green-line:#BFE3C9;
+  --red:#B4473F; --red-soft:#F6D3CF; --red-bg:#FDF2F0; --red-line:#EBC3BD;
+  --ink:#1B1B1B; --ink-2:#3a3a3a; --muted:#7A7A7A; --paper:#FFFEFB; --line:#E9E1CF;
+  --ui:'Tajawal',sans-serif; --q:'Amiri Quran','Amiri',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d4c7;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0;font-family:var(--ui);color:var(--ink)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--paper);padding:0 96px;display:flex;flex-direction:column}
+.slide::before{content:"";position:absolute;inset:28px;border:2px solid var(--line);border-radius:36px;pointer-events:none}
+.q{font-family:var(--q);font-weight:400}
+.g{color:var(--gold)}
+b{font-weight:800}
+
+/* chrome */
+.prog{position:absolute;top:46px;inset-inline:100px;display:flex;gap:8px;z-index:2}
+.prog i{flex:1;height:7px;border-radius:6px;background:#ECE5D4} .prog i.on{background:var(--gold)}
+.head{display:flex;align-items:center;gap:24px;padding-top:84px;position:relative;z-index:1}
+.avatar{width:112px;height:112px;border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 6px var(--gold-soft)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.name{font:800 42px/1.1 var(--ui)}
+.handle{font:500 28px var(--ui);color:var(--muted);text-align:right;margin-top:6px}
+.counter{margin-inline-start:auto;direction:ltr;font:700 28px var(--ui);color:var(--gold);background:var(--gold-bg);border:2px solid var(--gold-soft);padding:10px 24px;border-radius:40px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:24px 0 66px;border-top:2px solid var(--line);font:500 27px var(--ui);color:var(--muted);position:relative;z-index:1}
+.foot b{color:var(--gold);unicode-bidi:isolate}
+.swipe{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800}
+.arr{width:40px;height:40px}
+.peek{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:150px;background:var(--gold);border-radius:0 80px 80px 0;display:grid;place-items:center;color:#fff;z-index:3;box-shadow:0 8px 24px rgba(168,129,47,.35)}
+.peek svg{width:30px;height:30px}
+
+/* shared */
+.t{font:800 62px/1.3 var(--ui);color:var(--gold);margin-bottom:38px}
+.t .g{color:var(--ink)}
+.lead{font:500 38px/1.7 var(--ui);color:var(--ink-2)}
+.big-q{font:800 54px/1.45 var(--ui);color:var(--ink);margin-top:24px}
+mark{background:none;color:inherit;border-radius:12px;padding:0 10px}
+.nahy mark,mark.hl{background:#F2C9C3;color:var(--ink)}
+.amr mark{background:var(--green-line);color:var(--ink)}
+.chip{flex:1;border-radius:30px;padding:12px 24px 22px;display:flex;flex-direction:column;align-items:center}
+.chip .ref{font:700 24px var(--ui);color:var(--muted)}
+.chip .q{font-size:52px;line-height:1.7}
+.chip.nahy{background:var(--red-bg);border:3px solid var(--red-line)}
+.chip.amr{background:var(--green-bg);border:3px solid var(--green-line)}
+.vs{font:800 36px var(--ui);color:var(--muted)}
+.save-hint{align-self:center;margin-top:34px;font:800 32px var(--ui);background:var(--gold);color:#fff;padding:16px 38px;border-radius:50px;box-shadow:0 10px 30px rgba(168,129,47,.35)}
+
+/* 1 cover */
+.cover{background:radial-gradient(circle at 80% 10%,#FFF4DA 0,transparent 45%),radial-gradient(circle at 10% 95%,#EAF5EC 0,transparent 40%),var(--paper)}
+.cover .body{justify-content:flex-start;padding-top:28px}
+.tag{align-self:flex-start;font:800 28px var(--ui);background:var(--ink);color:#fff;padding:10px 26px;border-radius:40px}
+.hook{font:900 96px/1.14 var(--ui);margin-top:18px;letter-spacing:-1px}
+.hook em{font-style:normal;color:var(--red);position:relative;z-index:0}
+.hook em::after{content:"";position:absolute;inset-inline:0;bottom:8px;height:18px;background:var(--red-soft);z-index:-1;border-radius:8px}
+.cover-card{margin-top:44px;background:#fff;border:3px solid var(--line);border-radius:40px;padding:22px 30px 30px;box-shadow:0 24px 60px rgba(80,60,20,.10);position:relative}
+.cq-ref{position:absolute;top:-22px;right:40px;background:var(--gold);color:#fff;font:800 26px var(--ui);padding:6px 22px;border-radius:30px}
+.cover-verse{font-size:50px;text-align:center;line-height:1.8}
+.pair{display:flex;align-items:center;gap:20px}
+.cover-sub{font:700 36px/1.5 var(--ui);text-align:center;color:var(--ink-2);margin-top:36px} .cover-sub span{color:var(--gold)}
+.cover .save-hint{margin-top:24px;font-size:32px;padding:16px 38px}
+
+/* 2 rows */
+.rows{display:flex;flex-direction:column;gap:20px;margin-bottom:40px}
+.row{display:flex;align-items:center;gap:26px;border-radius:28px;padding:12px 30px 20px}
+.row.nahy{background:var(--red-bg)} .row.amr{background:var(--green-bg)}
+.row .ref{font:700 26px var(--ui);color:var(--muted);width:160px;flex-shrink:0;padding-top:10px}
+.row .q{font-size:50px;line-height:1.9}
+
+/* 3 cols */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.col{border-radius:30px;padding:26px 28px 30px;display:flex;flex-direction:column}
+.col.nahy{background:var(--red-bg);border:3px solid var(--red-line)} .col.amr{background:var(--green-bg);border:3px solid var(--green-line)}
+.col-h{font:700 28px var(--ui);color:var(--muted)} .col-h .q{font-size:46px;color:var(--ink);display:block;line-height:1.8}
+.col-ctx{font:800 36px/1.35 var(--ui);margin:4px 0 16px}
+.col ul{list-style:none;display:flex;flex-direction:column;gap:10px;font:500 31px/1.5 var(--ui);color:var(--ink-2);flex:1}
+.col li{padding-inline-start:26px;position:relative} .col li::before{content:"";position:absolute;right:0;top:19px;width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.35}
+.col-tag{margin-top:22px;align-self:flex-start;font:800 28px var(--ui);padding:8px 22px;border-radius:30px;color:#fff}
+.nahy .col-tag{background:var(--red)} .amr .col-tag{background:var(--green)}
+
+/* 4 evidence */
+.ev{border-radius:28px;padding:20px 30px 14px;margin-bottom:20px}
+.ev.nahy{background:var(--red-bg)} .ev.amr{background:var(--green-bg)}
+.ev-h{display:flex;justify-content:space-between;font:500 24px var(--ui);color:var(--muted)} .ev-h b{color:var(--ink);font-size:30px}
+.ev-v{font-size:44px;line-height:2.15;margin-top:2px;color:#8a8a8a}
+.ev-v mark{color:var(--ink)}
+.fact,.quote,.use,.bonus{background:var(--ink);color:#fff;border-radius:32px}
+.fact{display:flex;align-items:center;gap:18px;margin-top:14px;padding:22px 30px;font:700 30px/1.6 var(--ui)}
+.fact .star{width:46px;height:46px;color:#E8C77A;flex-shrink:0} .fact .q{font-size:38px;color:#F3E7CC}
+
+/* 5 quotes */
+.quote{padding:28px 36px;margin-bottom:20px}
+.quote p{font:500 32px/1.75 var(--ui);color:#eee} .quote p .q{font-size:40px;color:#F3E7CC}
+.quote b{color:#E8C77A}
+.quote cite{display:block;margin-top:12px;font:800 26px var(--ui);color:#E8C77A;font-style:normal}
+.quote.small{background:var(--gold-bg);color:var(--ink);border:3px solid var(--gold-line)}
+.quote.small p{color:var(--ink-2);font-size:31px} .quote.small b{color:var(--gold)} .quote.small cite{color:var(--gold)}
+.honesty{font:500 26px/1.65 var(--ui);color:var(--muted);border-top:2px dashed var(--line);padding-top:16px}
+
+/* 6 use */
+.use{background:var(--gold-bg);color:var(--ink);border:3px solid var(--line);padding:22px 30px 26px;margin-bottom:18px}
+.use:first-of-type{background:var(--ink);color:#fff;border-color:var(--ink)}
+.use:first-of-type p{color:#eee} .use:first-of-type .u-h{color:#E8C77A} .use:first-of-type p .q{color:#F3E7CC}
+.u-h{display:flex;align-items:center;gap:16px;font:800 36px var(--ui);color:var(--gold);margin-bottom:6px}
+.u-i{width:48px;height:48px;border-radius:14px;background:var(--gold);color:#fff;display:grid;place-items:center;font:800 28px var(--ui)}
+.use p{font:500 31px/1.6 var(--ui);color:var(--ink-2)} .use p .q{font-size:38px;color:var(--ink)}
+.map{display:flex;gap:14px;margin-top:14px}
+.m{flex:1;border-radius:20px;padding:4px 18px 12px;font:800 28px var(--ui);text-align:center;color:var(--ink)} .m .q{font-size:40px}
+.m.nahy{background:var(--red-soft)} .m.amr{background:var(--green-soft)}
+
+/* 7 quiz */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:30px;padding:24px;display:flex;align-items:center;justify-content:center;gap:20px;font:900 66px var(--ui)}
+.opt i{font-style:normal;width:62px;height:62px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:900 30px var(--ui)}
+.bonus{margin-top:34px;padding:22px 30px;font:500 32px/1.6 var(--ui)} .bonus b{color:#E8C77A}
+.cta-line{margin-top:28px;font:800 36px var(--ui);color:var(--red);text-align:center}
+
+/* 8 takeaway */
+.takeaway{background:radial-gradient(circle at 85% 8%,#FFF4DA 0,transparent 45%),var(--paper)}
+.tk-box{background:var(--ink);color:#fff;border-radius:40px;padding:40px 48px 20px}
+.tk-k{font:800 30px var(--ui);color:#E8C77A;margin-bottom:24px}
+.tk{font:900 72px/1.3 var(--ui);margin-bottom:28px} .tk .g{color:#E8C77A}
+.tk-refs{display:flex;gap:20px;margin-top:30px}
+.tk-refs .q{font-size:48px}
+
+/* 9 cta */
+.cta-head{display:flex;align-items:center;gap:34px;margin-bottom:44px}
+.avatar-lg{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px var(--gold-soft)}
+.cta-head div{display:flex;flex-direction:column;gap:6px}
+.cta-head b{font:800 48px var(--ui)} .cta-head span{font:500 28px var(--ui);color:var(--muted);text-align:right}
+.cta-head em{font:700 27px var(--ui);font-style:normal;color:var(--gold);margin-top:6px}
+.acts{display:flex;flex-direction:column;gap:18px}
+.act{display:flex;align-items:center;gap:24px;border:3px solid var(--line);background:#fff;border-radius:30px;padding:22px 30px}
+.a-i{font-size:50px;width:70px;text-align:center}
+.act b{display:block;font:800 38px var(--ui)} .act small{font:500 27px var(--ui);color:var(--muted)}
+.act.main{background:var(--gold);border-color:var(--gold);color:#fff} .act.main small{color:#fff3d6}
+.follow{margin-top:30px;text-align:center;font:800 34px var(--ui);color:var(--gold)}
+
+/* ===== 02 Rajab additions ===== */
+.c{text-align:center} .r{color:var(--red)}
+.cover .hook{font-size:84px}
+.scene-card{margin-top:30px;border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(30,30,50,.22);background:#fff;border:3px solid var(--line)}
+.scene{display:block;width:100%;height:330px}
+.scene-verse{display:flex;align-items:center;justify-content:center;gap:22px;padding:4px 24px 14px}
+.scene-verse .cq-ref{position:static;flex-shrink:0}
+.scene-verse .q{font-size:58px;line-height:1.8}
+.ring-wrap{display:flex;justify-content:center;margin:-10px 0 6px}
+.lead.c{font-size:34px;line-height:1.6}
+.lead.sm{font-size:31px;line-height:1.6;margin-bottom:24px}
+.ev{background:var(--gold-bg);border:3px solid var(--gold-line)}
+.ev-v{font-size:42px;line-height:2.05}
+.ev-v mark{background:var(--gold-soft)}
+.fact b{color:#E8C77A}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tm{background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:28px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;justify-content:flex-end}
+.tm b{font:900 36px var(--ui);color:var(--gold)} .tm span{font:500 26px/1.45 var(--ui);color:var(--ink-2)}
+.tm.k{background:var(--gold);border-color:var(--gold)} .tm.k b{color:#fff} .tm.k span{color:#fff7e3}
+.tm.k .kaaba path:nth-child(4){fill:#F6D98E}
+.rajab-card{margin-top:22px;display:flex;align-items:center;gap:10px;background:var(--red-bg);border:3px solid var(--red-line);border-radius:32px;padding:24px 28px}
+.rc-t{flex:1}
+.rc-tag{display:inline-block;background:var(--red);color:#fff;font:900 34px var(--ui);padding:4px 26px;border-radius:30px}
+.rc-t p{font:600 30px/1.6 var(--ui);color:var(--ink);margin-top:10px}
+.rc-t cite{display:block;font:800 24px var(--ui);color:var(--red);font-style:normal;margin-top:6px}
+.route{width:290px;flex-shrink:0}
+.qt{font-family:var(--q);color:var(--ink);font-size:58px}
+.scale-wrap{display:flex;justify-content:center;margin:-10px 0 18px} .scale{width:470px}
+.t-row{display:flex;align-items:center;justify-content:space-between} .t-row .t{margin-bottom:24px}
+.opt{font-size:40px;flex-direction:column;gap:12px;padding:26px 10px}
+.big-q{text-align:center}
+.tk{font-size:68px}
+.tk-verse{margin-top:30px;background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:30px;padding:10px 24px 18px;display:flex;flex-direction:column;align-items:center}
+.tk-verse .ref{font:700 24px var(--ui);color:var(--muted)} .tk-verse .q{font-size:62px;line-height:1.7}
+</style>
+</head>
+<body>
+<section class="slide cover" data-n="1"><div class="prog"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">1 / 9</div></div><div class="body">
+  <div class="tag">🌙 شهر رجب</div>
+  <h1 class="hook">3 أشهر حُرُم متتالية…<br>و<em>رجب وحده</em>! لماذا؟</h1>
+  <div class="scene-card">
+    <svg class="scene" viewBox="0 0 888 400" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2433"/><stop offset="1" stop-color="#3A3A4E"/></linearGradient><radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient><clipPath id="card"><rect width="888" height="400" rx="34"/></clipPath><mask id="moon"><rect width="888" height="400" fill="#fff"/><circle cx="672" cy="112" r="74" fill="#000"/></mask></defs><g clip-path="url(#card)"><rect width="888" height="400" fill="url(#sky)"/><circle cx="640" cy="130" r="180" fill="url(#halo)"/><circle cx="640" cy="130" r="86" fill="#F6D98E" mask="url(#moon)"/><polygon points="470.0,50.0 472.5,56.6 479.5,56.9 474.0,61.3 475.9,68.1 470.0,64.2 464.1,68.1 466.0,61.3 460.5,56.9 467.5,56.6" fill="#F6D98E"/><polygon points="540.0,193.0 541.7,197.6 546.7,197.8 542.8,200.9 544.1,205.7 540.0,202.9 535.9,205.7 537.2,200.9 533.3,197.8 538.3,197.6" fill="#F6D98E"/><polygon points="780.0,241.0 782.2,246.9 788.6,247.2 783.6,251.2 785.3,257.3 780.0,253.8 774.7,257.3 776.4,251.2 771.4,247.2 777.8,246.9" fill="#F6D98E"/><polygon points="820.0,64.0 821.5,68.0 825.7,68.1 822.4,70.8 823.5,74.9 820.0,72.5 816.5,74.9 817.6,70.8 814.3,68.1 818.5,68.0" fill="#F6D98E"/><polygon points="420.0,144.0 421.5,148.0 425.7,148.1 422.4,150.8 423.5,154.9 420.0,152.5 416.5,154.9 417.6,150.8 414.3,148.1 418.5,148.0" fill="#F6D98E"/><polygon points="300.0,32.0 302.0,37.3 307.6,37.5 303.2,41.0 304.7,46.5 300.0,43.4 295.3,46.5 296.8,41.0 292.4,37.5 298.0,37.3" fill="#F6D98E"/><polygon points="250.0,125.0 251.2,128.3 254.8,128.5 252.0,130.6 252.9,134.0 250.0,132.1 247.1,134.0 248.0,130.6 245.2,128.5 248.8,128.3" fill="#F6D98E"/><polygon points="110.0,53.0 111.7,57.6 116.7,57.8 112.8,60.9 114.1,65.7 110.0,62.9 105.9,65.7 107.2,60.9 103.3,57.8 108.3,57.6" fill="#F6D98E"/><polygon points="360.0,225.0 361.2,228.3 364.8,228.5 362.0,230.6 362.9,234.0 360.0,232.1 357.1,234.0 358.0,230.6 355.2,228.5 358.8,228.3" fill="#F6D98E"/><path d="M0,400 L0,330 L70,330 L70,300 Q110,250 150,300 L150,330 L200,330 L200,400 Z" fill="#14161F"/><rect x="215" y="210" width="26" height="190" fill="#14161F"/><path d="M210,212 L228,168 L246,212 Z" fill="#14161F"/><rect x="209" y="250" width="38" height="8" fill="#14161F"/><path d="M250,400 L250,300 L300,300 Q300,200 400,190 Q500,200 500,300 L550,300 L550,400 Z" fill="#14161F"/><path d="M396,190 L400,160 L404,190 Z" fill="#14161F"/><circle cx="400" cy="156" r="6" fill="#F6D98E"/><rect x="560" y="220" width="26" height="180" fill="#14161F"/><path d="M555,222 L573,178 L591,222 Z" fill="#14161F"/><rect x="554" y="262" width="38" height="8" fill="#14161F"/><path d="M600,400 L600,340 L660,340 Q700,295 740,340 L888,340 L888,400 Z" fill="#14161F"/><path d="M320,330 L320,310 Q330,295 340,310 L340,330 Z" fill="#F6D98E" opacity=".85"/><path d="M360,330 L360,310 Q370,295 380,310 L380,330 Z" fill="#F6D98E" opacity=".85"/><path d="M420,330 L420,310 Q430,295 440,310 L440,330 Z" fill="#F6D98E" opacity=".85"/><path d="M460,330 L460,310 Q470,295 480,310 L480,330 Z" fill="#F6D98E" opacity=".85"/><g transform="translate(70,0) scale(0.9)"><line x1="0" y1="0" x2="0" y2="60" stroke="#A8812F" stroke-width="3"/><circle cx="0" cy="66" r="7" fill="none" stroke="#A8812F" stroke-width="3"/><path d="M-22,96 L0,72 L22,96 Z" fill="#A8812F"/><rect x="-30" y="96" width="60" height="10" rx="4" fill="#A8812F"/><path d="M-26,106 L26,106 L34,170 L-34,170 Z" fill="#FFE7A8" stroke="#A8812F" stroke-width="5" stroke-linejoin="round"/><path d="M0,106 L0,170 M-13,106 L-17,170 M13,106 L17,170" stroke="#A8812F" stroke-width="3" opacity=".55"/><ellipse cx="0" cy="140" rx="9" ry="14" fill="#fff" opacity=".9"/><rect x="-38" y="170" width="76" height="12" rx="5" fill="#A8812F"/><path d="M-24,182 L24,182 L0,206 Z" fill="#A8812F"/></g><g transform="translate(150,0) scale(0.62)"><line x1="0" y1="0" x2="0" y2="60" stroke="#A8812F" stroke-width="3"/><circle cx="0" cy="66" r="7" fill="none" stroke="#A8812F" stroke-width="3"/><path d="M-22,96 L0,72 L22,96 Z" fill="#A8812F"/><rect x="-30" y="96" width="60" height="10" rx="4" fill="#A8812F"/><path d="M-26,106 L26,106 L34,170 L-34,170 Z" fill="#FFE7A8" stroke="#A8812F" stroke-width="5" stroke-linejoin="round"/><path d="M0,106 L0,170 M-13,106 L-17,170 M13,106 L17,170" stroke="#A8812F" stroke-width="3" opacity=".55"/><ellipse cx="0" cy="140" rx="9" ry="14" fill="#fff" opacity=".9"/><rect x="-38" y="170" width="76" height="12" rx="5" fill="#A8812F"/><path d="M-24,182 L24,182 L0,206 Z" fill="#A8812F"/></g><g transform="translate(820,0) scale(0.7)"><line x1="0" y1="0" x2="0" y2="60" stroke="#A8812F" stroke-width="3"/><circle cx="0" cy="66" r="7" fill="none" stroke="#A8812F" stroke-width="3"/><path d="M-22,96 L0,72 L22,96 Z" fill="#A8812F"/><rect x="-30" y="96" width="60" height="10" rx="4" fill="#A8812F"/><path d="M-26,106 L26,106 L34,170 L-34,170 Z" fill="#FFE7A8" stroke="#A8812F" stroke-width="5" stroke-linejoin="round"/><path d="M0,106 L0,170 M-13,106 L-17,170 M13,106 L17,170" stroke="#A8812F" stroke-width="3" opacity=".55"/><ellipse cx="0" cy="140" rx="9" ry="14" fill="#fff" opacity=".9"/><rect x="-38" y="170" width="76" height="12" rx="5" fill="#A8812F"/><path d="M-24,182 L24,182 L0,206 Z" fill="#A8812F"/></g></g></svg>
+    <div class="scene-verse"><span class="cq-ref">سورة التوبة · 36</span><span class="q">﴿مِنْهَآ أَرْبَعَةٌ حُرُمٌ﴾</span></div>
+  </div>
+  <p class="cover-sub">الجواب عند ابن كثير… ومعه <span>ما المطلوب منك فيه</span></p>
+  <div class="save-hint">🔖 احفظ المنشور قبل ما يضيع منك</div>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><span class="swipe">اسحب <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="2"><div class="prog"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">2 / 9</div></div><div class="body">
+  <h2 class="t c">انظر إلى العام الهجري<br><span class="g">كدائرة واحدة</span></h2>
+  <div class="ring-wrap"><svg class="ring" viewBox="0 0 760 790" width="640" xmlns="http://www.w3.org/2000/svg"><path d="M309.6,129.3 A272,272 0 0 1 450.4,129.3 L418.8,247.1 A150,150 0 0 0 341.2,247.1 Z" fill="#A8812F" stroke="#fff" stroke-width="6"/><text x="380.0" y="181.0" font-family="Tajawal" font-size="25" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">المحرم</text><path d="M450.4,129.3 A272,272 0 0 1 572.3,199.7 L486.1,285.9 A150,150 0 0 0 418.8,247.1 Z" fill="#FBF6EA" stroke="#fff" stroke-width="6"/><text x="485.5" y="209.3" font-family="Tajawal" font-size="25" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">صفر</text><path d="M572.3,199.7 A272,272 0 0 1 642.7,321.6 L524.9,353.2 A150,150 0 0 0 486.1,285.9 Z" fill="#FBF6EA" stroke="#fff" stroke-width="6"/><text x="562.7" y="273.9" font-family="Tajawal" font-size="23" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">ربيع</text><text x="562.7" y="299.2" font-family="Tajawal" font-size="23" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">الأول</text><path d="M642.7,321.6 A272,272 0 0 1 642.7,462.4 L524.9,430.8 A150,150 0 0 0 524.9,353.2 Z" fill="#FBF6EA" stroke="#fff" stroke-width="6"/><text x="591.0" y="379.4" font-family="Tajawal" font-size="23" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">ربيع</text><text x="591.0" y="404.7" font-family="Tajawal" font-size="23" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">الآخر</text><path d="M642.7,462.4 A272,272 0 0 1 572.3,584.3 L486.1,498.1 A150,150 0 0 0 524.9,430.8 Z" fill="#FBF6EA" stroke="#fff" stroke-width="6"/><text x="562.7" y="484.9" font-family="Tajawal" font-size="23" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">جمادى</text><text x="562.7" y="510.2" font-family="Tajawal" font-size="23" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">الأولى</text><path d="M572.3,584.3 A272,272 0 0 1 450.4,654.7 L418.8,536.9 A150,150 0 0 0 486.1,498.1 Z" fill="#FBF6EA" stroke="#fff" stroke-width="6"/><text x="485.5" y="562.1" font-family="Tajawal" font-size="23" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">جمادى</text><text x="485.5" y="587.4" font-family="Tajawal" font-size="23" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">الآخرة</text><path d="M450.4,654.7 A272,272 0 0 1 309.6,654.7 L341.2,536.9 A150,150 0 0 0 418.8,536.9 Z" fill="#B4473F" stroke="#fff" stroke-width="6"/><text x="380.0" y="603.0" font-family="Tajawal" font-size="34" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central">رجب</text><path d="M309.6,654.7 A272,272 0 0 1 187.7,584.3 L273.9,498.1 A150,150 0 0 0 341.2,536.9 Z" fill="#FBF6EA" stroke="#fff" stroke-width="6"/><text x="274.5" y="574.7" font-family="Tajawal" font-size="25" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">شعبان</text><path d="M187.7,584.3 A272,272 0 0 1 117.3,462.4 L235.1,430.8 A150,150 0 0 0 273.9,498.1 Z" fill="#FBF6EA" stroke="#fff" stroke-width="6"/><text x="197.3" y="497.5" font-family="Tajawal" font-size="25" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">رمضان</text><path d="M117.3,462.4 A272,272 0 0 1 117.3,321.6 L235.1,353.2 A150,150 0 0 0 235.1,430.8 Z" fill="#FBF6EA" stroke="#fff" stroke-width="6"/><text x="169.0" y="392.0" font-family="Tajawal" font-size="25" font-weight="500" fill="#7A7A7A" text-anchor="middle" dominant-baseline="central">شوال</text><path d="M117.3,321.6 A272,272 0 0 1 187.7,199.7 L273.9,285.9 A150,150 0 0 0 235.1,353.2 Z" fill="#A8812F" stroke="#fff" stroke-width="6"/><text x="197.3" y="273.9" font-family="Tajawal" font-size="23" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">ذو</text><text x="197.3" y="299.2" font-family="Tajawal" font-size="23" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">القعدة</text><path d="M187.7,199.7 A272,272 0 0 1 309.6,129.3 L341.2,247.1 A150,150 0 0 0 273.9,285.9 Z" fill="#A8812F" stroke="#fff" stroke-width="6"/><text x="274.5" y="209.3" font-family="Tajawal" font-size="25" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">ذو الحجة</text><path d="M96.3,294.3 A300,300 0 0 1 437.2,97.5" fill="none" stroke="#A8812F" stroke-width="10" stroke-linecap="round"/><path d="M437.2,686.5 A300,300 0 0 1 322.8,686.5" fill="none" stroke="#B4473F" stroke-width="10" stroke-linecap="round"/><text x="190" y="96" font-family="Tajawal" font-size="36" font-weight="900" fill="#A8812F" text-anchor="middle">ثلاثة سَرْد</text><text x="380" y="744" font-family="Tajawal" font-size="36" font-weight="900" fill="#B4473F" text-anchor="middle">وواحد فَرْد</text><circle cx="380" cy="392" r="136" fill="#fff" stroke="#E9E1CF" stroke-width="4"/><text x="380" y="362" font-family="Tajawal" font-size="92" font-weight="900" fill="#1B1B1B" text-anchor="middle" dominant-baseline="central">12</text><text x="380" y="432" font-family="Tajawal" font-size="30" font-weight="800" fill="#A8812F" text-anchor="middle" dominant-baseline="central">شهرًا · 4 حُرُم</text></svg></div>
+  <p class="lead c">ذو القعدة · ذو الحجة · المحرم <b class="g">متتالية</b><br>و<b class="r">رجب</b> وحده… بين جمادى الآخرة وشعبان</p>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><span class="swipe">الدليل <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="3"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">3 / 9</div></div><div class="body">
+  <h2 class="t">الدليل من القرآن والسنة</h2>
+  <div class="ev"><div class="ev-h"><b>سورة التوبة · الآية 36</b><span>الجزء 10 · ص 192</span></div>
+    <div class="q ev-v">﴿إِنَّ عِدَّةَ ٱلشُّهُورِ عِندَ ٱللَّهِ ٱثْنَا عَشَرَ شَهْرًا فِى كِتَـٰبِ ٱللَّهِ يَوْمَ خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ <mark class="hl">مِنْهَآ أَرْبَعَةٌ حُرُمٌ</mark> ۚ ذَٰلِكَ ٱلدِّينُ ٱلْقَيِّمُ ۚ فَلَا تَظْلِمُوا۟ فِيهِنَّ أَنفُسَكُمْ﴾</div></div>
+  <blockquote class="quote">
+    <p>قال النبي صلى الله عليه وسلم في حجة الوداع: «السنة اثنا عشر شهرا، <b>منها أربعة حرم، ثلاثة متواليات: ذو القعدة، وذو الحجة، والمحرم، ورجب مضر الذي بين جمادى وشعبان</b>».</p>
+    <cite>رواه البخاري ومسلم من حديث أبي بكرة · باللفظ الذي ساقه ابن كثير</cite>
+  </blockquote>
+  <div class="fact"><svg class="star" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="12"/></g></svg><span>القرآن ذكر «أربعة حُرُم» دون أسمائها، والسنة بيّنتها.<br>ولم يُذكر في القرآن باسمه من الشهور إلا <b>رمضان</b>.</span></div>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><span class="swipe">لماذا وحده؟ <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="4"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">4 / 9</div></div><div class="body">
+  <h2 class="t">لماذا جاء رجب وحده؟</h2>
+  <p class="lead sm">يقول ابن كثير: «ثلاثة سرد وواحد فرد؛ لأجل أداء مناسك الحج والعمرة»</p>
+  <div class="trio">
+    <div class="tm"><b>ذو القعدة</b><span>يقعدون فيه عن القتال قبل الحج</span></div>
+    <div class="tm k"><svg class="kaaba" width="84" viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg">
+<path d="M20,40 L80,18 L140,40 L140,120 L80,142 L20,120 Z" fill="#1B1B1B"/>
+<path d="M80,62 L80,142" stroke="#3a3a3a" stroke-width="2"/>
+<path d="M20,40 L80,62 L140,40" fill="none" stroke="#3a3a3a" stroke-width="2"/>
+<path d="M20,58 L80,80 L140,58 L140,70 L80,92 L20,70 Z" fill="#A8812F"/>
+<rect x="92" y="98" width="20" height="30" rx="3" fill="#A8812F" transform="skewY(-20)"/>
+</svg><b>ذو الحجة</b><span>يؤدّون فيه الحج ومناسكه</span></div>
+    <div class="tm"><b>المحرم</b><span>ليرجعوا إلى أقصى بلادهم آمنين</span></div>
+  </div>
+  <div class="rajab-card">
+    <div class="rc-t"><span class="rc-tag">رجب</span>
+      <p>«وحرم رجب في وسط الحول، لأجل زيارة البيت والاعتمار به، لمن يقدم إليه من أقصى جزيرة العرب، فيزوره ثم يعود إلى وطنه فيه آمنا»</p>
+      <cite>تفسير ابن كثير · عند التوبة 36</cite></div>
+    <svg class="route" viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg">
+<path d="M20,150 C90,150 70,60 160,80 S250,40 268,60" fill="none" stroke="#B4473F" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>
+<circle cx="20" cy="150" r="10" fill="#B4473F"/>
+<g transform="translate(240,10) scale(.5)"><path d="M20,40 L80,18 L140,40 L140,120 L80,142 L20,120 Z" fill="#1B1B1B"/>
+<path d="M20,58 L80,80 L140,58 L140,70 L80,92 L20,70 Z" fill="#A8812F"/></g>
+<polygon points="120.0,31.0 122.2,36.9 128.6,37.2 123.6,41.2 125.3,47.3 120.0,43.8 114.7,47.3 116.4,41.2 111.4,37.2 117.8,36.9" fill="#A8812F"/><polygon points="60.0,64.0 61.5,68.0 65.7,68.1 62.4,70.8 63.5,74.9 60.0,72.5 56.5,74.9 57.6,70.8 54.3,68.1 58.5,68.0" fill="#A8812F"/>
+</svg>
+  </div>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><span class="swipe">ما المطلوب منك؟ <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="5"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">5 / 9</div></div><div class="body">
+  <h2 class="t">والمطلوب منك في الآية نفسها:<br><span class="q qt">﴿فَلَا تَظْلِمُوا۟ فِيهِنَّ أَنفُسَكُمْ﴾</span></h2>
+  <div class="scale-wrap"><svg class="scale" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+<rect x="306" y="60" width="28" height="200" rx="10" fill="#A8812F"/>
+<rect x="240" y="252" width="160" height="22" rx="11" fill="#A8812F"/>
+<circle cx="320" cy="52" r="22" fill="#A8812F"/>
+<rect x="90" y="62" width="460" height="14" rx="7" fill="#A8812F"/>
+<path d="M120,76 L60,190 M120,76 L180,190" stroke="#A8812F" stroke-width="4"/>
+<path d="M520,76 L460,190 M520,76 L580,190" stroke="#A8812F" stroke-width="4"/>
+<path d="M40,190 L200,190 Q190,250 120,250 Q50,250 40,190 Z" fill="#FDF2F0" stroke="#B4473F" stroke-width="5"/>
+<path d="M440,190 L600,190 Q590,250 520,250 Q450,250 440,190 Z" fill="#EEF7F0" stroke="#2F7D4F" stroke-width="5"/>
+<text x="120" y="292" font-family="Tajawal" font-size="30" font-weight="900" fill="#B4473F" text-anchor="middle">الذنب أعظم</text>
+<text x="520" y="292" font-family="Tajawal" font-size="30" font-weight="900" fill="#2F7D4F" text-anchor="middle">الأجر أعظم</text>
+</svg></div>
+  <blockquote class="quote">
+    <p>«…<b>وجعل الذنب فيهن أعظم، والعمل الصالح والأجر أعظم</b>»</p>
+    <cite>ابن عباس رضي الله عنهما · نقله ابن كثير</cite>
+  </blockquote>
+  <blockquote class="quote small">
+    <p>«إن الظلم في الأشهر الحرم أعظم خطيئة ووزرا، من الظلم فيما سواها، وإن كان الظلم على كل حال عظيما»</p>
+    <cite>قتادة · تفسير ابن كثير</cite>
+  </blockquote>
+  <p class="honesty">للأمانة: رُوي عن ابن عباس أيضًا: «فيهنّ» أي في الشهور كلها. والظلم محرّم دائمًا: «لا أنَّ الظلم في غيرها جائز» (الميسر).</p>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><span class="swipe">كيف تطبّقها؟ <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="6"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">6 / 9</div></div><div class="body">
+  <div class="t-row"><h2 class="t">3 خطوات عملية<br><span class="g">في رجب</span></h2><svg class="lantern" width="110" viewBox="-50 -4 100 214" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,0) scale(1)"><line x1="0" y1="0" x2="0" y2="60" stroke="#A8812F" stroke-width="3"/><circle cx="0" cy="66" r="7" fill="none" stroke="#A8812F" stroke-width="3"/><path d="M-22,96 L0,72 L22,96 Z" fill="#A8812F"/><rect x="-30" y="96" width="60" height="10" rx="4" fill="#A8812F"/><path d="M-26,106 L26,106 L34,170 L-34,170 Z" fill="#FFE7A8" stroke="#A8812F" stroke-width="5" stroke-linejoin="round"/><path d="M0,106 L0,170 M-13,106 L-17,170 M13,106 L17,170" stroke="#A8812F" stroke-width="3" opacity=".55"/><ellipse cx="0" cy="140" rx="9" ry="14" fill="#fff" opacity=".9"/><rect x="-38" y="170" width="76" height="12" rx="5" fill="#A8812F"/><path d="M-24,182 L24,182 L0,206 Z" fill="#A8812F"/></g></svg></div>
+  <div class="use">
+    <div class="u-h"><span class="u-i">1</span>احرس نفسك من الذنب</div>
+    <p>الوزر فيه أعظم: راقب <b>لسانك ونظرك</b> وحقوق الناس… فهذا أول ما يدخل في «ظلم النفس».</p>
+  </div>
+  <div class="use">
+    <div class="u-h"><span class="u-i">2</span>زِد من الطاعات التي تعرفها</div>
+    <p>الأجر فيه أعظم: وِرد قرآن ثابت، ذكر، صدقة، صلة رحم… <b>اختر عملًا واحدًا وداوِم عليه</b>.</p>
+  </div>
+  <div class="use">
+    <div class="u-h"><span class="u-i">3</span>تمرين اليوم</div>
+    <p>اقرأ الآية 36 من سورة التوبة بتدبّر، وردّد: ﴿<span class="q">فَلَا تَظْلِمُوا۟ فِيهِنَّ أَنفُسَكُمْ</span>﴾</p>
+  </div>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><span class="swipe">اختبر نفسك <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="7"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">7 / 9</div></div><div class="body">
+  <div class="t-row"><h2 class="t">اختبر نفسك</h2><svg class="badge" width="150" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><mask id="cb"><rect width="200" height="200" fill="#fff"/><circle cx="122" cy="82" r="58" fill="#000"/></mask></defs><circle cx="100" cy="100" r="96" fill="#FBF6EA" stroke="#A8812F" stroke-width="6"/><circle cx="100" cy="100" r="80" fill="none" stroke="#F3E7CC" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="94" cy="104" r="62" fill="#A8812F" mask="url(#cb)"/><polygon points="138.0,92.0 142.9,105.2 157.0,105.8 146.0,114.6 149.8,128.2 138.0,120.4 126.2,128.2 130.0,114.6 119.0,105.8 133.1,105.2" fill="#A8812F"/></svg></div>
+  <p class="big-q">أيّ هذه الشهور<br><span class="r">ليس</span> من الأشهر الحُرُم؟</p>
+  <div class="opts"><div class="opt"><i>أ</i>ذو القعدة</div><div class="opt"><i>ب</i>رمضان</div><div class="opt"><i>ج</i>المحرم</div></div>
+  <div class="bonus"><b>سؤال أذكى:</b> لماذا قال النبي صلى الله عليه وسلم «رجبُ <b>مُضَر</b>» ولم يقل «رجب» فقط؟</div>
+  <p class="cta-line">اكتب إجابتك في التعليقات 👇</p>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><span class="swipe">الخلاصة <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide takeaway" data-n="8"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">8 / 9</div></div><div class="body">
+  <div class="tk-box">
+  <p class="tk-k">🌙 الخلاصة</p>
+  <p class="tk">رجب شهرٌ حرام…<br><span class="g">الذنب فيه أعظم،</span><br><span class="g">والأجر فيه أعظم.</span></p>
+  </div>
+  <div class="tk-verse"><span class="ref">التوبة · 36</span><span class="q">﴿فَلَا تَظْلِمُوا۟ فِيهِنَّ أَنفُسَكُمْ﴾</span></div>
+  <div class="save-hint">📸 خذ لقطة شاشة لهذه الشريحة</div>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><span class="swipe">قبل أن تذهب <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="9"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">9 / 9</div></div><div class="body">
+  <div class="cta-head"><img class="avatar-lg" src="assets/portrait.jpg" alt="">
+    <div><b>القارئ مصطفى محمد</b><span dir="ltr">@moustafamohamed.official</span><em>وقفات قرآنية… تثبّت حفظك وتُحيي قلبك</em></div></div>
+  <div class="acts">
+    <div class="act main"><span class="a-i">🔖</span><div><b>احفظ المنشور</b><small>لتتذكر الأشهر الحرم وترتيبها وسرّ رجب</small></div></div>
+    <div class="act"><span class="a-i">📤</span><div><b>أرسله لمن تحب</b><small>ليستقبل رجب معك بنيّة واضحة</small></div></div>
+    <div class="act"><span class="a-i">💬</span><div><b>جاوب في التعليقات</b><small>أيّ الشهور ليس من الحُرُم؟ ولماذا «رجب مُضَر»؟</small></div></div>
+  </div>
+  <div class="follow">تابع الحساب لتصلك الوقفة القادمة</div>
+</div><div class="foot"><span>وقفات قرآنية · شهر رجب</span><b dir="ltr">@moustafamohamed.official</b></div></section>
+</body>
+</html>
