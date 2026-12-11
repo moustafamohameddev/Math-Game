@@ -90,3 +90,8 @@
 .cover .big-word{font-size:180px;line-height:1.75}
 .cover .cover-sub{margin-top:30px}
 .cover .big-word{line-height:1.45;margin-top:-6px;padding-bottom:58px}
+/* cover v3: solid, fully legible red; motion moves to the underline */
+.cover .hook em.shine{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--red)!important;animation:none;padding:0 10px}
+@keyframes sweep{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+.cover .hook em.shine::after{background:#F6D3CF;transform-origin:right;animation:sweep 3s ease-in-out infinite;bottom:10px;height:26px}
+.cover .hook .l2{padding-top:18px}
