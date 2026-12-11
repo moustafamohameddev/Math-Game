@@ -22,7 +22,7 @@ ManyChat شريك رسمي لإنستجرام (Meta Business Partner)، ويرد
 أهلًا بك 🌙
 هذه خطة الاستعداد لرمضان — ختمة كاملة في 60 يومًا (PDF قابل للطباعة):
 👇
-[ضع رابط Google Drive هنا]
+https://drive.google.com/file/d/1lM0dsGK0t0pocUg2jye_EzosAdIUPy9G/view?usp=drivesdk
 
 ابدأ اليوم بالحزب الأول، وصفحتان بعد كل صلاة تكفيك 🤍
 لو بدأت، اكتب لي «بدأت» وأدعو لك بالثبات.
