@@ -76,3 +76,17 @@
 .pulse{animation:pulse 1.4s ease-in-out infinite}
 @keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .shine{background:linear-gradient(100deg,var(--red) 40%,#F08A7E 50%,var(--red) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 2.8s ease-in-out infinite}
+
+/* cover v2: centered, balanced */
+.cover .body{align-items:center;text-align:center;justify-content:center;padding-top:0}
+.cover .tag{align-self:center}
+.cover .hook{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px;letter-spacing:0}
+.cover .hook .l1{font-size:66px;font-weight:800;color:var(--ink-2)}
+.cover .hook .l2{font-size:118px;line-height:1.15}
+.cover .hook .l3{font-size:84px;line-height:1.15}
+.cover .hook em::after{bottom:14px;height:24px}
+.num{min-width:0;margin:0 6px}
+.cover .word-card{width:100%;margin-top:36px;padding:20px 30px 34px}
+.cover .big-word{font-size:180px;line-height:1.75}
+.cover .cover-sub{margin-top:30px}
+.cover .big-word{line-height:1.45;margin-top:-6px;padding-bottom:58px}

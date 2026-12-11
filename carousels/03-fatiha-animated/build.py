@@ -74,7 +74,7 @@ S = []
 # 1 — HOOK (fully visible from frame 0: it is the grid/feed thumbnail; motion loops instead of entering)
 S.append(slide(1, f'''
   <div class="tag">🎧 صحّح تلاوتك</div>
-  <h1 class="hook">تقرؤها <b class="num pulse">17</b> مرة كل يوم…<br>و<em class="shine">شدّة واحدة</em> تقلب معناها!</h1>
+  <h1 class="hook"><span class="l1">تقرؤها <b class="num pulse">17</b> مرة كل يوم…</span><span class="l2"><em class="shine">وشدّة واحدة</em></span><span class="l3">تقلب معناها!</span></h1>
   <div class="word-card">
     <span class="wc-ref">سورة الفاتحة · 5</span>
     <span class="q big-word glow">{IYYAKA}</span>
