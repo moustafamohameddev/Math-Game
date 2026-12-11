@@ -1,0 +1,97 @@
+
+/* ===== 03 animated additions ===== */
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-14deg) scale(2.6)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes count{from{--n:0}to{--n:17}}
+@keyframes glow{0%,100%{text-shadow:0 0 0 rgba(232,199,122,0)}50%{text-shadow:0 0 34px rgba(232,170,60,.75)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+.a{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.a-pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.a-stamp{animation:stampIn .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0s)}
+.a-nudge{animation:nudge 1.2s ease-in-out infinite}
+.a-peek svg{animation:nudge 1.2s ease-in-out infinite}
+
+.c{text-align:center}
+.cover .hook{font-size:80px;line-height:1.25}
+.cover .hook>span{display:inline-block}
+.num{display:inline-block;min-width:1.3em;text-align:center;color:var(--gold)}
+.count{font-style:normal;animation:count 1.3s cubic-bezier(.2,.7,.3,1) .3s both;counter-reset:n var(--n)}
+.count::after{content:counter(n)}
+.word-card{margin-top:40px;background:var(--ink);border-radius:40px;padding:26px 30px 10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 30px 70px rgba(20,20,20,.25)}
+.wc-ref{font:800 26px var(--ui);color:#E8C77A;background:rgba(232,199,122,.12);padding:6px 22px;border-radius:30px}
+.big-word{font-size:200px;line-height:1.55;color:#fff}
+.glow{animation:glow 2.4s ease-in-out infinite}
+.cover-sub{font:700 38px/1.5 var(--ui);text-align:center;color:var(--ink-2);margin-top:34px} .cover-sub span{color:var(--red)}
+
+.sum{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 30px}
+.sum>i{font:900 44px var(--ui);color:var(--muted);font-style:normal}
+.rk{background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:26px;width:140px;padding:14px 0;display:flex;flex-direction:column;align-items:center}
+.rk b{font:900 70px/1.1 var(--ui);color:var(--gold)} .rk span{font:700 26px var(--ui);color:var(--ink-2)}
+.eq{align-self:center;background:var(--ink);color:#fff;font:800 44px var(--ui);padding:22px 44px;border-radius:40px} .eq b{color:#E8C77A;font-size:64px}
+.lead{margin-top:34px;font-size:36px}
+
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{border-radius:34px;padding:22px 20px 26px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.card.ok{background:var(--green-bg);border:3px solid var(--green-line)}
+.card.bad{background:var(--red-bg);border:3px solid var(--red-line);animation:up .8s cubic-bezier(.2,.8,.2,1) both,shake .5s ease 2s;animation-delay:var(--d,0s),2.1s}
+.badge{font:900 30px var(--ui);color:#fff;padding:6px 24px;border-radius:30px}
+.ok .badge{background:var(--green)} .bad .badge{background:var(--red)}
+.card .w{font-size:120px;line-height:1.7;position:relative}
+.card small{font:700 28px var(--ui);color:var(--ink-2)}
+.strike::after{content:"";position:absolute;inset-inline:-10px;top:52%;height:9px;background:var(--red);border-radius:6px;transform-origin:right;animation:strike .4s ease both 1.8s}
+.sun{position:absolute;width:110px;left:-20px;top:-20px;animation:rise .8s cubic-bezier(.2,.8,.2,1) both 2.3s}
+.sun .rays{transform-origin:100px 100px;animation:spin 8s linear infinite}
+
+.ev{background:var(--gold-bg);border:3px solid var(--gold-line)} .ev-v{font-size:62px;line-height:1.9;color:var(--ink);text-align:center}
+.quote p b{color:#E8C77A}
+
+.myth{position:relative;background:#fff;border:3px dashed var(--line);border-radius:36px;padding:56px 30px;font:900 56px/1.4 var(--ui);text-align:center;color:var(--ink-2)}
+.q-mark{color:var(--gold);font-size:80px;vertical-align:-20px;margin:0 8px}
+.stamp{position:absolute;left:40px;bottom:-34px;border:8px solid var(--red);color:var(--red);font:900 54px var(--ui);padding:6px 30px;border-radius:18px;background:rgba(253,242,240,.94);box-shadow:0 10px 30px rgba(180,71,63,.25)}
+.myth+.lead{margin-top:60px}
+
+.pair2{display:flex;justify-content:center;gap:40px;margin-bottom:24px}
+.pair2 .q{font-size:76px;background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:28px;padding:0 30px}
+.card.mk{background:var(--gold-bg);border:3px solid var(--gold-line);gap:6px}
+.letter{font:900 110px/1.2 var(--ui);color:var(--gold)}
+.card.mk small{font-weight:600;font-size:27px;line-height:1.5;text-align:center}
+.fact{margin-top:26px;font-size:29px} .fact b{color:#E8C77A}
+
+.use p .q{font-size:44px}
+.opts .opt{font-size:60px}
+.acts{margin-top:34px}
+.big-q{text-align:center}
+
+.quote p{font-size:36px;line-height:1.75} .quote cite{font-size:28px}
+.myth{padding:80px 30px;font-size:60px}
+.ev-v{font-size:70px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.shine{background:linear-gradient(100deg,var(--red) 40%,#F08A7E 50%,var(--red) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 2.8s ease-in-out infinite}
+
+/* cover v2: centered, balanced */
+.cover .body{align-items:center;text-align:center;justify-content:center;padding-top:0}
+.cover .tag{align-self:center}
+.cover .hook{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px;letter-spacing:0}
+.cover .hook .l1{font-size:66px;font-weight:800;color:var(--ink-2)}
+.cover .hook .l2{font-size:118px;line-height:1.15}
+.cover .hook .l3{font-size:84px;line-height:1.15}
+.cover .hook em::after{bottom:14px;height:24px}
+.num{min-width:0;margin:0 6px}
+.cover .word-card{width:100%;margin-top:36px;padding:20px 30px 34px}
+.cover .big-word{font-size:180px;line-height:1.75}
+.cover .cover-sub{margin-top:30px}
+.cover .big-word{line-height:1.45;margin-top:-6px;padding-bottom:58px}
+/* cover v3: solid, fully legible red; motion moves to the underline */
+.cover .hook em.shine{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--red)!important;animation:none;padding:0 10px}
+@keyframes sweep{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+.cover .hook em.shine::after{background:#F6D3CF;transform-origin:right;animation:sweep 3s ease-in-out infinite;bottom:10px;height:26px}
+.cover .hook .l2{padding-top:18px}
