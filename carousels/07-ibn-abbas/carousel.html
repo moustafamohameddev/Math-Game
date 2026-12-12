@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>حكاية من السيرة · 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Light gold style — same identity as the first carousel */
+:root{
+  --gold:#A8812F; --gold-soft:#F3E7CC; --gold-bg:#FBF6EA; --gold-line:#EDD9AE;
+  --green:#2F7D4F; --green-soft:#CDEBD6; --green-bg:#EEF7F0; --green-line:#BFE3C9;
+  --red:#B4473F; --red-soft:#F6D3CF; --red-bg:#FDF2F0; --red-line:#EBC3BD;
+  --ink:#1B1B1B; --ink-2:#3a3a3a; --muted:#7A7A7A; --paper:#FFFEFB; --line:#E9E1CF;
+  --ui:'Tajawal',sans-serif; --q:'Amiri Quran','Amiri',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d4c7;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0;font-family:var(--ui);color:var(--ink)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--paper);padding:0 96px;display:flex;flex-direction:column}
+.slide::before{content:"";position:absolute;inset:28px;border:2px solid var(--line);border-radius:36px;pointer-events:none}
+.q{font-family:var(--q);font-weight:400}
+.g{color:var(--gold)}
+b{font-weight:800}
+
+/* chrome */
+.prog{position:absolute;top:46px;inset-inline:100px;display:flex;gap:8px;z-index:2}
+.prog i{flex:1;height:7px;border-radius:6px;background:#ECE5D4} .prog i.on{background:var(--gold)}
+.head{display:flex;align-items:center;gap:24px;padding-top:84px;position:relative;z-index:1}
+.avatar{width:112px;height:112px;border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 6px var(--gold-soft)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.name{font:800 42px/1.1 var(--ui)}
+.handle{font:500 28px var(--ui);color:var(--muted);text-align:right;margin-top:6px}
+.counter{margin-inline-start:auto;direction:ltr;font:700 28px var(--ui);color:var(--gold);background:var(--gold-bg);border:2px solid var(--gold-soft);padding:10px 24px;border-radius:40px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:24px 0 66px;border-top:2px solid var(--line);font:500 27px var(--ui);color:var(--muted);position:relative;z-index:1}
+.foot b{color:var(--gold);unicode-bidi:isolate}
+.swipe{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800}
+.arr{width:40px;height:40px}
+.peek{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:150px;background:var(--gold);border-radius:0 80px 80px 0;display:grid;place-items:center;color:#fff;z-index:3;box-shadow:0 8px 24px rgba(168,129,47,.35)}
+.peek svg{width:30px;height:30px}
+
+/* shared */
+.t{font:800 62px/1.3 var(--ui);color:var(--gold);margin-bottom:38px}
+.t .g{color:var(--ink)}
+.lead{font:500 38px/1.7 var(--ui);color:var(--ink-2)}
+.big-q{font:800 54px/1.45 var(--ui);color:var(--ink);margin-top:24px}
+mark{background:none;color:inherit;border-radius:12px;padding:0 10px}
+.nahy mark,mark.hl{background:#F2C9C3;color:var(--ink)}
+.amr mark{background:var(--green-line);color:var(--ink)}
+.chip{flex:1;border-radius:30px;padding:12px 24px 22px;display:flex;flex-direction:column;align-items:center}
+.chip .ref{font:700 24px var(--ui);color:var(--muted)}
+.chip .q{font-size:52px;line-height:1.7}
+.chip.nahy{background:var(--red-bg);border:3px solid var(--red-line)}
+.chip.amr{background:var(--green-bg);border:3px solid var(--green-line)}
+.vs{font:800 36px var(--ui);color:var(--muted)}
+.save-hint{align-self:center;margin-top:34px;font:800 32px var(--ui);background:var(--gold);color:#fff;padding:16px 38px;border-radius:50px;box-shadow:0 10px 30px rgba(168,129,47,.35)}
+
+/* 1 cover */
+.cover{background:radial-gradient(circle at 80% 10%,#FFF4DA 0,transparent 45%),radial-gradient(circle at 10% 95%,#EAF5EC 0,transparent 40%),var(--paper)}
+.cover .body{justify-content:flex-start;padding-top:28px}
+.tag{align-self:flex-start;font:800 28px var(--ui);background:var(--ink);color:#fff;padding:10px 26px;border-radius:40px}
+.hook{font:900 96px/1.14 var(--ui);margin-top:18px;letter-spacing:-1px}
+.hook em{font-style:normal;color:var(--red);position:relative;z-index:0}
+.hook em::after{content:"";position:absolute;inset-inline:0;bottom:8px;height:18px;background:var(--red-soft);z-index:-1;border-radius:8px}
+.cover-card{margin-top:44px;background:#fff;border:3px solid var(--line);border-radius:40px;padding:22px 30px 30px;box-shadow:0 24px 60px rgba(80,60,20,.10);position:relative}
+.cq-ref{position:absolute;top:-22px;right:40px;background:var(--gold);color:#fff;font:800 26px var(--ui);padding:6px 22px;border-radius:30px}
+.cover-verse{font-size:50px;text-align:center;line-height:1.8}
+.pair{display:flex;align-items:center;gap:20px}
+.cover-sub{font:700 36px/1.5 var(--ui);text-align:center;color:var(--ink-2);margin-top:36px} .cover-sub span{color:var(--gold)}
+.cover .save-hint{margin-top:24px;font-size:32px;padding:16px 38px}
+
+/* 2 rows */
+.rows{display:flex;flex-direction:column;gap:20px;margin-bottom:40px}
+.row{display:flex;align-items:center;gap:26px;border-radius:28px;padding:12px 30px 20px}
+.row.nahy{background:var(--red-bg)} .row.amr{background:var(--green-bg)}
+.row .ref{font:700 26px var(--ui);color:var(--muted);width:160px;flex-shrink:0;padding-top:10px}
+.row .q{font-size:50px;line-height:1.9}
+
+/* 3 cols */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.col{border-radius:30px;padding:26px 28px 30px;display:flex;flex-direction:column}
+.col.nahy{background:var(--red-bg);border:3px solid var(--red-line)} .col.amr{background:var(--green-bg);border:3px solid var(--green-line)}
+.col-h{font:700 28px var(--ui);color:var(--muted)} .col-h .q{font-size:46px;color:var(--ink);display:block;line-height:1.8}
+.col-ctx{font:800 36px/1.35 var(--ui);margin:4px 0 16px}
+.col ul{list-style:none;display:flex;flex-direction:column;gap:10px;font:500 31px/1.5 var(--ui);color:var(--ink-2);flex:1}
+.col li{padding-inline-start:26px;position:relative} .col li::before{content:"";position:absolute;right:0;top:19px;width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.35}
+.col-tag{margin-top:22px;align-self:flex-start;font:800 28px var(--ui);padding:8px 22px;border-radius:30px;color:#fff}
+.nahy .col-tag{background:var(--red)} .amr .col-tag{background:var(--green)}
+
+/* 4 evidence */
+.ev{border-radius:28px;padding:20px 30px 14px;margin-bottom:20px}
+.ev.nahy{background:var(--red-bg)} .ev.amr{background:var(--green-bg)}
+.ev-h{display:flex;justify-content:space-between;font:500 24px var(--ui);color:var(--muted)} .ev-h b{color:var(--ink);font-size:30px}
+.ev-v{font-size:44px;line-height:2.15;margin-top:2px;color:#8a8a8a}
+.ev-v mark{color:var(--ink)}
+.fact,.quote,.use,.bonus{background:var(--ink);color:#fff;border-radius:32px}
+.fact{display:flex;align-items:center;gap:18px;margin-top:14px;padding:22px 30px;font:700 30px/1.6 var(--ui)}
+.fact .star{width:46px;height:46px;color:#E8C77A;flex-shrink:0} .fact .q{font-size:38px;color:#F3E7CC}
+
+/* 5 quotes */
+.quote{padding:28px 36px;margin-bottom:20px}
+.quote p{font:500 32px/1.75 var(--ui);color:#eee} .quote p .q{font-size:40px;color:#F3E7CC}
+.quote b{color:#E8C77A}
+.quote cite{display:block;margin-top:12px;font:800 26px var(--ui);color:#E8C77A;font-style:normal}
+.quote.small{background:var(--gold-bg);color:var(--ink);border:3px solid var(--gold-line)}
+.quote.small p{color:var(--ink-2);font-size:31px} .quote.small b{color:var(--gold)} .quote.small cite{color:var(--gold)}
+.honesty{font:500 26px/1.65 var(--ui);color:var(--muted);border-top:2px dashed var(--line);padding-top:16px}
+
+/* 6 use */
+.use{background:var(--gold-bg);color:var(--ink);border:3px solid var(--line);padding:22px 30px 26px;margin-bottom:18px}
+.use:first-of-type{background:var(--ink);color:#fff;border-color:var(--ink)}
+.use:first-of-type p{color:#eee} .use:first-of-type .u-h{color:#E8C77A} .use:first-of-type p .q{color:#F3E7CC}
+.u-h{display:flex;align-items:center;gap:16px;font:800 36px var(--ui);color:var(--gold);margin-bottom:6px}
+.u-i{width:48px;height:48px;border-radius:14px;background:var(--gold);color:#fff;display:grid;place-items:center;font:800 28px var(--ui)}
+.use p{font:500 31px/1.6 var(--ui);color:var(--ink-2)} .use p .q{font-size:38px;color:var(--ink)}
+.map{display:flex;gap:14px;margin-top:14px}
+.m{flex:1;border-radius:20px;padding:4px 18px 12px;font:800 28px var(--ui);text-align:center;color:var(--ink)} .m .q{font-size:40px}
+.m.nahy{background:var(--red-soft)} .m.amr{background:var(--green-soft)}
+
+/* 7 quiz */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:30px;padding:24px;display:flex;align-items:center;justify-content:center;gap:20px;font:900 66px var(--ui)}
+.opt i{font-style:normal;width:62px;height:62px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:900 30px var(--ui)}
+.bonus{margin-top:34px;padding:22px 30px;font:500 32px/1.6 var(--ui)} .bonus b{color:#E8C77A}
+.cta-line{margin-top:28px;font:800 36px var(--ui);color:var(--red);text-align:center}
+
+/* 8 takeaway */
+.takeaway{background:radial-gradient(circle at 85% 8%,#FFF4DA 0,transparent 45%),var(--paper)}
+.tk-box{background:var(--ink);color:#fff;border-radius:40px;padding:40px 48px 20px}
+.tk-k{font:800 30px var(--ui);color:#E8C77A;margin-bottom:24px}
+.tk{font:900 72px/1.3 var(--ui);margin-bottom:28px} .tk .g{color:#E8C77A}
+.tk-refs{display:flex;gap:20px;margin-top:30px}
+.tk-refs .q{font-size:48px}
+
+/* 9 cta */
+.cta-head{display:flex;align-items:center;gap:34px;margin-bottom:44px}
+.avatar-lg{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px var(--gold-soft)}
+.cta-head div{display:flex;flex-direction:column;gap:6px}
+.cta-head b{font:800 48px var(--ui)} .cta-head span{font:500 28px var(--ui);color:var(--muted);text-align:right}
+.cta-head em{font:700 27px var(--ui);font-style:normal;color:var(--gold);margin-top:6px}
+.acts{display:flex;flex-direction:column;gap:18px}
+.act{display:flex;align-items:center;gap:24px;border:3px solid var(--line);background:#fff;border-radius:30px;padding:22px 30px}
+.a-i{font-size:50px;width:70px;text-align:center}
+.act b{display:block;font:800 38px var(--ui)} .act small{font:500 27px var(--ui);color:var(--muted)}
+.act.main{background:var(--gold);border-color:var(--gold);color:#fff} .act.main small{color:#fff3d6}
+.follow{margin-top:30px;text-align:center;font:800 34px var(--ui);color:var(--gold)}
+
+/* ===== 02 Rajab additions ===== */
+.c{text-align:center} .r{color:var(--red)}
+.cover .hook{font-size:84px}
+.scene-card{margin-top:30px;border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(30,30,50,.22);background:#fff;border:3px solid var(--line)}
+.scene{display:block;width:100%;height:330px}
+.scene-verse{display:flex;align-items:center;justify-content:center;gap:22px;padding:4px 24px 14px}
+.scene-verse .cq-ref{position:static;flex-shrink:0}
+.scene-verse .q{font-size:58px;line-height:1.8}
+.ring-wrap{display:flex;justify-content:center;margin:-10px 0 6px}
+.lead.c{font-size:34px;line-height:1.6}
+.lead.sm{font-size:31px;line-height:1.6;margin-bottom:24px}
+.ev{background:var(--gold-bg);border:3px solid var(--gold-line)}
+.ev-v{font-size:42px;line-height:2.05}
+.ev-v mark{background:var(--gold-soft)}
+.fact b{color:#E8C77A}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tm{background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:28px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;justify-content:flex-end}
+.tm b{font:900 36px var(--ui);color:var(--gold)} .tm span{font:500 26px/1.45 var(--ui);color:var(--ink-2)}
+.tm.k{background:var(--gold);border-color:var(--gold)} .tm.k b{color:#fff} .tm.k span{color:#fff7e3}
+.tm.k .kaaba path:nth-child(4){fill:#F6D98E}
+.rajab-card{margin-top:22px;display:flex;align-items:center;gap:10px;background:var(--red-bg);border:3px solid var(--red-line);border-radius:32px;padding:24px 28px}
+.rc-t{flex:1}
+.rc-tag{display:inline-block;background:var(--red);color:#fff;font:900 34px var(--ui);padding:4px 26px;border-radius:30px}
+.rc-t p{font:600 30px/1.6 var(--ui);color:var(--ink);margin-top:10px}
+.rc-t cite{display:block;font:800 24px var(--ui);color:var(--red);font-style:normal;margin-top:6px}
+.route{width:290px;flex-shrink:0}
+.qt{font-family:var(--q);color:var(--ink);font-size:58px}
+.scale-wrap{display:flex;justify-content:center;margin:-10px 0 18px} .scale{width:470px}
+.t-row{display:flex;align-items:center;justify-content:space-between} .t-row .t{margin-bottom:24px}
+.opt{font-size:40px;flex-direction:column;gap:12px;padding:26px 10px}
+.big-q{text-align:center}
+.tk{font-size:68px}
+.tk-verse{margin-top:30px;background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:30px;padding:10px 24px 18px;display:flex;flex-direction:column;align-items:center}
+.tk-verse .ref{font:700 24px var(--ui);color:var(--muted)} .tk-verse .q{font-size:62px;line-height:1.7}
+
+/* ===== 03 animated additions ===== */
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-14deg) scale(2.6)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes count{from{--n:0}to{--n:17}}
+@keyframes glow{0%,100%{text-shadow:0 0 0 rgba(232,199,122,0)}50%{text-shadow:0 0 34px rgba(232,170,60,.75)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+.a{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.a-pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.a-stamp{animation:stampIn .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0s)}
+.a-nudge{animation:nudge 1.2s ease-in-out infinite}
+.a-peek svg{animation:nudge 1.2s ease-in-out infinite}
+
+.c{text-align:center}
+.cover .hook{font-size:80px;line-height:1.25}
+.cover .hook>span{display:inline-block}
+.num{display:inline-block;min-width:1.3em;text-align:center;color:var(--gold)}
+.count{font-style:normal;animation:count 1.3s cubic-bezier(.2,.7,.3,1) .3s both;counter-reset:n var(--n)}
+.count::after{content:counter(n)}
+.word-card{margin-top:40px;background:var(--ink);border-radius:40px;padding:26px 30px 10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 30px 70px rgba(20,20,20,.25)}
+.wc-ref{font:800 26px var(--ui);color:#E8C77A;background:rgba(232,199,122,.12);padding:6px 22px;border-radius:30px}
+.big-word{font-size:200px;line-height:1.55;color:#fff}
+.glow{animation:glow 2.4s ease-in-out infinite}
+.cover-sub{font:700 38px/1.5 var(--ui);text-align:center;color:var(--ink-2);margin-top:34px} .cover-sub span{color:var(--red)}
+
+.sum{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 30px}
+.sum>i{font:900 44px var(--ui);color:var(--muted);font-style:normal}
+.rk{background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:26px;width:140px;padding:14px 0;display:flex;flex-direction:column;align-items:center}
+.rk b{font:900 70px/1.1 var(--ui);color:var(--gold)} .rk span{font:700 26px var(--ui);color:var(--ink-2)}
+.eq{align-self:center;background:var(--ink);color:#fff;font:800 44px var(--ui);padding:22px 44px;border-radius:40px} .eq b{color:#E8C77A;font-size:64px}
+.lead{margin-top:34px;font-size:36px}
+
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{border-radius:34px;padding:22px 20px 26px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.card.ok{background:var(--green-bg);border:3px solid var(--green-line)}
+.card.bad{background:var(--red-bg);border:3px solid var(--red-line);animation:up .8s cubic-bezier(.2,.8,.2,1) both,shake .5s ease 2s;animation-delay:var(--d,0s),2.1s}
+.badge{font:900 30px var(--ui);color:#fff;padding:6px 24px;border-radius:30px}
+.ok .badge{background:var(--green)} .bad .badge{background:var(--red)}
+.card .w{font-size:120px;line-height:1.7;position:relative}
+.card small{font:700 28px var(--ui);color:var(--ink-2)}
+.strike::after{content:"";position:absolute;inset-inline:-10px;top:52%;height:9px;background:var(--red);border-radius:6px;transform-origin:right;animation:strike .4s ease both 1.8s}
+.sun{position:absolute;width:110px;left:-20px;top:-20px;animation:rise .8s cubic-bezier(.2,.8,.2,1) both 2.3s}
+.sun .rays{transform-origin:100px 100px;animation:spin 8s linear infinite}
+
+.ev{background:var(--gold-bg);border:3px solid var(--gold-line)} .ev-v{font-size:62px;line-height:1.9;color:var(--ink);text-align:center}
+.quote p b{color:#E8C77A}
+
+.myth{position:relative;background:#fff;border:3px dashed var(--line);border-radius:36px;padding:56px 30px;font:900 56px/1.4 var(--ui);text-align:center;color:var(--ink-2)}
+.q-mark{color:var(--gold);font-size:80px;vertical-align:-20px;margin:0 8px}
+.stamp{position:absolute;left:40px;bottom:-34px;border:8px solid var(--red);color:var(--red);font:900 54px var(--ui);padding:6px 30px;border-radius:18px;background:rgba(253,242,240,.94);box-shadow:0 10px 30px rgba(180,71,63,.25)}
+.myth+.lead{margin-top:60px}
+
+.pair2{display:flex;justify-content:center;gap:40px;margin-bottom:24px}
+.pair2 .q{font-size:76px;background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:28px;padding:0 30px}
+.card.mk{background:var(--gold-bg);border:3px solid var(--gold-line);gap:6px}
+.letter{font:900 110px/1.2 var(--ui);color:var(--gold)}
+.card.mk small{font-weight:600;font-size:27px;line-height:1.5;text-align:center}
+.fact{margin-top:26px;font-size:29px} .fact b{color:#E8C77A}
+
+.use p .q{font-size:44px}
+.opts .opt{font-size:60px}
+.acts{margin-top:34px}
+.big-q{text-align:center}
+
+.quote p{font-size:36px;line-height:1.75} .quote cite{font-size:28px}
+.myth{padding:80px 30px;font-size:60px}
+.ev-v{font-size:70px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.shine{background:linear-gradient(100deg,var(--red) 40%,#F08A7E 50%,var(--red) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 2.8s ease-in-out infinite}
+
+/* cover v2: centered, balanced */
+.cover .body{align-items:center;text-align:center;justify-content:center;padding-top:0}
+.cover .tag{align-self:center}
+.cover .hook{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px;letter-spacing:0}
+.cover .hook .l1{font-size:66px;font-weight:800;color:var(--ink-2)}
+.cover .hook .l2{font-size:118px;line-height:1.15}
+.cover .hook .l3{font-size:84px;line-height:1.15}
+.cover .hook em::after{bottom:14px;height:24px}
+.num{min-width:0;margin:0 6px}
+.cover .word-card{width:100%;margin-top:36px;padding:20px 30px 34px}
+.cover .big-word{font-size:180px;line-height:1.75}
+.cover .cover-sub{margin-top:30px}
+.cover .big-word{line-height:1.45;margin-top:-6px;padding-bottom:58px}
+/* cover v3: solid, fully legible red; motion moves to the underline */
+.cover .hook em.shine{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--red)!important;animation:none;padding:0 10px}
+@keyframes sweep{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+.cover .hook em.shine::after{background:#F6D3CF;transform-origin:right;animation:sweep 3s ease-in-out infinite;bottom:10px;height:26px}
+.cover .hook .l2{padding-top:18px}
+
+/* ===== 07 حكاية من السيرة ===== */
+.hadith{font-family:'Amiri',serif;font-weight:700;color:var(--ink)}
+.body{justify-content:flex-start;padding-top:22px}
+.scene{position:relative;border-radius:34px;overflow:hidden;box-shadow:0 24px 60px rgba(60,40,10,.22);flex-shrink:0}
+.scene img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 7s ease-out both;transform-origin:60% 50%}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.0)}}
+.scene .ai{position:absolute;bottom:14px;left:18px;font:700 19px var(--ui);color:#fff;background:rgba(0,0,0,.38);padding:3px 14px;border-radius:20px}
+
+/* cover */
+.cover .body{align-items:center;text-align:center;padding-top:20px}
+.cover-scene{width:100%;height:500px}
+.cover-scene img{animation:kbc 7s ease-in-out infinite alternate}
+@keyframes kbc{from{transform:scale(1.0)}to{transform:scale(1.1)}}
+.cv-tag{margin-top:30px;background:#F6C451;color:var(--ink);font:800 28px var(--ui);padding:8px 28px;border-radius:30px}
+.cv-h{font-size:84px;line-height:1.5;margin-top:10px}
+.cv-sub{font:500 36px/1.55 var(--ui);color:var(--ink-2)} .cv-sub b{color:var(--gold);font-weight:900}
+.pulse{animation:pls 2.2s ease-in-out infinite}
+@keyframes pls{50%{transform:scale(1.06)}}
+
+/* wasiyya slides */
+.w-top{display:flex;justify-content:center}
+.w-pill{font:800 26px var(--ui);color:var(--gold);background:var(--gold-bg);border:2px solid var(--gold-line);padding:6px 26px;border-radius:30px}
+.w-scene{width:100%;height:400px;margin-top:16px}
+.w-h{font-size:66px;line-height:1.55;text-align:center;margin:14px 0 6px;color:var(--gold)}
+.w-h.long{font-size:38px;line-height:1.75;color:var(--ink)}
+.mean,.kid{border-radius:26px;padding:14px 24px;margin-top:12px}
+.mean{background:var(--gold-bg);border:2px solid var(--gold-line)}
+.kid{background:var(--green-bg);border:2px solid var(--green-line)}
+.mean b,.kid b{font:900 24px var(--ui);display:block}
+.mean b{color:var(--gold)} .kid b{color:var(--green)}
+.mean p,.kid p{font:500 29px/1.55 var(--ui);color:var(--ink)}
+.mean small{display:block;font:600 21px var(--ui);color:var(--muted);margin-top:4px}
+.w5 .w-scene{height:330px}
+.src-box{margin-top:12px;text-align:center;font:700 23px var(--ui);color:var(--ink-2);background:#fff;border:2px dashed var(--gold-line);border-radius:18px;padding:8px 16px}
+
+/* CTA */
+.save-chip{align-self:center;background:#F6C451;color:var(--ink);font:800 30px var(--ui);padding:12px 32px;border-radius:40px}
+.end-h{font:900 72px/1.3 var(--ui);text-align:center;margin-top:30px} .end-h span{color:var(--gold)}
+.recap{display:flex;justify-content:center;gap:18px;margin-top:30px}
+.recap i{font:900 44px var(--ui);font-style:normal;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--gold-bg);border:3px solid var(--gold);color:var(--gold)}
+.cbox{margin-top:40px;background:#1A1A24;border-radius:36px;padding:30px 34px;box-shadow:0 24px 60px rgba(20,20,30,.3)}
+.cbox p{font:800 38px/1.5 var(--ui);color:#fff;text-align:center}
+.kw{display:inline-block;background:#F6C451;color:var(--ink);border-radius:16px;padding:0 20px;margin:0 6px}
+.cfield{margin-top:22px;display:flex;align-items:center;justify-content:space-between;background:#2A2A36;border:2px solid #3A3A48;border-radius:60px;padding:12px 14px 12px 34px}
+.typed{font:900 44px var(--ui);color:#fff;overflow:hidden;white-space:nowrap;border-left:4px solid #F6C451;padding-left:8px;animation:type 1.2s steps(5) 1.4s both,caret .7s step-end infinite}
+@keyframes type{from{max-width:0}to{max-width:220px}}
+@keyframes caret{50%{border-color:transparent}}
+.cbtn{order:-1;background:var(--gold);color:#fff;font:900 32px var(--ui);padding:14px 40px;border-radius:50px;animation:pop .5s ease both 2.6s}
+.end-sub{font:700 32px var(--ui);text-align:center;margin-top:34px;color:var(--ink-2)}
+/* v2 spacing */
+.w-scene{height:470px}
+.w5 .w-scene{height:400px}
+.mean p,.kid p{font-size:31px}
+.cover-scene{height:540px}
+.cover .body{justify-content:center;padding-top:0}
+.slide[data-n="7"] .body{justify-content:center;padding-top:0}
+</style>
+</head>
+<body>
+<section class="slide cover" data-n="1"><div class="prog"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">1 / 7</div></div><div class="body">
+  <div class="scene cover-scene"><img src="assets/scene_road.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <div class="cv-tag pulse">حكاية من السيرة · الحلقة ١</div>
+  <h1 class="cv-h hadith">«يَا غُلاَمُ إِنِّي أُعَلِّمُكَ كَلِمَاتٍ»</h1>
+  <p class="cv-sub">وصيّة النبي صلى الله عليه وسلم لابن عباس وهو غلام…<br><b>5 كلمات</b> علّمها لطفلك الليلة</p>
+</div><div class="foot"><span>حكاية من السيرة</span><span class="swipe a-nudge">الوصية الأولى <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide w" data-n="2"><div class="prog"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">2 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">الوصية 1 من 5</span></div>
+  <div class="scene w-scene a" style="--d:0.1s"><img src="assets/scene_lantern.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <p class="hadith w-h a" style="--d:0.45s">«احْفَظِ اللَّهَ يَحْفَظْكَ»</p>
+  <div class="mean a" style="--d:0.9s"><b>المعنى</b><p>احفظ أوامر الله بالامتثال، ونواهيه بالاجتناب، وقِف عند حدوده… يحفظك الله في دينك ودنياك؛ فالجزاء من جنس العمل.<small>— ابن رجب، جامع العلوم والحكم (بتصرّف)</small></p></div>
+  <div class="kid a" style="--d:1.4s"><b>علّمها لطفلك</b><p>صلِّ صلاتك، وقل الصدق، وابتعد عمّا نهى الله عنه… والله يحفظك.</p></div>
+  
+</div><div class="foot"><span>حكاية من السيرة</span><span class="swipe a-nudge">الوصية التالية <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide w" data-n="3"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">3 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">الوصية 2 من 5</span></div>
+  <div class="scene w-scene a" style="--d:0.1s"><img src="assets/scene_door.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <p class="hadith w-h a" style="--d:0.45s">«احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ»</p>
+  <div class="mean a" style="--d:0.9s"><b>المعنى</b><p>«تُجاهك» يعني: أمامك. من حفظ الله وجد الله معه: يحفظه ويؤيّده ويوفّقه في كل أحواله.<small>— ابن رجب، جامع العلوم والحكم (بتصرّف)</small></p></div>
+  <div class="kid a" style="--d:1.4s"><b>علّمها لطفلك</b><p>لما تكون مع ربنا وأنت مرتاح… هتلاقيه معاك لما تحتاجه.</p></div>
+  
+</div><div class="foot"><span>حكاية من السيرة</span><span class="swipe a-nudge">الوصية التالية <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide w" data-n="4"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">4 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">الوصية 3 من 5</span></div>
+  <div class="scene w-scene a" style="--d:0.1s"><img src="assets/scene_crescent.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <p class="hadith w-h a long" style="--d:0.45s">«إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ»</p>
+  <div class="mean a" style="--d:0.9s"><b>المعنى</b><p>اطلب حاجتك من الله أولًا، واستعن به في كل أمرك.</p></div>
+  <div class="kid a" style="--d:1.4s"><b>علّمها لطفلك</b><p>قبل المذاكرة أو الامتحان قل: «يا ربّ أعنّي».</p></div>
+  
+</div><div class="foot"><span>حكاية من السيرة</span><span class="swipe a-nudge">الوصية التالية <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide w" data-n="5"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">5 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">الوصية 4 من 5</span></div>
+  <div class="scene w-scene a" style="--d:0.1s"><img src="assets/scene_palm.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <p class="hadith w-h a long" style="--d:0.45s">«وَاعْلَمْ أَنَّ الأُمَّةَ لَوِ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوكَ بِشَيْءٍ لَمْ يَنْفَعُوكَ إِلاَّ بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ لَكَ وَلَوِ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوكَ بِشَيْءٍ لَمْ يَضُرُّوكَ إِلاَّ بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ عَلَيْكَ»</p>
+  <div class="mean a" style="--d:0.9s"><b>المعنى</b><p>لن يصل إليك نفع ولا ضرّ… إلا بما كتبه الله لك أو عليك.</p></div>
+  <div class="kid a" style="--d:1.4s"><b>علّمها لطفلك</b><p>لا تخف من أحد، ولا تقلق من كلام الناس… وتوكّل على الله.</p></div>
+  
+</div><div class="foot"><span>حكاية من السيرة</span><span class="swipe a-nudge">الوصية التالية <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide w w5" data-n="6"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">6 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">الوصية 5 من 5</span></div>
+  <div class="scene w-scene a" style="--d:0.1s"><img src="assets/scene_qalam.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <p class="hadith w-h a" style="--d:0.45s">«رُفِعَتِ الأَقْلاَمُ وَجَفَّتِ الصُّحُفُ»</p>
+  <div class="mean a" style="--d:0.9s"><b>المعنى</b><p>كل شيء مكتوب عند الله… فاطمئن، واعمل ما عليك.</p></div>
+  <div class="kid a" style="--d:1.4s"><b>علّمها لطفلك</b><p>اجتهد وذاكر واعمل… واترك النتيجة على الله.</p></div>
+  <div class="src-box a" style="--d:1.9s">رواه الترمذي (2516) وقال: «حديث حسن صحيح»، وصحّحه الألباني</div>
+</div><div class="foot"><span>حكاية من السيرة</span><span class="swipe a-nudge">سؤال لطفلك <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="7"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">7 / 7</div></div><div class="body">
+  <div class="save-chip a" style="--d:0s">🔖 احفظها… واقرأها لطفلك قبل النوم</div>
+  <h2 class="end-h a" style="--d:0.2s">سؤال لطفلك الليلة 🌙<br><span>أيّ وصية حفظتها؟</span></h2>
+  <div class="recap a" style="--d:0.6s"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+  <div class="cbox a-pop" style="--d:0.9s">
+    <p>اكتب <b class="kw">حكاية</b> وأرسل لك <br>ورقة نشاط للأطفال بالوصايا الخمس 🎁</p>
+    <div class="cfield"><span class="typed">حكاية</span><span class="cbtn">نشر</span></div>
+  </div>
+  <p class="end-sub a" style="--d:2.6s">📤 أرسلها لأم أو أب يعلّم أولاده</p>
+</div><div class="foot"><span>حكاية من السيرة</span><b dir="ltr">@moustafamohamed.official</b></div></section>
+</body>
+</html>

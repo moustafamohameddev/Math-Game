@@ -1,0 +1,57 @@
+
+/* ===== 07 حكاية من السيرة ===== */
+.hadith{font-family:'Amiri',serif;font-weight:700;color:var(--ink)}
+.body{justify-content:flex-start;padding-top:22px}
+.scene{position:relative;border-radius:34px;overflow:hidden;box-shadow:0 24px 60px rgba(60,40,10,.22);flex-shrink:0}
+.scene img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 7s ease-out both;transform-origin:60% 50%}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.0)}}
+.scene .ai{position:absolute;bottom:14px;left:18px;font:700 19px var(--ui);color:#fff;background:rgba(0,0,0,.38);padding:3px 14px;border-radius:20px}
+
+/* cover */
+.cover .body{align-items:center;text-align:center;padding-top:20px}
+.cover-scene{width:100%;height:500px}
+.cover-scene img{animation:kbc 7s ease-in-out infinite alternate}
+@keyframes kbc{from{transform:scale(1.0)}to{transform:scale(1.1)}}
+.cv-tag{margin-top:30px;background:#F6C451;color:var(--ink);font:800 28px var(--ui);padding:8px 28px;border-radius:30px}
+.cv-h{font-size:84px;line-height:1.5;margin-top:10px}
+.cv-sub{font:500 36px/1.55 var(--ui);color:var(--ink-2)} .cv-sub b{color:var(--gold);font-weight:900}
+.pulse{animation:pls 2.2s ease-in-out infinite}
+@keyframes pls{50%{transform:scale(1.06)}}
+
+/* wasiyya slides */
+.w-top{display:flex;justify-content:center}
+.w-pill{font:800 26px var(--ui);color:var(--gold);background:var(--gold-bg);border:2px solid var(--gold-line);padding:6px 26px;border-radius:30px}
+.w-scene{width:100%;height:400px;margin-top:16px}
+.w-h{font-size:66px;line-height:1.55;text-align:center;margin:14px 0 6px;color:var(--gold)}
+.w-h.long{font-size:38px;line-height:1.75;color:var(--ink)}
+.mean,.kid{border-radius:26px;padding:14px 24px;margin-top:12px}
+.mean{background:var(--gold-bg);border:2px solid var(--gold-line)}
+.kid{background:var(--green-bg);border:2px solid var(--green-line)}
+.mean b,.kid b{font:900 24px var(--ui);display:block}
+.mean b{color:var(--gold)} .kid b{color:var(--green)}
+.mean p,.kid p{font:500 29px/1.55 var(--ui);color:var(--ink)}
+.mean small{display:block;font:600 21px var(--ui);color:var(--muted);margin-top:4px}
+.w5 .w-scene{height:330px}
+.src-box{margin-top:12px;text-align:center;font:700 23px var(--ui);color:var(--ink-2);background:#fff;border:2px dashed var(--gold-line);border-radius:18px;padding:8px 16px}
+
+/* CTA */
+.save-chip{align-self:center;background:#F6C451;color:var(--ink);font:800 30px var(--ui);padding:12px 32px;border-radius:40px}
+.end-h{font:900 72px/1.3 var(--ui);text-align:center;margin-top:30px} .end-h span{color:var(--gold)}
+.recap{display:flex;justify-content:center;gap:18px;margin-top:30px}
+.recap i{font:900 44px var(--ui);font-style:normal;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--gold-bg);border:3px solid var(--gold);color:var(--gold)}
+.cbox{margin-top:40px;background:#1A1A24;border-radius:36px;padding:30px 34px;box-shadow:0 24px 60px rgba(20,20,30,.3)}
+.cbox p{font:800 38px/1.5 var(--ui);color:#fff;text-align:center}
+.kw{display:inline-block;background:#F6C451;color:var(--ink);border-radius:16px;padding:0 20px;margin:0 6px}
+.cfield{margin-top:22px;display:flex;align-items:center;justify-content:space-between;background:#2A2A36;border:2px solid #3A3A48;border-radius:60px;padding:12px 14px 12px 34px}
+.typed{font:900 44px var(--ui);color:#fff;overflow:hidden;white-space:nowrap;border-left:4px solid #F6C451;padding-left:8px;animation:type 1.2s steps(5) 1.4s both,caret .7s step-end infinite}
+@keyframes type{from{max-width:0}to{max-width:220px}}
+@keyframes caret{50%{border-color:transparent}}
+.cbtn{order:-1;background:var(--gold);color:#fff;font:900 32px var(--ui);padding:14px 40px;border-radius:50px;animation:pop .5s ease both 2.6s}
+.end-sub{font:700 32px var(--ui);text-align:center;margin-top:34px;color:var(--ink-2)}
+/* v2 spacing */
+.w-scene{height:470px}
+.w5 .w-scene{height:400px}
+.mean p,.kid p{font-size:31px}
+.cover-scene{height:540px}
+.cover .body{justify-content:center;padding-top:0}
+.slide[data-n="7"] .body{justify-content:center;padding-top:0}
