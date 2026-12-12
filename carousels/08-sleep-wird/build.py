@@ -93,7 +93,7 @@ S.append(slide(3, f'''
   <blockquote {a(.9, "quote a")}>
     <p class="hadi">«{H_KURSI}»</p>
   </blockquote>
-  <div {a(1.8, "fact a")}><span>فقال النبي {SAW}: <b class="hadi big">«{H_SADAQ}»</b></span></div>
+  <div {a(1.8, "fact a")}><span>فقال النبي {SAW}:<br><b class="hadi big">«{H_SADAQ}»</b></span></div>
   <div {a(2.4, "cite-chip a")}>صحيح البخاري · 5010</div>
 ''', "الورد الثاني"))
 
