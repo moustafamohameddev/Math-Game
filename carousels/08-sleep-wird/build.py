@@ -1,7 +1,9 @@
-"""Post 08 — «ورد النوم: 3 أوراد قبل النوم… ثابتة في صحيح البخاري».
-Quran text: api.quran.com (assets/quran.json). Hadith text: Sahih al-Bukhari 5010, 5009, 5017
-(assets/bukhari_*.json from fawazahmed0/hadith-api). Every quoted phrase is sliced from those files and asserted.
-Scenes: AI-generated, no people, labelled «تصوير تعبيري».
+"""Post 08 (Instagram) — «ورد النوم: 3 أوراد قبل النوم من صحيح البخاري».
+Style: the light typographic style of post 03 («إياك»): no pictures, a big black word-card hook,
+gold headings, black evidence cards. Animations are CSS; render_video.js turns each slide into an MP4.
+Quran text: api.quran.com (assets/quran.json). Hadith text: Bukhari 5010, 5009, 5017 and Muslim 1893
+(assets/*.json from fawazahmed0/hadith-api). Every quoted phrase is sliced from those files and asserted.
+The YouTube square images have their own build: youtube/build_youtube.py.
 Run: python3 build.py && node still.js && node render_video.js && ./make_reel.sh
 """
 import json, pathlib, re, unicodedata
@@ -10,6 +12,7 @@ HERE = pathlib.Path(__file__).parent
 nz = lambda x: unicodedata.normalize("NFC", x)
 Q = {k: nz(v.strip()) for k, v in json.load(open(HERE / "assets/quran.json", encoding="utf-8")).items()}
 B = {n: nz(json.load(open(HERE / f"assets/bukhari_{n}.json", encoding="utf-8"))["hadiths"][0]["text"]) for n in (5009, 5010, 5017)}
+M1893 = nz(json.load(open(HERE / "assets/muslim_1893.json", encoding="utf-8"))["hadiths"][0]["text"])
 
 
 def cut(text, start, end):
@@ -19,19 +22,22 @@ def cut(text, start, end):
 
 
 H_KURSI = cut(B[5010], "إِذَا أَوَيْتَ", "حَتَّى تُصْبِحَ")
+H_HOOK = cut(H_KURSI, "لَنْ يَزَالَ", "حَافِظٌ")
 H_SADAQ = cut(B[5010], "صَدَقَكَ", "ذَاكَ شَيْطَانٌ")
 H_BAQ = cut(B[5009], "مَنْ قَرَأَ", "كَفَتَاهُ")
 H_MUAW = cut(B[5017], "كَانَ إِذَا أَوَى", "ثَلاَثَ مَرَّاتٍ")
-for s in ("جَمَعَ كَفَّيْهِ", "نَفَثَ فِيهِمَا", "يَمْسَحُ بِهِمَا", "يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ"):
-    assert nz(s) in H_MUAW, s
-M1893 = nz(json.load(open(HERE / "assets/muslim_1893.json", encoding="utf-8"))["hadiths"][0]["text"])
 H_DALL = cut(M1893, "مَنْ دَلَّ", "فَاعِلِهِ")
-assert "آيَةَ الْكُرْسِيِّ" in H_KURSI and H_BAQ.endswith(nz("كَفَتَاهُ"))
+for s in ("جَمَعَ كَفَّيْهِ", "نَفَثَ فِيهِمَا", "فَقَرَأَ فِيهِمَا", "يَمْسَحُ بِهِمَا", "يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ", "ثَلاَثَ مَرَّاتٍ"):
+    assert nz(s) in H_MUAW, s
+assert "آيَةَ الْكُرْسِيِّ" in H_KURSI
+KURSI_OPEN = " ".join(Q["2:255"].split(" ")[:7])  # ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ
+assert KURSI_OPEN.endswith(nz("ٱلْقَيُّومُ")), KURSI_OPEN
 
 ACCOUNT = {"name": "القارئ مصطفى محمد", "handle": "@moustafamohamed.official"}
-SERIES = "ورد النوم"
 TOTAL = 7
+SERIES = "ورد النوم"
 SAW = "صلى الله عليه وسلم"
+O, C = "﴿", "﴾"
 ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 PEEK = '<div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div>'
 
@@ -55,101 +61,92 @@ def slide(n, body, teaser=None, cls=""):
     return f'<section class="slide {cls}" data-n="{n}">{top}<div class="body">{body}</div>{foot}{PEEK if n < TOTAL else ""}</section>'
 
 
-def scene(img, cls, d=None):
-    st = f' style="--d:{d}s"' if d is not None else ""
-    return f'<div class="scene {cls}"{st}><img src="assets/{img}" alt=""><span class="ai">تصوير تعبيري</span></div>'
-
-
 def ayah(k):
-    n = k.split(":")[1]
-    ar = "".join("٠١٢٣٤٥٦٧٨٩"[int(c)] for c in n)
-    return f'{Q[k]} <span class="an">﴿{ar}﴾</span>'
+    n = "".join("٠١٢٣٤٥٦٧٨٩"[int(c)] for c in k.split(":")[1])
+    return f'{Q[k]} <span class="an">{O}{n}{C}</span>'
 
 
 S = []
 
-# 1 — COVER (visible at frame 0). Hook = words from Bukhari 5010, sliced + asserted.
-H_HOOK = cut(B[5010], "لَنْ يَزَالَ", "حَافِظٌ")
-assert H_HOOK in H_KURSI
+# 1 — HOOK (fully visible from frame 0: it is the feed thumbnail; motion only loops)
 S.append(slide(1, f'''
-  <div class="stars"></div>
-  <div class="cv-stage">{scene("scene_town.png", "cover-scene")}</div>
-  <div class="cv-kick">🌙 قبل أن تُطفئ النور</div>
-  <h1 class="cv-hook hadi">«{H_HOOK}»</h1>
-  <p class="cv-sub">حتى تُصبح… <b>3 أوراد قبل النوم</b> من صحيح البخاري</p>
-  <div class="cv-chips"><i>آية الكرسي</i><i>خواتيم البقرة</i><i>المعوذات</i></div>
-''', "الورد الأول", "cover dark"))
+  <div class="tag">🌙 قبل أن تنام</div>
+  <h1 class="hook"><span class="l1">آية تقرؤها قبل النوم…</span><span class="l2"><em>فلا يزال معك</em></span><span class="l3">حافظٌ من الله<br>حتى تصبح!</span></h1>
+  <div class="word-card">
+    <span class="wc-ref">آية الكرسي · البقرة 255</span>
+    <span class="q kw-ayah glow">{KURSI_OPEN}</span>
+  </div>
+  <p class="cover-sub">و<b>3 أوراد</b> قبل النوم… كلها في <span>صحيح البخاري</span></p>
+''', "اسحب", "cover"))
 
-# 2 — Ayat al-Kursi text
+# 2 — WIRD 1: full Ayat al-Kursi
 S.append(slide(2, f'''
-  <div class="w-top"><span {a(0, "w-pill a")}>الورد 1 من 3 · آية الكرسي</span><span {a(.1, "w-ref a")}>البقرة 255</span></div>
-  <div {a(.3, "qbox a")}><p class="q">{ayah("2:255")}</p></div>
-  <p {a(1.2, "hint a")}>اقرأها وأنت على فراشك… والدليل في الشريحة التالية 👈</p>
+  <h2 {a(0, "t a")}><span class="num-b">1</span> آية الكرسي</h2>
+  <div {a(.3, "ev kursi a")}><div class="ev-h"><b>سورة البقرة · الآية 255</b><span>اقرأها وأنت على فراشك</span></div>
+    <div class="q ev-v">{Q["2:255"]} <span class="an">{O}٢٥٥{C}</span></div></div>
 ''', "ما الدليل؟"))
 
-# 3 — Ayat al-Kursi proof (story of Abu Hurayra)
+# 3 — PROOF (Bukhari 5010)
 S.append(slide(3, f'''
-  <div class="w-top"><span {a(0, "w-pill a")}>دليل آية الكرسي</span></div>
-  {scene("scene_lantern.png", "w-scene a", .1)}
-  <p {a(.4, "story a")}>وكّل النبي {SAW} أبا هريرة بحفظ زكاة رمضان، فجاءه آتٍ يأخذ من الطعام ثلاث ليالٍ، وفي الثالثة قال له:</p>
-  <p {a(.8, "had a")}>«{H_KURSI}»</p>
-  <div {a(1.5, "sadaq a")}>فقال النبي {SAW}: <b class="hadi">«{H_SADAQ}»</b></div>
-  <div {a(2, "src a")}>صحيح البخاري (5010)</div>
-''', "الورد الثاني", "proof"))
+  <h2 {a(0, "t a")}>ما الدليل؟</h2>
+  <p {a(.3, "lead sm a")}>وكّل النبي {SAW} أبا هريرة بحفظ زكاة رمضان، فجاءه آتٍ يأخذ من الطعام ثلاث ليالٍ، وفي الثالثة قال له:</p>
+  <blockquote {a(.9, "quote a")}>
+    <p class="hadi">«{H_KURSI}»</p>
+  </blockquote>
+  <div {a(1.8, "fact a")}><span>فقال النبي {SAW}: <b class="hadi big">«{H_SADAQ}»</b></span></div>
+  <div {a(2.4, "cite-chip a")}>صحيح البخاري · 5010</div>
+''', "الورد الثاني"))
 
-# 4 — last two ayat of al-Baqarah
+# 4 — WIRD 2: last two ayat of al-Baqarah (Bukhari 5009)
 S.append(slide(4, f'''
-  <div class="w-top"><span {a(0, "w-pill a")}>الورد 2 من 3 · خواتيم البقرة</span><span {a(.1, "w-ref a")}>البقرة 285–286</span></div>
-  {scene("scene_lake.png", "thin a", .15)}
-  <div {a(.4, "qbox small a")}><p class="q">{ayah("2:285")} {ayah("2:286")}</p></div>
-  <div {a(1.3, "hbox a")}><b>قال النبي {SAW}:</b> <span class="hadi">«{H_BAQ}»</span><small>صحيح البخاري (5009)</small></div>
+  <h2 {a(0, "t a")}><span class="num-b">2</span> آخر آيتين من البقرة</h2>
+  <div {a(.3, "ev baq a")}><div class="ev-h"><b>سورة البقرة · 285–286</b></div>
+    <div class="q ev-v">{ayah("2:285")} {ayah("2:286")}</div></div>
+  <blockquote {a(1.2, "quote a")}>
+    <p>قال النبي {SAW}: <b class="hadi big">«{H_BAQ}»</b></p>
+    <cite>صحيح البخاري · 5009</cite>
+  </blockquote>
 ''', "الورد الثالث"))
 
-# 5 — al-Mu'awwidhat, the Prophet's way (Aisha)
-STEPS = [("🤲", "يجمع كفّيه", "جَمَعَ كَفَّيْهِ"), ("💨", "ينفث فيهما", "ثُمَّ نَفَثَ فِيهِمَا"),
-         ("📖", "يقرأ الإخلاص والفلق والناس", "فَقَرَأَ فِيهِمَا"), ("✋", "يمسح بهما ما استطاع من جسده، يبدأ برأسه ووجهه", "ثُمَّ يَمْسَحُ بِهِمَا")]
-for _, _, frag in STEPS:
+# 5 — WIRD 3: al-Mu'awwidhat, the Prophet's way (Bukhari 5017)
+STEPS = [("اجمع كفّيك", "جَمَعَ كَفَّيْهِ"), ("انفث فيهما", "نَفَثَ فِيهِمَا"),
+         ("اقرأ فيهما: الإخلاص والفلق والناس", "فَقَرَأَ فِيهِمَا"), ("امسح بهما ما استطعت من جسدك، وابدأ برأسك ووجهك", "يَمْسَحُ بِهِمَا")]
+for _, frag in STEPS:
     assert nz(frag) in H_MUAW, frag
-steps = "".join(f'<div {a(.7 + k * .45, "st a")}><span class="sn">{k + 1}</span><span class="se">{e}</span><p>{t}</p></div>' for k, (e, t, _) in enumerate(STEPS))
+steps = "".join(f'<div {a(.7 + k * .45, "step a")}><span class="u-i">{k + 1}</span><p>{t}</p></div>' for k, (t, _) in enumerate(STEPS))
 S.append(slide(5, f'''
-  <div class="w-top"><span {a(0, "w-pill a")}>الورد 3 من 3 · المعوذات</span></div>
-  {scene("scene_crescent.png", "w-scene short a", .1)}
-  <p {a(.4, "story a")}>تحكي عائشة رضي الله عنها: كان النبي {SAW} إذا أوى إلى فراشه كل ليلة…</p>
+  <h2 {a(0, "t a")}><span class="num-b">3</span> المعوذات بالطريقة النبوية</h2>
+  <p {a(.3, "lead sm a")}>تقول عائشة رضي الله عنها: كان النبي {SAW} إذا أوى إلى فراشه كل ليلة:</p>
   <div class="steps">{steps}</div>
-  <div {a(2.6, "x3 a-stamp")}>× 3 مرات</div>
-  <div {a(2.9, "src a")}>صحيح البخاري (5017)</div>
-''', "ورد الليلة كامل", "muaw"))
+  <div class="x3-row"><div {a(2.6, "x3 a-stamp")}>× 3 مرات</div><div {a(2.9, "cite-chip a")}>صحيح البخاري · 5017</div></div>
+''', "الخلاصة"))
 
-# 6 — checklist
-items = [("آية الكرسي", "البخاري 5010"), ("آخر آيتين من سورة البقرة", "البخاري 5009"), ("الإخلاص والفلق والناس في الكفّين، ثم المسح… 3 مرات", "البخاري 5017")]
-checks = "".join(f'<div {a(.5 + k * .6, "ck a")}><span class="box"><i {a(.9 + k * .6, "tick a-pop")}>✓</i></span><p>{t}<small>{s}</small></p></div>' for k, (t, s) in enumerate(items))
+# 6 — SUMMARY
 S.append(slide(6, f'''
-  <h2 {a(0, "ck-h a")}>ورد الليلة 🌙<br><span>قبل أن تنام</span></h2>
-  <div class="cks">{checks}</div>
-  <p {a(2.6, "ck-note a")}>📸 لم تحفظها بعد؟ التقط صورة للشريحة واقرأ منها</p>
-''', "من أين أبدأ؟"))
-
-# 7 — closing (no lead magnet; practical advice)
-S.append(slide(TOTAL, f'''
-  <div {a(0, "save-chip a")}>🔖 احفظ المنشور لترجع إليه</div>
-  <h2 {a(.2, "end-h a")}>أتشقّ عليك الثلاثة؟<br><span>ابدأ بواحد الليلة</span></h2>
-  <div {a(.7, "tips a")}>
-    <p><b>1</b>لا تحفظ آخر آيتين من البقرة؟ اقرأهما من المصحف وأنت على فراشك، وستحفظهما مع التكرار.</p>
-    <p><b>2</b>اقرأ المعوذات في كفّيك، ثم امسح بهما جسدك كما كان يفعل النبي {SAW}.</p>
+  <h2 {a(0, "t a")}>وردك الليلة</h2>
+  <div class="sum">
+    <div {a(.4, "rk a-pop")}><b>1</b><span>آية الكرسي</span></div><i {a(.7, "a")}>+</i>
+    <div {a(1, "rk a-pop")}><b>2</b><span>خواتيم البقرة</span></div><i {a(1.3, "a")}>+</i>
+    <div {a(1.6, "rk a-pop")}><b>3</b><span>المعوذات ×3</span></div>
   </div>
-  <p {a(2.2, "end-q a")}>أيّها تقرأ قبل نومك؟</p>
-  <div {a(2.6, "share a")}><p>📤 شاركه مع من تحب، فقد قال النبي {SAW}:</p><b class="hadi">«{H_DALL}»</b><small>صحيح مسلم (1893)</small></div>
+  <div {a(2.2, "eq a-pop")}>= ورد كامل قبل النوم 🌙</div>
+  <p {a(3, "lead c a")}>أتشقّ عليك الثلاثة؟ <b>ابدأ بواحد الليلة،</b><br>ثم زد عليه. ومن لا يحفظ آيتي البقرة<br>فليقرأهما من المصحف حتى يحفظهما.</p>
+''', "سؤال"))
+
+# 7 — QUIZ + SHARE (Muslim 1893)
+S.append(slide(7, f'''
+  <h2 {a(0, "t a")}>سؤال سريع 👇</h2>
+  <p {a(.3, "big-q a")}>كم مرة كان النبي {SAW}<br>يمسح بكفّيه بعد قراءة <b class="g">المعوذات</b>؟</p>
+  <div class="opts"><div {a(.8, "opt a-pop")}><i>أ</i>1</div><div {a(1, "opt a-pop")}><i>ب</i>2</div><div {a(1.2, "opt a-pop")}><i>ج</i>3</div></div>
+  <div class="acts">
+    <div {a(1.8, "act main a")}><span class="a-i">📤</span><div><b>أرسله لمن تحب</b><small>قال النبي {SAW}: «<span class="hadi">{H_DALL}</span>» · مسلم 1893</small></div></div>
+    <div {a(2.2, "act a")}><span class="a-i">🔖</span><div><b>احفظه</b><small>وارجع إليه قبل نومك حتى تحفظ الورد</small></div></div>
+  </div>
 ''', None))
 
 T = (HERE / "template_base.html").read_text(encoding="utf-8")
 T = re.sub(r"<title>.*?</title>", "<title>ورد النوم · 08</title>", T)
+T = T.replace("family=Amiri+Quran&", "family=Amiri:wght@400;700&family=Amiri+Quran&")
 T = T.replace("</style>", (HERE / "anim.css").read_text(encoding="utf-8") + (HERE / "post.css").read_text(encoding="utf-8") + "</style>")
 (HERE / "carousel.html").write_text(T.replace("<!--SLIDES-->", "\n".join(S)), encoding="utf-8")
-# YouTube 16:9 version: same slides, horizontal layout from yt.css
-TY = T.replace("</style>", (HERE / "yt.css").read_text(encoding="utf-8") + "</style>").replace("ورد النوم · 08", "ورد النوم · YouTube")
-(HERE / "youtube/youtube.html").write_text(TY.replace("<!--SLIDES-->", "\n".join(S)).replace('src="assets/', 'src="../assets/')
-    .replace("@moustafamohamed.official", "@Moustafa_Mohamed")
-    .replace("🔖 احفظ المنشور لترجع إليه", "🔔 اشترك في القناة")
-    .replace("التقط صورة للشريحة واقرأ منها", "التقط صورة للشاشة واقرأ منها")
-    .replace("والدليل في الشريحة التالية", "والدليل في الصورة التالية"), encoding="utf-8")
 print("built", len(S), "slides")
