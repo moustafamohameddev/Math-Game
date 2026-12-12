@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ورد النوم · 08</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Light gold style — same identity as the first carousel */
+:root{
+  --gold:#A8812F; --gold-soft:#F3E7CC; --gold-bg:#FBF6EA; --gold-line:#EDD9AE;
+  --green:#2F7D4F; --green-soft:#CDEBD6; --green-bg:#EEF7F0; --green-line:#BFE3C9;
+  --red:#B4473F; --red-soft:#F6D3CF; --red-bg:#FDF2F0; --red-line:#EBC3BD;
+  --ink:#1B1B1B; --ink-2:#3a3a3a; --muted:#7A7A7A; --paper:#FFFEFB; --line:#E9E1CF;
+  --ui:'Tajawal',sans-serif; --q:'Amiri Quran','Amiri',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d4c7;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0;font-family:var(--ui);color:var(--ink)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--paper);padding:0 96px;display:flex;flex-direction:column}
+.slide::before{content:"";position:absolute;inset:28px;border:2px solid var(--line);border-radius:36px;pointer-events:none}
+.q{font-family:var(--q);font-weight:400}
+.g{color:var(--gold)}
+b{font-weight:800}
+
+/* chrome */
+.prog{position:absolute;top:46px;inset-inline:100px;display:flex;gap:8px;z-index:2}
+.prog i{flex:1;height:7px;border-radius:6px;background:#ECE5D4} .prog i.on{background:var(--gold)}
+.head{display:flex;align-items:center;gap:24px;padding-top:84px;position:relative;z-index:1}
+.avatar{width:112px;height:112px;border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 6px var(--gold-soft)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.name{font:800 42px/1.1 var(--ui)}
+.handle{font:500 28px var(--ui);color:var(--muted);text-align:right;margin-top:6px}
+.counter{margin-inline-start:auto;direction:ltr;font:700 28px var(--ui);color:var(--gold);background:var(--gold-bg);border:2px solid var(--gold-soft);padding:10px 24px;border-radius:40px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:24px 0 66px;border-top:2px solid var(--line);font:500 27px var(--ui);color:var(--muted);position:relative;z-index:1}
+.foot b{color:var(--gold);unicode-bidi:isolate}
+.swipe{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800}
+.arr{width:40px;height:40px}
+.peek{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:150px;background:var(--gold);border-radius:0 80px 80px 0;display:grid;place-items:center;color:#fff;z-index:3;box-shadow:0 8px 24px rgba(168,129,47,.35)}
+.peek svg{width:30px;height:30px}
+
+/* shared */
+.t{font:800 62px/1.3 var(--ui);color:var(--gold);margin-bottom:38px}
+.t .g{color:var(--ink)}
+.lead{font:500 38px/1.7 var(--ui);color:var(--ink-2)}
+.big-q{font:800 54px/1.45 var(--ui);color:var(--ink);margin-top:24px}
+mark{background:none;color:inherit;border-radius:12px;padding:0 10px}
+.nahy mark,mark.hl{background:#F2C9C3;color:var(--ink)}
+.amr mark{background:var(--green-line);color:var(--ink)}
+.chip{flex:1;border-radius:30px;padding:12px 24px 22px;display:flex;flex-direction:column;align-items:center}
+.chip .ref{font:700 24px var(--ui);color:var(--muted)}
+.chip .q{font-size:52px;line-height:1.7}
+.chip.nahy{background:var(--red-bg);border:3px solid var(--red-line)}
+.chip.amr{background:var(--green-bg);border:3px solid var(--green-line)}
+.vs{font:800 36px var(--ui);color:var(--muted)}
+.save-hint{align-self:center;margin-top:34px;font:800 32px var(--ui);background:var(--gold);color:#fff;padding:16px 38px;border-radius:50px;box-shadow:0 10px 30px rgba(168,129,47,.35)}
+
+/* 1 cover */
+.cover{background:radial-gradient(circle at 80% 10%,#FFF4DA 0,transparent 45%),radial-gradient(circle at 10% 95%,#EAF5EC 0,transparent 40%),var(--paper)}
+.cover .body{justify-content:flex-start;padding-top:28px}
+.tag{align-self:flex-start;font:800 28px var(--ui);background:var(--ink);color:#fff;padding:10px 26px;border-radius:40px}
+.hook{font:900 96px/1.14 var(--ui);margin-top:18px;letter-spacing:-1px}
+.hook em{font-style:normal;color:var(--red);position:relative;z-index:0}
+.hook em::after{content:"";position:absolute;inset-inline:0;bottom:8px;height:18px;background:var(--red-soft);z-index:-1;border-radius:8px}
+.cover-card{margin-top:44px;background:#fff;border:3px solid var(--line);border-radius:40px;padding:22px 30px 30px;box-shadow:0 24px 60px rgba(80,60,20,.10);position:relative}
+.cq-ref{position:absolute;top:-22px;right:40px;background:var(--gold);color:#fff;font:800 26px var(--ui);padding:6px 22px;border-radius:30px}
+.cover-verse{font-size:50px;text-align:center;line-height:1.8}
+.pair{display:flex;align-items:center;gap:20px}
+.cover-sub{font:700 36px/1.5 var(--ui);text-align:center;color:var(--ink-2);margin-top:36px} .cover-sub span{color:var(--gold)}
+.cover .save-hint{margin-top:24px;font-size:32px;padding:16px 38px}
+
+/* 2 rows */
+.rows{display:flex;flex-direction:column;gap:20px;margin-bottom:40px}
+.row{display:flex;align-items:center;gap:26px;border-radius:28px;padding:12px 30px 20px}
+.row.nahy{background:var(--red-bg)} .row.amr{background:var(--green-bg)}
+.row .ref{font:700 26px var(--ui);color:var(--muted);width:160px;flex-shrink:0;padding-top:10px}
+.row .q{font-size:50px;line-height:1.9}
+
+/* 3 cols */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.col{border-radius:30px;padding:26px 28px 30px;display:flex;flex-direction:column}
+.col.nahy{background:var(--red-bg);border:3px solid var(--red-line)} .col.amr{background:var(--green-bg);border:3px solid var(--green-line)}
+.col-h{font:700 28px var(--ui);color:var(--muted)} .col-h .q{font-size:46px;color:var(--ink);display:block;line-height:1.8}
+.col-ctx{font:800 36px/1.35 var(--ui);margin:4px 0 16px}
+.col ul{list-style:none;display:flex;flex-direction:column;gap:10px;font:500 31px/1.5 var(--ui);color:var(--ink-2);flex:1}
+.col li{padding-inline-start:26px;position:relative} .col li::before{content:"";position:absolute;right:0;top:19px;width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.35}
+.col-tag{margin-top:22px;align-self:flex-start;font:800 28px var(--ui);padding:8px 22px;border-radius:30px;color:#fff}
+.nahy .col-tag{background:var(--red)} .amr .col-tag{background:var(--green)}
+
+/* 4 evidence */
+.ev{border-radius:28px;padding:20px 30px 14px;margin-bottom:20px}
+.ev.nahy{background:var(--red-bg)} .ev.amr{background:var(--green-bg)}
+.ev-h{display:flex;justify-content:space-between;font:500 24px var(--ui);color:var(--muted)} .ev-h b{color:var(--ink);font-size:30px}
+.ev-v{font-size:44px;line-height:2.15;margin-top:2px;color:#8a8a8a}
+.ev-v mark{color:var(--ink)}
+.fact,.quote,.use,.bonus{background:var(--ink);color:#fff;border-radius:32px}
+.fact{display:flex;align-items:center;gap:18px;margin-top:14px;padding:22px 30px;font:700 30px/1.6 var(--ui)}
+.fact .star{width:46px;height:46px;color:#E8C77A;flex-shrink:0} .fact .q{font-size:38px;color:#F3E7CC}
+
+/* 5 quotes */
+.quote{padding:28px 36px;margin-bottom:20px}
+.quote p{font:500 32px/1.75 var(--ui);color:#eee} .quote p .q{font-size:40px;color:#F3E7CC}
+.quote b{color:#E8C77A}
+.quote cite{display:block;margin-top:12px;font:800 26px var(--ui);color:#E8C77A;font-style:normal}
+.quote.small{background:var(--gold-bg);color:var(--ink);border:3px solid var(--gold-line)}
+.quote.small p{color:var(--ink-2);font-size:31px} .quote.small b{color:var(--gold)} .quote.small cite{color:var(--gold)}
+.honesty{font:500 26px/1.65 var(--ui);color:var(--muted);border-top:2px dashed var(--line);padding-top:16px}
+
+/* 6 use */
+.use{background:var(--gold-bg);color:var(--ink);border:3px solid var(--line);padding:22px 30px 26px;margin-bottom:18px}
+.use:first-of-type{background:var(--ink);color:#fff;border-color:var(--ink)}
+.use:first-of-type p{color:#eee} .use:first-of-type .u-h{color:#E8C77A} .use:first-of-type p .q{color:#F3E7CC}
+.u-h{display:flex;align-items:center;gap:16px;font:800 36px var(--ui);color:var(--gold);margin-bottom:6px}
+.u-i{width:48px;height:48px;border-radius:14px;background:var(--gold);color:#fff;display:grid;place-items:center;font:800 28px var(--ui)}
+.use p{font:500 31px/1.6 var(--ui);color:var(--ink-2)} .use p .q{font-size:38px;color:var(--ink)}
+.map{display:flex;gap:14px;margin-top:14px}
+.m{flex:1;border-radius:20px;padding:4px 18px 12px;font:800 28px var(--ui);text-align:center;color:var(--ink)} .m .q{font-size:40px}
+.m.nahy{background:var(--red-soft)} .m.amr{background:var(--green-soft)}
+
+/* 7 quiz */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:30px;padding:24px;display:flex;align-items:center;justify-content:center;gap:20px;font:900 66px var(--ui)}
+.opt i{font-style:normal;width:62px;height:62px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:900 30px var(--ui)}
+.bonus{margin-top:34px;padding:22px 30px;font:500 32px/1.6 var(--ui)} .bonus b{color:#E8C77A}
+.cta-line{margin-top:28px;font:800 36px var(--ui);color:var(--red);text-align:center}
+
+/* 8 takeaway */
+.takeaway{background:radial-gradient(circle at 85% 8%,#FFF4DA 0,transparent 45%),var(--paper)}
+.tk-box{background:var(--ink);color:#fff;border-radius:40px;padding:40px 48px 20px}
+.tk-k{font:800 30px var(--ui);color:#E8C77A;margin-bottom:24px}
+.tk{font:900 72px/1.3 var(--ui);margin-bottom:28px} .tk .g{color:#E8C77A}
+.tk-refs{display:flex;gap:20px;margin-top:30px}
+.tk-refs .q{font-size:48px}
+
+/* 9 cta */
+.cta-head{display:flex;align-items:center;gap:34px;margin-bottom:44px}
+.avatar-lg{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px var(--gold-soft)}
+.cta-head div{display:flex;flex-direction:column;gap:6px}
+.cta-head b{font:800 48px var(--ui)} .cta-head span{font:500 28px var(--ui);color:var(--muted);text-align:right}
+.cta-head em{font:700 27px var(--ui);font-style:normal;color:var(--gold);margin-top:6px}
+.acts{display:flex;flex-direction:column;gap:18px}
+.act{display:flex;align-items:center;gap:24px;border:3px solid var(--line);background:#fff;border-radius:30px;padding:22px 30px}
+.a-i{font-size:50px;width:70px;text-align:center}
+.act b{display:block;font:800 38px var(--ui)} .act small{font:500 27px var(--ui);color:var(--muted)}
+.act.main{background:var(--gold);border-color:var(--gold);color:#fff} .act.main small{color:#fff3d6}
+.follow{margin-top:30px;text-align:center;font:800 34px var(--ui);color:var(--gold)}
+
+/* ===== 02 Rajab additions ===== */
+.c{text-align:center} .r{color:var(--red)}
+.cover .hook{font-size:84px}
+.scene-card{margin-top:30px;border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(30,30,50,.22);background:#fff;border:3px solid var(--line)}
+.scene{display:block;width:100%;height:330px}
+.scene-verse{display:flex;align-items:center;justify-content:center;gap:22px;padding:4px 24px 14px}
+.scene-verse .cq-ref{position:static;flex-shrink:0}
+.scene-verse .q{font-size:58px;line-height:1.8}
+.ring-wrap{display:flex;justify-content:center;margin:-10px 0 6px}
+.lead.c{font-size:34px;line-height:1.6}
+.lead.sm{font-size:31px;line-height:1.6;margin-bottom:24px}
+.ev{background:var(--gold-bg);border:3px solid var(--gold-line)}
+.ev-v{font-size:42px;line-height:2.05}
+.ev-v mark{background:var(--gold-soft)}
+.fact b{color:#E8C77A}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tm{background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:28px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;justify-content:flex-end}
+.tm b{font:900 36px var(--ui);color:var(--gold)} .tm span{font:500 26px/1.45 var(--ui);color:var(--ink-2)}
+.tm.k{background:var(--gold);border-color:var(--gold)} .tm.k b{color:#fff} .tm.k span{color:#fff7e3}
+.tm.k .kaaba path:nth-child(4){fill:#F6D98E}
+.rajab-card{margin-top:22px;display:flex;align-items:center;gap:10px;background:var(--red-bg);border:3px solid var(--red-line);border-radius:32px;padding:24px 28px}
+.rc-t{flex:1}
+.rc-tag{display:inline-block;background:var(--red);color:#fff;font:900 34px var(--ui);padding:4px 26px;border-radius:30px}
+.rc-t p{font:600 30px/1.6 var(--ui);color:var(--ink);margin-top:10px}
+.rc-t cite{display:block;font:800 24px var(--ui);color:var(--red);font-style:normal;margin-top:6px}
+.route{width:290px;flex-shrink:0}
+.qt{font-family:var(--q);color:var(--ink);font-size:58px}
+.scale-wrap{display:flex;justify-content:center;margin:-10px 0 18px} .scale{width:470px}
+.t-row{display:flex;align-items:center;justify-content:space-between} .t-row .t{margin-bottom:24px}
+.opt{font-size:40px;flex-direction:column;gap:12px;padding:26px 10px}
+.big-q{text-align:center}
+.tk{font-size:68px}
+.tk-verse{margin-top:30px;background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:30px;padding:10px 24px 18px;display:flex;flex-direction:column;align-items:center}
+.tk-verse .ref{font:700 24px var(--ui);color:var(--muted)} .tk-verse .q{font-size:62px;line-height:1.7}
+
+/* ===== 03 animated additions ===== */
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-14deg) scale(2.6)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes count{from{--n:0}to{--n:17}}
+@keyframes glow{0%,100%{text-shadow:0 0 0 rgba(232,199,122,0)}50%{text-shadow:0 0 34px rgba(232,170,60,.75)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+.a{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.a-pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.a-stamp{animation:stampIn .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0s)}
+.a-nudge{animation:nudge 1.2s ease-in-out infinite}
+.a-peek svg{animation:nudge 1.2s ease-in-out infinite}
+
+.c{text-align:center}
+.cover .hook{font-size:80px;line-height:1.25}
+.cover .hook>span{display:inline-block}
+.num{display:inline-block;min-width:1.3em;text-align:center;color:var(--gold)}
+.count{font-style:normal;animation:count 1.3s cubic-bezier(.2,.7,.3,1) .3s both;counter-reset:n var(--n)}
+.count::after{content:counter(n)}
+.word-card{margin-top:40px;background:var(--ink);border-radius:40px;padding:26px 30px 10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 30px 70px rgba(20,20,20,.25)}
+.wc-ref{font:800 26px var(--ui);color:#E8C77A;background:rgba(232,199,122,.12);padding:6px 22px;border-radius:30px}
+.big-word{font-size:200px;line-height:1.55;color:#fff}
+.glow{animation:glow 2.4s ease-in-out infinite}
+.cover-sub{font:700 38px/1.5 var(--ui);text-align:center;color:var(--ink-2);margin-top:34px} .cover-sub span{color:var(--red)}
+
+.sum{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 30px}
+.sum>i{font:900 44px var(--ui);color:var(--muted);font-style:normal}
+.rk{background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:26px;width:140px;padding:14px 0;display:flex;flex-direction:column;align-items:center}
+.rk b{font:900 70px/1.1 var(--ui);color:var(--gold)} .rk span{font:700 26px var(--ui);color:var(--ink-2)}
+.eq{align-self:center;background:var(--ink);color:#fff;font:800 44px var(--ui);padding:22px 44px;border-radius:40px} .eq b{color:#E8C77A;font-size:64px}
+.lead{margin-top:34px;font-size:36px}
+
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{border-radius:34px;padding:22px 20px 26px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.card.ok{background:var(--green-bg);border:3px solid var(--green-line)}
+.card.bad{background:var(--red-bg);border:3px solid var(--red-line);animation:up .8s cubic-bezier(.2,.8,.2,1) both,shake .5s ease 2s;animation-delay:var(--d,0s),2.1s}
+.badge{font:900 30px var(--ui);color:#fff;padding:6px 24px;border-radius:30px}
+.ok .badge{background:var(--green)} .bad .badge{background:var(--red)}
+.card .w{font-size:120px;line-height:1.7;position:relative}
+.card small{font:700 28px var(--ui);color:var(--ink-2)}
+.strike::after{content:"";position:absolute;inset-inline:-10px;top:52%;height:9px;background:var(--red);border-radius:6px;transform-origin:right;animation:strike .4s ease both 1.8s}
+.sun{position:absolute;width:110px;left:-20px;top:-20px;animation:rise .8s cubic-bezier(.2,.8,.2,1) both 2.3s}
+.sun .rays{transform-origin:100px 100px;animation:spin 8s linear infinite}
+
+.ev{background:var(--gold-bg);border:3px solid var(--gold-line)} .ev-v{font-size:62px;line-height:1.9;color:var(--ink);text-align:center}
+.quote p b{color:#E8C77A}
+
+.myth{position:relative;background:#fff;border:3px dashed var(--line);border-radius:36px;padding:56px 30px;font:900 56px/1.4 var(--ui);text-align:center;color:var(--ink-2)}
+.q-mark{color:var(--gold);font-size:80px;vertical-align:-20px;margin:0 8px}
+.stamp{position:absolute;left:40px;bottom:-34px;border:8px solid var(--red);color:var(--red);font:900 54px var(--ui);padding:6px 30px;border-radius:18px;background:rgba(253,242,240,.94);box-shadow:0 10px 30px rgba(180,71,63,.25)}
+.myth+.lead{margin-top:60px}
+
+.pair2{display:flex;justify-content:center;gap:40px;margin-bottom:24px}
+.pair2 .q{font-size:76px;background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:28px;padding:0 30px}
+.card.mk{background:var(--gold-bg);border:3px solid var(--gold-line);gap:6px}
+.letter{font:900 110px/1.2 var(--ui);color:var(--gold)}
+.card.mk small{font-weight:600;font-size:27px;line-height:1.5;text-align:center}
+.fact{margin-top:26px;font-size:29px} .fact b{color:#E8C77A}
+
+.use p .q{font-size:44px}
+.opts .opt{font-size:60px}
+.acts{margin-top:34px}
+.big-q{text-align:center}
+
+.quote p{font-size:36px;line-height:1.75} .quote cite{font-size:28px}
+.myth{padding:80px 30px;font-size:60px}
+.ev-v{font-size:70px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.shine{background:linear-gradient(100deg,var(--red) 40%,#F08A7E 50%,var(--red) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 2.8s ease-in-out infinite}
+
+/* cover v2: centered, balanced */
+.cover .body{align-items:center;text-align:center;justify-content:center;padding-top:0}
+.cover .tag{align-self:center}
+.cover .hook{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px;letter-spacing:0}
+.cover .hook .l1{font-size:66px;font-weight:800;color:var(--ink-2)}
+.cover .hook .l2{font-size:118px;line-height:1.15}
+.cover .hook .l3{font-size:84px;line-height:1.15}
+.cover .hook em::after{bottom:14px;height:24px}
+.num{min-width:0;margin:0 6px}
+.cover .word-card{width:100%;margin-top:36px;padding:20px 30px 34px}
+.cover .big-word{font-size:180px;line-height:1.75}
+.cover .cover-sub{margin-top:30px}
+.cover .big-word{line-height:1.45;margin-top:-6px;padding-bottom:58px}
+/* cover v3: solid, fully legible red; motion moves to the underline */
+.cover .hook em.shine{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--red)!important;animation:none;padding:0 10px}
+@keyframes sweep{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+.cover .hook em.shine::after{background:#F6D3CF;transform-origin:right;animation:sweep 3s ease-in-out infinite;bottom:10px;height:26px}
+.cover .hook .l2{padding-top:18px}
+
+/* ===== 08 ورد النوم ===== */
+.body{justify-content:flex-start;padding-top:20px}
+.hadi,.had{font-family:'Amiri',serif;font-weight:700}
+.scene{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 22px 56px rgba(20,30,60,.25);flex-shrink:0}
+.scene img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 7s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.scene .ai{position:absolute;bottom:12px;left:16px;font:700 18px var(--ui);color:#fff;background:rgba(0,0,0,.4);padding:3px 12px;border-radius:20px}
+
+/* cover */
+.cover .body{justify-content:center;align-items:center;text-align:center;padding-top:0}
+.cover-scene{width:100%;height:560px}
+.cover-scene img{animation:kbc 7s ease-in-out infinite alternate}
+@keyframes kbc{from{transform:scale(1)}to{transform:scale(1.1)}}
+.cv-tag{margin-top:28px;background:#1E2A4A;color:#F6C451;font:800 30px var(--ui);padding:8px 30px;border-radius:30px}
+.pulse{animation:pls 2.2s ease-in-out infinite} @keyframes pls{50%{transform:scale(1.06)}}
+.cv-h{font:900 76px/1.25 var(--ui);margin-top:16px} .cv-h span{color:var(--gold);font-size:58px}
+.cv-chips{display:flex;gap:12px;justify-content:center;margin-top:22px}
+.cv-chips i{font:800 26px var(--ui);font-style:normal;background:var(--gold-bg);border:2px solid var(--gold-line);border-radius:30px;padding:6px 20px}
+
+/* shared */
+.w-top{display:flex;justify-content:space-between;align-items:center}
+.w-pill{font:800 27px var(--ui);color:var(--gold);background:var(--gold-bg);border:2px solid var(--gold-line);padding:6px 24px;border-radius:30px}
+.w-ref{font:700 24px var(--ui);color:var(--muted)}
+.qbox{margin-top:22px;background:#1E2A4A;border-radius:34px;padding:28px 34px;box-shadow:0 24px 60px rgba(20,30,60,.3)}
+.qbox .q{font-family:var(--q);color:#fff;font-size:47px;line-height:2.05;text-align:center}
+.qbox.small{margin-top:16px;padding:18px 26px} .qbox.small .q{font-size:30px;line-height:2}
+.an{color:#E8C77A;font-size:.8em}
+.hint{font:700 30px var(--ui);color:var(--ink-2);text-align:center;margin-top:26px}
+.src{align-self:center;font:800 24px var(--ui);color:var(--green);background:var(--green-bg);border:2px solid var(--green-line);border-radius:20px;padding:6px 22px;margin-top:14px}
+
+/* proof */
+.w-scene{width:100%;height:330px;margin-top:16px}
+.story{font:500 31px/1.6 var(--ui);color:var(--ink-2);margin-top:18px}
+.had{font-size:44px;line-height:1.75;color:var(--ink);background:var(--gold-bg);border-right:8px solid var(--gold);border-radius:20px;padding:12px 24px;margin-top:12px}
+.sadaq{font:600 31px/1.6 var(--ui);margin-top:16px;text-align:center} .sadaq b{font-size:40px;color:var(--red)}
+
+/* baqarah */
+.thin{width:100%;height:190px;margin-top:14px}
+.hbox{margin-top:16px;background:var(--gold-bg);border:2px solid var(--gold-line);border-radius:26px;padding:14px 24px;text-align:center}
+.hbox b{font:800 28px var(--ui)} .hbox .hadi{font-size:44px;color:var(--gold)} .hbox small{display:block;font:800 22px var(--ui);color:var(--green);margin-top:2px}
+
+/* muawwidhat */
+.w-scene.short{height:250px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.st{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:14px 18px;box-shadow:0 8px 24px rgba(60,40,10,.06)}
+.sn{font:900 26px var(--ui);color:#fff;background:var(--gold);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;flex-shrink:0}
+.se{font-size:40px} .st p{font:700 27px/1.4 var(--ui)}
+.x3{align-self:center;margin-top:18px;font:900 44px var(--ui);color:var(--red);border:5px solid var(--red);border-radius:18px;padding:2px 26px;transform:rotate(-8deg)}
+
+/* checklist */
+.slide[data-n="6"] .body{justify-content:center}
+.ck-h{font:900 76px/1.25 var(--ui);text-align:center} .ck-h span{color:var(--gold);font-size:56px}
+.cks{display:flex;flex-direction:column;gap:20px;margin-top:40px}
+.ck{display:flex;align-items:center;gap:22px;background:#fff;border:3px solid var(--line);border-radius:30px;padding:22px 28px;box-shadow:0 10px 30px rgba(60,40,10,.07)}
+.box{width:70px;height:70px;border-radius:20px;border:4px solid var(--green);display:grid;place-items:center;flex-shrink:0}
+.tick{font:900 46px var(--ui);color:var(--green);font-style:normal}
+.ck p{font:800 36px/1.4 var(--ui)} .ck small{display:block;font:700 22px var(--ui);color:var(--muted)}
+.ck-note{font:700 30px var(--ui);text-align:center;margin-top:36px;color:var(--ink-2)}
+
+/* CTA */
+.slide[data-n="7"] .body{justify-content:center}
+.save-chip{align-self:center;background:#F6C451;color:var(--ink);font:800 30px var(--ui);padding:12px 32px;border-radius:40px}
+.end-h{font:900 70px/1.3 var(--ui);text-align:center;margin-top:30px} .end-h span{color:var(--gold)}
+.cbox{margin-top:44px;background:#1E2A4A;border-radius:36px;padding:30px 34px;box-shadow:0 24px 60px rgba(20,30,60,.3)}
+.cbox p{font:800 38px/1.5 var(--ui);color:#fff;text-align:center}
+.kw{display:inline-block;background:#F6C451;color:var(--ink);border-radius:16px;padding:0 20px;margin:0 6px}
+.cfield{margin-top:22px;display:flex;align-items:center;justify-content:space-between;background:#2A3658;border:2px solid #3A4870;border-radius:60px;padding:12px 14px 12px 34px}
+.typed{font:900 44px var(--ui);color:#fff;overflow:hidden;white-space:nowrap;border-left:4px solid #F6C451;padding-left:8px;animation:type 1s steps(3) 1.4s both,caret .7s step-end infinite}
+@keyframes type{from{max-width:0}to{max-width:200px}}
+@keyframes caret{50%{border-color:transparent}}
+.cbtn{order:-1;background:var(--gold);color:#fff;font:900 32px var(--ui);padding:14px 40px;border-radius:50px;animation:pop .5s ease both 2.5s}
+.end-sub{font:700 32px var(--ui);text-align:center;margin-top:34px;color:var(--ink-2)}
+/* v2 */
+.qbox .q{font-size:50px}
+.qbox.small .q{font-size:33px}
+.thin{height:210px}
+.x3{margin-top:26px}
+.muaw .src{margin-top:28px}
+.w-scene{height:360px}
+.w-scene.short{height:280px}
+.slide[data-n="2"] .body{justify-content:center}
+
+.tips{margin-top:40px;display:flex;flex-direction:column;gap:22px}
+.tips p{display:flex;gap:20px;align-items:flex-start;background:#fff;border:2px solid #EADFC6;border-radius:28px;padding:26px 30px;font:700 33px/1.6 var(--ui);color:var(--ink)}
+.tips b{flex:none;width:52px;height:52px;border-radius:50%;background:#1E2A4A;color:#F6C451;font:900 30px/52px var(--ui);text-align:center;margin-top:4px}
+.end-q{font:800 38px var(--ui);text-align:center;margin-top:36px;color:var(--gold)}
+
+/* ===================== v3 · 3D premium layer ===================== */
+:root{--kufi:'El Messiri','Tajawal',sans-serif;--navy:#1E2A4A;--navy2:#111a33}
+.slide{background:
+  radial-gradient(900px 600px at 85% -5%,rgba(246,196,81,.20),transparent 60%),
+  radial-gradient(800px 700px at -10% 105%,rgba(168,129,47,.12),transparent 60%),
+  linear-gradient(180deg,#FFFEFB 0%,#FBF6EA 100%)}
+.slide::before{inset:24px;border:3px solid transparent;border-radius:40px;
+  background:linear-gradient(135deg,#E9CF8E,#F8EBC8 30%,#C9A253 55%,#F3E2B4 80%,#B88E3B) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.prog i.on{background:linear-gradient(90deg,#C9A253,#F6C451)}
+.avatar{box-shadow:0 0 0 5px #fff,0 0 0 9px #D9B661,0 14px 30px rgba(120,80,20,.3)}
+
+.counter{background:linear-gradient(180deg,#fff,#F6ECD3);box-shadow:0 4px 0 #E3CF9F,0 10px 20px rgba(120,80,20,.12);border-color:#EAD8A8}
+.peek{background:linear-gradient(180deg,#D4AE5C,#A8812F);box-shadow:0 6px 0 #7f5f1f,0 14px 30px rgba(168,129,47,.4)}
+
+/* 3D extruded headings */
+.ck-h,.end-h{font-family:var(--kufi);font-weight:700;color:#1B1B1B;
+  text-shadow:0 1px 0 #d8cdb4,0 2px 0 #cfc3a8,0 3px 0 #c5b89b,0 4px 0 #bbad8f,0 5px 0 #b1a283,0 14px 24px rgba(60,40,10,.28)}
+.ck-h span,.end-h span{color:#C08F2E;text-shadow:0 1px 0 #b0801f,0 2px 0 #a2751b,0 3px 0 #946a17,0 4px 0 #855f13,0 5px 0 #77540f,0 14px 24px rgba(120,80,10,.35)}
+
+/* glossy pills */
+.w-pill,.save-chip{font-family:var(--kufi);font-weight:700;color:#3b2a08;border:0;
+  background:linear-gradient(180deg,#FBE3A0 0%,#F0C964 55%,#D9A93F 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 5px 0 #A9802F,0 12px 22px rgba(120,80,10,.25)}
+.w-ref{font-family:var(--kufi);color:#8b7550}
+
+/* 3D Quran slab */
+.qbox{position:relative;border:3px solid transparent;
+  background:linear-gradient(160deg,#2B3B66 0%,#1E2A4A 45%,#111a33 100%) padding-box,
+             linear-gradient(135deg,#F6DE9A,#B88E3B 40%,#F3E2B4 60%,#9C7428) border-box;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -20px 50px rgba(0,0,0,.35),
+             0 10px 0 #0c1328,0 30px 60px rgba(17,26,51,.45);
+  transform:perspective(1600px) rotateX(3deg)}
+.qbox::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.10) 48%,transparent 60%);
+  background-size:250% 100%;animation:sheen 4.5s ease-in-out 1s infinite}
+@keyframes sheen{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.qbox .q{text-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+/* 3D scenes */
+.scene{border:4px solid #fff;outline:2px solid #D9B661;outline-offset:0;
+  box-shadow:0 8px 0 #c9b27a,0 30px 60px rgba(20,30,60,.35);transform:perspective(1400px) rotateX(4deg)}
+
+/* raised cards */
+.st,.ck,.tips p,.hbox,.had{background:linear-gradient(180deg,#FFFFFF 0%,#FBF6EA 100%);border:2px solid #EEDFB9;
+  box-shadow:inset 0 2px 0 #fff,0 6px 0 #E3CF9F,0 18px 34px rgba(120,80,20,.14)}
+.had{border-right:8px solid #C9A253}
+.sn,.tips b{background:radial-gradient(circle at 35% 30%,#FFE9A8 0,#E7B84E 45%,#A8812F 100%);color:#3b2a08;
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.2),0 4px 10px rgba(120,80,10,.35)}
+.tips b{line-height:52px}
+.box{background:linear-gradient(180deg,#fff,#EEF7F0);box-shadow:0 4px 0 #9fd0ae}
+.src{box-shadow:0 4px 0 #9fd0ae;background:linear-gradient(180deg,#fff,#EEF7F0)}
+.x3{background:#fff;box-shadow:0 6px 0 #d9928b,0 14px 26px rgba(180,71,63,.25)}
+.end-q{font-family:var(--kufi);font-weight:700}
+
+/* ---------- dark cover ---------- */
+.cover.dark{background:
+  radial-gradient(700px 500px at 50% 30%,rgba(246,196,81,.16),transparent 65%),
+  radial-gradient(1200px 900px at 50% 120%,#2a2410 0,transparent 55%),
+  linear-gradient(180deg,#0B1226 0%,#121C3A 55%,#0E1530 100%)}
+.cover.dark::before{opacity:.85}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.7;
+  background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 12%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 88% 40%,#F6E2A6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 62%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 30% 8%,#F6E2A6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60% 5%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 94% 75%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 4% 88%,#F6E2A6 50%,transparent 51%);
+  animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
+.cover.dark .name{color:#fff} .cover.dark .handle{color:#B9B3A2}
+.cover.dark .prog i{background:rgba(255,255,255,.15)}
+.cover.dark .foot{border-top-color:rgba(233,207,142,.3);color:#B9B3A2}
+.cover.dark .counter{background:rgba(255,255,255,.08);color:#F6C451;border-color:rgba(246,196,81,.35);box-shadow:none}
+.cover .body{justify-content:center;padding:6px 0 0}
+.cv-stage{perspective:1500px;width:100%}
+.cover-scene{height:470px;border:4px solid #F3E2B4;outline:2px solid #9C7428;
+  transform:rotateX(9deg) rotateY(-5deg) rotateZ(.6deg);
+  box-shadow:0 12px 0 #6e5320,0 40px 80px rgba(0,0,0,.6),0 0 80px rgba(246,196,81,.18)}
+.cv-kick{margin-top:40px;font:700 38px var(--kufi);color:#F6C451;letter-spacing:.5px}
+.cv-hook{font-size:84px;line-height:1.45;margin-top:4px;color:#F7D477;
+  text-shadow:0 1px 0 #d9a93f,0 2px 0 #c99a33,0 3px 0 #b88a2a,0 4px 0 #a67a22,0 5px 0 #946b1b,0 6px 0 #7f5b15,
+              0 20px 30px rgba(0,0,0,.55),0 0 40px rgba(246,196,81,.25)}
+.cv-sub{font:500 36px/1.5 var(--ui);color:#E8E2D2;margin-top:10px} .cv-sub b{color:#fff;font-weight:900}
+.cover .cv-chips{margin-top:26px}
+.cover .cv-chips i{font:700 27px var(--kufi);color:#F3E2B4;background:rgba(255,255,255,.07);border:1.5px solid rgba(243,226,180,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 20px rgba(0,0,0,.3);padding:6px 22px}
+</style>
+</head>
+<body>
+<section class="slide cover dark" data-n="1"><div class="prog"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">1 / 7</div></div><div class="body">
+  <div class="stars"></div>
+  <div class="cv-stage"><div class="scene cover-scene"><img src="assets/scene_town.png" alt=""><span class="ai">تصوير تعبيري</span></div></div>
+  <div class="cv-kick">🌙 قبل أن تُطفئ النور</div>
+  <h1 class="cv-hook hadi">«لَنْ يَزَالَ مَعَكَ مِنَ اللَّهِ حَافِظٌ»</h1>
+  <p class="cv-sub">حتى تُصبح… <b>3 أوراد قبل النوم</b> من صحيح البخاري</p>
+  <div class="cv-chips"><i>آية الكرسي</i><i>خواتيم البقرة</i><i>المعوذات</i></div>
+</div><div class="foot"><span>ورد النوم</span><span class="swipe a-nudge">الورد الأول <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="2"><div class="prog"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">2 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">الورد 1 من 3 · آية الكرسي</span><span class="w-ref a" style="--d:0.1s">البقرة 255</span></div>
+  <div class="qbox a" style="--d:0.3s"><p class="q">ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ <span class="an">﴿٢٥٥﴾</span></p></div>
+  <p class="hint a" style="--d:1.2s">اقرأها وأنت على فراشك… والدليل في الشريحة التالية 👈</p>
+</div><div class="foot"><span>ورد النوم</span><span class="swipe a-nudge">ما الدليل؟ <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide proof" data-n="3"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">3 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">دليل آية الكرسي</span></div>
+  <div class="scene w-scene a" style="--d:0.1s"><img src="assets/scene_lantern.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <p class="story a" style="--d:0.4s">وكّل النبي صلى الله عليه وسلم أبا هريرة بحفظ زكاة رمضان، فجاءه آتٍ يأخذ من الطعام ثلاث ليالٍ، وفي الثالثة قال له:</p>
+  <p class="had a" style="--d:0.8s">«إِذَا أَوَيْتَ إِلَى فِرَاشِكَ فَاقْرَأْ آيَةَ الْكُرْسِيِّ لَنْ يَزَالَ مَعَكَ مِنَ اللَّهِ حَافِظٌ وَلاَ يَقْرَبُكَ شَيْطَانٌ حَتَّى تُصْبِحَ»</p>
+  <div class="sadaq a" style="--d:1.5s">فقال النبي صلى الله عليه وسلم: <b class="hadi">«صَدَقَكَ وَهْوَ كَذُوبٌ ذَاكَ شَيْطَانٌ»</b></div>
+  <div class="src a" style="--d:2s">صحيح البخاري (5010)</div>
+</div><div class="foot"><span>ورد النوم</span><span class="swipe a-nudge">الورد الثاني <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="4"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">4 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">الورد 2 من 3 · خواتيم البقرة</span><span class="w-ref a" style="--d:0.1s">البقرة 285–286</span></div>
+  <div class="scene thin a" style="--d:0.15s"><img src="assets/scene_lake.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <div class="qbox small a" style="--d:0.4s"><p class="q">ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ <span class="an">﴿٢٨٥﴾</span> لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ <span class="an">﴿٢٨٦﴾</span></p></div>
+  <div class="hbox a" style="--d:1.3s"><b>قال النبي صلى الله عليه وسلم:</b> <span class="hadi">«مَنْ قَرَأَ بِالآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ»</span><small>صحيح البخاري (5009)</small></div>
+</div><div class="foot"><span>ورد النوم</span><span class="swipe a-nudge">الورد الثالث <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide muaw" data-n="5"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">5 / 7</div></div><div class="body">
+  <div class="w-top"><span class="w-pill a" style="--d:0s">الورد 3 من 3 · المعوذات</span></div>
+  <div class="scene w-scene short a" style="--d:0.1s"><img src="assets/scene_crescent.png" alt=""><span class="ai">تصوير تعبيري</span></div>
+  <p class="story a" style="--d:0.4s">تحكي عائشة رضي الله عنها: كان النبي صلى الله عليه وسلم إذا أوى إلى فراشه كل ليلة…</p>
+  <div class="steps"><div class="st a" style="--d:0.7s"><span class="sn">1</span><span class="se">🤲</span><p>يجمع كفّيه</p></div><div class="st a" style="--d:1.15s"><span class="sn">2</span><span class="se">💨</span><p>ينفث فيهما</p></div><div class="st a" style="--d:1.6s"><span class="sn">3</span><span class="se">📖</span><p>يقرأ الإخلاص والفلق والناس</p></div><div class="st a" style="--d:2.05s"><span class="sn">4</span><span class="se">✋</span><p>يمسح بهما ما استطاع من جسده، يبدأ برأسه ووجهه</p></div></div>
+  <div class="x3 a-stamp" style="--d:2.6s">× 3 مرات</div>
+  <div class="src a" style="--d:2.9s">صحيح البخاري (5017)</div>
+</div><div class="foot"><span>ورد النوم</span><span class="swipe a-nudge">ورد الليلة كامل <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="6"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">6 / 7</div></div><div class="body">
+  <h2 class="ck-h a" style="--d:0s">ورد الليلة 🌙<br><span>قبل أن تنام</span></h2>
+  <div class="cks"><div class="ck a" style="--d:0.5s"><span class="box"><i class="tick a-pop" style="--d:0.9s">✓</i></span><p>آية الكرسي<small>البخاري 5010</small></p></div><div class="ck a" style="--d:1.1s"><span class="box"><i class="tick a-pop" style="--d:1.5s">✓</i></span><p>آخر آيتين من سورة البقرة<small>البخاري 5009</small></p></div><div class="ck a" style="--d:1.7s"><span class="box"><i class="tick a-pop" style="--d:2.1s">✓</i></span><p>الإخلاص والفلق والناس في الكفّين، ثم المسح… 3 مرات<small>البخاري 5017</small></p></div></div>
+  <p class="ck-note a" style="--d:2.6s">📸 لم تحفظها بعد؟ التقط صورة للشريحة واقرأ منها</p>
+</div><div class="foot"><span>ورد النوم</span><span class="swipe a-nudge">من أين أبدأ؟ <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="7"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">7 / 7</div></div><div class="body">
+  <div class="save-chip a" style="--d:0s">🔖 احفظ المنشور لترجع إليه</div>
+  <h2 class="end-h a" style="--d:0.2s">أتشقّ عليك الثلاثة؟<br><span>ابدأ بواحد الليلة</span></h2>
+  <div class="tips a" style="--d:0.7s">
+    <p><b>1</b>لا تحفظ آخر آيتين من البقرة؟ اقرأهما من المصحف وأنت على فراشك، وستحفظهما مع التكرار.</p>
+    <p><b>2</b>اقرأ المعوذات في كفّيك، ثم امسح بهما جسدك كما كان يفعل النبي صلى الله عليه وسلم.</p>
+  </div>
+  <p class="end-q a" style="--d:2.2s">أيّها تقرأ قبل نومك؟</p>
+  <p class="end-sub a" style="--d:2.6s">تصبح على خير 🤍</p>
+</div><div class="foot"><span>ورد النوم</span><b dir="ltr">@moustafamohamed.official</b></div></section>
+</body>
+</html>
