@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+*{margin:0}body{width:1080px;height:1350px;overflow:hidden;background:#1b1408}
+svg{display:block}
+.star{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.ray{animation:ray 6s ease-in-out infinite;transform-origin:900px 0}
+@keyframes ray{50%{opacity:.55}}
+.haze{animation:hz 12s linear infinite}
+@keyframes hz{to{transform:translateX(-200px)}}
+</style></head><body>
+<svg width="1080" height="1350" viewBox="0 0 1080 1350">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2340"/><stop offset=".45" stop-color="#8a5a4a"/><stop offset=".75" stop-color="#E9B36A"/><stop offset="1" stop-color="#F6D9A0"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C98B4E"/><stop offset=".6" stop-color="#8E5A31"/><stop offset="1" stop-color="#5A3820"/></linearGradient>
+<linearGradient id="rock2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07440"/><stop offset="1" stop-color="#4A2E1A"/></linearGradient>
+<radialGradient id="mouth" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#050302"/><stop offset=".7" stop-color="#120b05"/><stop offset="1" stop-color="#2b1a0c"/></radialGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A464"/><stop offset="1" stop-color="#7a4e2a"/></linearGradient>
+<linearGradient id="rayg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7B0" stop-opacity="0"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1080" height="1350" fill="url(#sky)"/>
+<g fill="#fff">
+<circle class="star" cx="120" cy="90" r="2.5"/><circle class="star" cx="300" cy="160" r="2" style="animation-delay:1s"/><circle class="star" cx="520" cy="70" r="2.2" style="animation-delay:2s"/><circle class="star" cx="760" cy="130" r="1.8" style="animation-delay:.5s"/><circle class="star" cx="980" cy="60" r="2.4" style="animation-delay:1.5s"/><circle class="star" cx="660" cy="220" r="1.5"/>
+</g>
+<circle cx="900" cy="560" r="90" fill="#FFF1C9" opacity=".9" filter="url(#blur)"/>
+<path d="M0 640 L180 520 L330 600 L470 480 L640 590 L820 500 L1080 620 L1080 820 L0 820Z" fill="#9c6a52" opacity=".55"/>
+<g class="ray"><path d="M900 0 L1080 0 L700 1350 L560 1350Z" fill="url(#rayg)"/><path d="M820 0 L860 0 L380 1350 L330 1350Z" fill="url(#rayg)" opacity=".6"/></g>
+<path d="M-40 1350 L-40 520 Q120 380 300 420 Q420 300 560 380 Q700 330 820 450 Q960 470 1120 620 L1120 1350Z" fill="url(#rock)"/>
+<path d="M600 1350 Q640 900 820 760 Q960 700 1120 760 L1120 1350Z" fill="url(#rock2)" opacity=".8"/>
+<g stroke="#5a3820" stroke-opacity=".35" stroke-width="3" fill="none">
+<path d="M40 640 Q200 600 360 650"/><path d="M60 760 Q260 720 470 780"/><path d="M700 560 Q840 540 1000 620"/><path d="M20 900 Q180 870 330 910"/>
+</g>
+<path d="M330 1060 Q330 760 480 700 Q560 670 640 720 Q760 790 760 1060Z" fill="url(#mouth)"/>
+<path d="M330 1060 Q330 760 480 700 Q560 670 640 720 Q760 790 760 1060" fill="none" stroke="#E7B676" stroke-width="6" stroke-opacity=".5"/>
+<path d="M-40 1050 Q300 1010 540 1060 Q800 1110 1120 1040 L1120 1350 L-40 1350Z" fill="url(#ground)"/>
+<g fill="#6b4425" opacity=".7"><ellipse cx="160" cy="1130" rx="70" ry="22"/><ellipse cx="880" cy="1150" rx="90" ry="26"/><ellipse cx="560" cy="1210" rx="50" ry="14"/></g>
+<g class="haze" opacity=".35"><ellipse cx="300" cy="1040" rx="420" ry="40" fill="#FFE7B0" filter="url(#blur)"/><ellipse cx="1100" cy="1060" rx="420" ry="40" fill="#FFE7B0" filter="url(#blur)"/></g>
+<text x="1040" y="1320" text-anchor="end" font-family="Tajawal,sans-serif" font-size="26" fill="#fff" opacity=".8">تصوير تعبيري</text>
+</svg></body></html>
