@@ -171,3 +171,9 @@
 .cover .cv-chips{margin-top:26px}
 .cover .cv-chips i{font:700 27px var(--kufi);color:#F3E2B4;background:rgba(255,255,255,.07);border:1.5px solid rgba(243,226,180,.45);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 20px rgba(0,0,0,.3);padding:6px 22px}
+.share{margin-top:30px;text-align:center;border-radius:30px;padding:20px 28px;border:3px solid transparent;
+  background:linear-gradient(160deg,#2B3B66,#1E2A4A 50%,#111a33) padding-box,linear-gradient(135deg,#F6DE9A,#B88E3B 40%,#F3E2B4 60%,#9C7428) border-box;
+  box-shadow:0 8px 0 #0c1328,0 24px 50px rgba(17,26,51,.35)}
+.share p{font:700 30px var(--ui);color:#E8E2D2} .share b{display:block;font-size:46px;line-height:1.6;color:#F7D477;margin-top:4px}
+.share small{display:block;font:800 22px var(--ui);color:#9fd0ae;margin-top:2px}
+.slide[data-n="7"] .tips{margin-top:30px} .slide[data-n="7"] .end-q{margin-top:26px}

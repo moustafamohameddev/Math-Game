@@ -24,6 +24,8 @@ H_BAQ = cut(B[5009], "مَنْ قَرَأَ", "كَفَتَاهُ")
 H_MUAW = cut(B[5017], "كَانَ إِذَا أَوَى", "ثَلاَثَ مَرَّاتٍ")
 for s in ("جَمَعَ كَفَّيْهِ", "نَفَثَ فِيهِمَا", "يَمْسَحُ بِهِمَا", "يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ"):
     assert nz(s) in H_MUAW, s
+M1893 = nz(json.load(open(HERE / "assets/muslim_1893.json", encoding="utf-8"))["hadiths"][0]["text"])
+H_DALL = cut(M1893, "مَنْ دَلَّ", "فَاعِلِهِ")
 assert "آيَةَ الْكُرْسِيِّ" in H_KURSI and H_BAQ.endswith(nz("كَفَتَاهُ"))
 
 ACCOUNT = {"name": "القارئ مصطفى محمد", "handle": "@moustafamohamed.official"}
@@ -136,11 +138,18 @@ S.append(slide(TOTAL, f'''
     <p><b>2</b>اقرأ المعوذات في كفّيك، ثم امسح بهما جسدك كما كان يفعل النبي {SAW}.</p>
   </div>
   <p {a(2.2, "end-q a")}>أيّها تقرأ قبل نومك؟</p>
-  <p {a(2.6, "end-sub a")}>تصبح على خير 🤍</p>
+  <div {a(2.6, "share a")}><p>📤 شاركه مع من تحب، فقد قال النبي {SAW}:</p><b class="hadi">«{H_DALL}»</b><small>صحيح مسلم (1893)</small></div>
 ''', None))
 
 T = (HERE / "template_base.html").read_text(encoding="utf-8")
 T = re.sub(r"<title>.*?</title>", "<title>ورد النوم · 08</title>", T)
 T = T.replace("</style>", (HERE / "anim.css").read_text(encoding="utf-8") + (HERE / "post.css").read_text(encoding="utf-8") + "</style>")
 (HERE / "carousel.html").write_text(T.replace("<!--SLIDES-->", "\n".join(S)), encoding="utf-8")
+# YouTube 16:9 version: same slides, horizontal layout from yt.css
+TY = T.replace("</style>", (HERE / "yt.css").read_text(encoding="utf-8") + "</style>").replace("ورد النوم · 08", "ورد النوم · YouTube")
+(HERE / "youtube/youtube.html").write_text(TY.replace("<!--SLIDES-->", "\n".join(S)).replace('src="assets/', 'src="../assets/')
+    .replace("@moustafamohamed.official", "@Moustafa_Mohamed")
+    .replace("🔖 احفظ المنشور لترجع إليه", "🔔 اشترك في القناة")
+    .replace("التقط صورة للشريحة واقرأ منها", "التقط صورة للشاشة واقرأ منها")
+    .replace("والدليل في الشريحة التالية", "والدليل في المشهد التالي"), encoding="utf-8")
 print("built", len(S), "slides")
