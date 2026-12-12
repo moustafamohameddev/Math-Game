@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>دليل طالب القرآن</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--gold:#A8812F;--soft:#F3E7CC;--bg:#FBF6EA;--line:#E9E1CF;--ink:#1B1B1B;--muted:#7A7A7A;--green:#2F7D4F;--ui:'Tajawal',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--ui);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#FFFEFB;padding:16mm 15mm 14mm;page-break-after:always;display:flex;flex-direction:column}
+.page::before{content:"";position:absolute;inset:7mm;border:1.4px solid var(--line);border-radius:9mm;pointer-events:none}
+.cover{background:radial-gradient(circle at 85% 8%,#FFF1D2 0,transparent 45%),radial-gradient(circle at 10% 95%,#F6EEDC 0,transparent 40%),#FFFEFB;justify-content:center;gap:6mm}
+.tag{align-self:flex-start;background:#F6C451;font:800 12pt var(--ui);padding:2mm 6mm;border-radius:20mm}
+.bigpill{align-self:flex-start;background:var(--gold);color:#fff;font:900 34pt/1.2 var(--ui);padding:3mm 9mm 4mm;border-radius:8mm}
+.cover h1{font:900 40pt/1.15 var(--ui)} .cover h1 span{color:var(--gold)}
+.cover .sub{font:500 15pt/1.6 var(--ui);color:#3a3a3a}
+.toc{background:#fff;border:1.4px solid var(--line);border-radius:7mm;padding:5mm 6mm;display:flex;flex-direction:column;gap:3mm}
+.ti{display:grid;grid-template-columns:12mm 1fr;align-items:center;column-gap:3mm;background:var(--bg);border-radius:4mm;padding:2.6mm 4mm}
+.ti .n{grid-row:span 2;font:800 13pt var(--ui);color:var(--gold);background:#fff;border-radius:3mm;text-align:center;padding:1mm}
+.ti b{font:800 14pt var(--ui)} .ti small{font:600 10pt var(--ui);color:var(--muted)}
+.who{display:flex;align-items:center;gap:4mm;margin-top:2mm} .who img{width:16mm;height:16mm;border-radius:50%;object-fit:cover;border:1mm solid var(--soft)}
+.who b{font:800 14pt var(--ui);display:block} .who span{font:500 11pt var(--ui);color:var(--muted)}
+.ph{display:flex;justify-content:space-between;align-items:center;font:700 10.5pt var(--ui);color:var(--muted)}
+.tp{display:flex;align-items:center;gap:2mm;color:var(--gold);background:var(--bg);border:1px solid #EDD9AE;border-radius:10mm;padding:1.2mm 4mm;font-weight:800}
+.tp i{width:2.6mm;height:2.6mm;border-radius:50%}
+h2{font:900 25pt/1.3 var(--ui);margin-top:4mm} h2 u{text-decoration:none;background:linear-gradient(transparent 75%,#F6C451 75%)}
+h3{font:800 15pt var(--ui);color:var(--gold)} .lead{font:500 11.5pt var(--ui);color:var(--muted);margin:1mm 0 5mm}
+.tools{display:flex;flex-direction:column;gap:5mm;flex:1}
+.tool{display:flex;background:#fff;border:1.2px solid var(--line);border-radius:6mm;overflow:hidden;flex:1}
+.ban{width:42mm;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;padding:3mm;background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.14) 1.4px,transparent 1.4px);background-size:4mm 4mm}
+.ban{background-color:var(--bg)} .ban b{color:#fff;font:900 15pt/1.15 var(--ui);text-align:center}
+.ban i{position:absolute;bottom:3mm;right:3mm;font:800 9pt var(--ui);font-style:normal;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:2mm;padding:0 2mm}
+.tb{flex:1;padding:4mm 5mm;display:flex;flex-direction:column;gap:2mm}
+.tt{display:flex;align-items:center;gap:2.5mm;flex-wrap:wrap} .tt b{font:900 14pt var(--ui)}
+.role{font:800 9pt var(--ui);color:var(--gold);background:var(--bg);border-radius:4mm;padding:.6mm 3mm}
+.price{margin-inline-start:auto;font:800 9pt var(--ui);color:var(--green);background:#EAF5EE;border:1px solid #CFE6D7;border-radius:4mm;padding:.6mm 3mm}
+.tb p{font:500 11pt/1.55 var(--ui);color:#333}
+.tip{font:500 10.5pt/1.55 var(--ui);background:var(--bg);border-right:1.2mm solid var(--gold);border-radius:2mm;padding:2mm 3mm} .tip b{color:var(--gold)}
+.lnk{align-self:flex-end;margin-top:auto;display:flex;align-items:center;gap:2mm;font:700 10pt ui-monospace,Menlo,monospace;color:#1F5FA8;border:1px solid var(--line);border-radius:3mm;padding:1mm 3mm;background:#F7FAFF}
+.lnk svg{width:4mm;height:4mm;color:var(--gold)}
+.pf{display:flex;justify-content:space-between;font:600 9.5pt var(--ui);color:var(--muted);border-top:1px solid var(--line);padding-top:3mm;margin-top:5mm}
+.box{background:#fff;border:1.2px solid var(--line);border-radius:6mm;padding:5mm 6mm;margin-top:5mm}
+.box h4{font:900 14pt var(--ui);color:var(--gold);margin-bottom:2mm}
+.box li{font:500 11.5pt/1.7 var(--ui);margin-right:5mm}
+.ex{display:flex;flex-direction:column;gap:1.5mm} .ex b{font:900 13pt var(--ui)} .ex p{font:500 11pt var(--ui);color:#333}
+.dark{background:var(--ink);color:#fff;border:none} .dark h4{color:#F6C451} .dark li{color:#eee}
+</style></head><body>
+<section class="page cover">
+<span class="tag">دليل طالب القرآن · نسخة مجانية</span>
+<div class="bigpill">12 أداة مجانية</div>
+<h1>تخدمك مع <span>القرآن</span></h1>
+<p class="sub">مصحف، مسمّع، تفسير، وكاشف للأحاديث — مقسّمة إلى 4 فرق، ولكل أداة رابط مباشر وطريقة استخدام.<br>اضغط على أي رابط ليفتح مباشرة.</p>
+<div class="toc"><div class="ti"><span class="n">01</span><b>المصحف والقراءة</b><small>Quran.com · مصحف المدينة · Ayah</small></div><div class="ti"><span class="n">02</span><b>الحفظ والتلاوة</b><small>Tarteel · Quran Companion · MP3Quran</small></div><div class="ti"><span class="n">03</span><b>التفسير والتدبّر</b><small>التفاسير · Tanzil · Quranic Corpus</small></div><div class="ti"><span class="n">04</span><b>التحقق والمراجع</b><small>الدرر السنية · Sunnah.com · المكتبة الشاملة</small></div></div>
+<div class="who"><img src="assets/portrait.jpg"><div><b>القارئ مصطفى محمد</b><span dir="ltr">@moustafamohamed.official</span></div></div>
+</section>
+<section class="page"><div class="ph"><span class="tp"><i style="background:#A8812F"></i>الفريق 1 من 4</span><span>3 أدوات</span></div>
+<h2><u>فريق المصحف والقراءة</u></h2><h3>مصحفك في جيبك</h3><p class="lead">مصاحف رقمية موثوقة بخط مصحف المدينة، بلا تشتيت.</p>
+<div class="tools"><div class="tool"><div class="ban" style="--bg:#1F6F5C"><b>Quran.com</b><i>01</i></div>
+<div class="tb"><div class="tt"><b>Quran.com</b><span class="role">مصحف شامل</span><span class="price">مجاني بالكامل</span></div>
+<p>تلاوات وتفاسير وترجمات، تتبّع كلمة بكلمة. وقف غير ربحي بلا إعلانات.</p><div class="tip"><b>طريقة الاستخدام:</b> اجعله مصحف التدبّر: اقرأ الآية ثم افتح تفسيرها أو ترجمتها، واستمع لها بصوت قارئك المفضّل.</div>
+<a class="lnk" href="https://quran.com" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>quran.com</a></div></div><div class="tool"><div class="ban" style="--bg:#2F7D4F"><b>مصحف المدينة</b><i>02</i></div>
+<div class="tb"><div class="tt"><b>مصحف المدينة</b><span class="role">النص المعتمد</span><span class="price">مجاني</span></div>
+<p>التطبيق الرسمي لمجمع الملك فهد لطباعة المصحف: نص مراجع ومعتمد، وفهارس وبحث.</p><div class="tip"><b>طريقة الاستخدام:</b> اعتمده مرجعًا لضبط النص: إذا شككت في رسم كلمة أو ضبطها فارجع إليه.</div>
+<a class="lnk" href="https://qurancomplex.gov.sa" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>qurancomplex.gov.sa</a></div></div><div class="tool"><div class="ban" style="--bg:#3A3A4E"><b>Ayah</b><i>03</i></div>
+<div class="tb"><div class="tt"><b>Ayah</b><span class="role">قراءة يومية</span><span class="price">مجاني + عضوية اختيارية</span></div>
+<p>تظليل الآية مع التلاوة، وتكرار مخصّص، وتفاسير وترجمات بعدة لغات.</p><div class="tip"><b>طريقة الاستخدام:</b> للورد اليومي: شغّل التلاوة وتابع تظليل الآية، واستخدم التكرار للمقطع الذي تريد تثبيته.</div>
+<a class="lnk" href="https://play.google.com/store/apps/details?id=com.ayah" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>play.google.com/store/apps/details?id=com.ayah</a></div></div></div>
+<div class="pf"><span>القارئ مصطفى محمد</span><span dir="ltr">@moustafamohamed.official</span></div></section><section class="page"><div class="ph"><span class="tp"><i style="background:#B4473F"></i>الفريق 2 من 4</span><span>3 أدوات</span></div>
+<h2><u>فريق الحفظ والتلاوة</u></h2><h3>يصحّح لك ويثبّت حفظك</h3><p class="lead">أدوات تسمعك وتكشف أخطاءك وتنظّم مراجعتك.</p>
+<div class="tools"><div class="tool"><div class="ban" style="--bg:#14532D"><b>Tarteel</b><i>01</i></div>
+<div class="tb"><div class="tt"><b>Tarteel</b><span class="role">مسمّع ذكي</span><span class="price">مجاني + مزايا مدفوعة</span></div>
+<p>يستمع لتلاوتك ويكشف الكلمات الخاطئة أو المتروكة (الكشف المباشر للأخطاء ضمن الاشتراك).</p><div class="tip"><b>طريقة الاستخدام:</b> بعد الحفظ سمّع للتطبيق ما حفظت، ودوّن الكلمات التي ينبّهك عليها لتراجعها.</div>
+<a class="lnk" href="https://tarteel.ai" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>tarteel.ai</a></div></div><div class="tool"><div class="ban" style="--bg:#7C3AED"><b>Quran Companion</b><i>02</i></div>
+<div class="tb"><div class="tt"><b>Quran Companion</b><span class="role">مدرّب حفظ</span><span class="price">مجاني + مشتريات</span></div>
+<p>يقسّم الحفظ سطرًا سطرًا بأساليب تعلّم وألعاب، وتكرار التلاوة كما تريد.</p><div class="tip"><b>طريقة الاستخدام:</b> للمبتدئ والطفل: احفظ سطرًا سطرًا، وكرّر التلاوة حتى يثبت المقطع قبل الانتقال.</div>
+<a class="lnk" href="https://apps.apple.com/app/id1111843462" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>apps.apple.com/app/id1111843462</a></div></div><div class="tool"><div class="ban" style="--bg:#0F4C81"><b>MP3Quran</b><i>03</i></div>
+<div class="tb"><div class="tt"><b>MP3Quran</b><span class="role">مكتبة تلاوات</span><span class="price">مجاني</span></div>
+<p>تلاوات بجودة عالية لأكثر من 230 قارئًا مع روابط تحميل مباشرة وإذاعات.</p><div class="tip"><b>طريقة الاستخدام:</b> اختر قارئًا واحدًا تحفظ على صوته، وحمّل السورة لتسمعها بلا إنترنت.</div>
+<a class="lnk" href="https://mp3quran.net" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>mp3quran.net</a></div></div></div>
+<div class="pf"><span>القارئ مصطفى محمد</span><span dir="ltr">@moustafamohamed.official</span></div></section><section class="page"><div class="ph"><span class="tp"><i style="background:#2F7D4F"></i>الفريق 3 من 4</span><span>3 أدوات</span></div>
+<h2><u>فريق التفسير والتدبّر</u></h2><h3>افهم ما تقرأ</h3><p class="lead">كتب التفسير وإعراب الكلمات في مكان واحد.</p>
+<div class="tools"><div class="tool"><div class="ban" style="--bg:#7A4E1D"><b>التفاسير</b><i>01</i></div>
+<div class="tb"><div class="tt"><b>التفاسير</b><span class="role">موسوعة تفسير</span><span class="price">مجاني</span></div>
+<p>موقع غير ربحي يضم مجموعة كبيرة من كتب التفسير وترجمات المعاني والتجويد.</p><div class="tip"><b>طريقة الاستخدام:</b> قارن بين أكثر من تفسير للآية نفسها لتتضح لك المعاني.</div>
+<a class="lnk" href="https://altafsir.com" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>altafsir.com</a></div></div><div class="tool"><div class="ban" style="--bg:#1B1B1B"><b>Tanzil</b><i>02</i></div>
+<div class="tb"><div class="tt"><b>Tanzil</b><span class="role">بحث بالجذور</span><span class="price">مجاني</span></div>
+<p>نص موثّق مطابق لمصحف المدينة، وبحث في العبارات والجذور لتجمع مواضع الكلمة كلها.</p><div class="tip"><b>طريقة الاستخدام:</b> ابحث بجذر الكلمة لترى كل مواضعها في القرآن وتتدبّرها معًا.</div>
+<a class="lnk" href="https://tanzil.net" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>tanzil.net</a></div></div><div class="tool"><div class="ban" style="--bg:#0E7490"><b>Quranic Corpus</b><i>03</i></div>
+<div class="tb"><div class="tt"><b>Quranic Corpus</b><span class="role">إعراب كلمة بكلمة</span><span class="price">مجاني</span></div>
+<p>مشروع جامعة ليدز: صرف وإعراب كل كلمة في القرآن مع رسوم توضيحية.</p><div class="tip"><b>طريقة الاستخدام:</b> إذا أشكل عليك إعراب كلمة أو صرفها فابحث عنها لتراه مفصّلًا.</div>
+<a class="lnk" href="https://corpus.quran.com" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>corpus.quran.com</a></div></div></div>
+<div class="pf"><span>القارئ مصطفى محمد</span><span dir="ltr">@moustafamohamed.official</span></div></section><section class="page"><div class="ph"><span class="tp"><i style="background:#1B1B1B"></i>الفريق 4 من 4</span><span>3 أدوات</span></div>
+<h2><u>فريق التحقق والمراجع</u></h2><h3>قبل أن تنشر أي حديث</h3><p class="lead">تأكّد من درجة الحديث وارجع إلى أمهات الكتب.</p>
+<div class="tools"><div class="tool"><div class="ban" style="--bg:#5B3A1A"><b>الدرر السنية</b><i>01</i></div>
+<div class="tb"><div class="tt"><b>الدرر السنية</b><span class="role">كاشف الأحاديث</span><span class="price">مجاني</span></div>
+<p>الموسوعة الحديثية: ابحث بأي جزء من الحديث واعرف حكم المحدّثين عليه.</p><div class="tip"><b>طريقة الاستخدام:</b> قبل نشر أي حديث: الصق جزءًا منه في البحث، وانظر حكم المحدّثين عليه.</div>
+<a class="lnk" href="https://dorar.net" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>dorar.net</a></div></div><div class="tool"><div class="ban" style="--bg:#065F46"><b>Sunnah.com</b><i>02</i></div>
+<div class="tb"><div class="tt"><b>Sunnah.com</b><span class="role">كتب السنة</span><span class="price">مجاني</span></div>
+<p>الكتب الستة وغيرها بالعربية والإنجليزية، مع أحكام العلماء على الأحاديث.</p><div class="tip"><b>طريقة الاستخدام:</b> للرجوع إلى نص الحديث في مصدره مع حكمه، وبالإنجليزية إن احتجتها لغير العرب.</div>
+<a class="lnk" href="https://sunnah.com" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>sunnah.com</a></div></div><div class="tool"><div class="ban" style="--bg:#334155"><b>المكتبة الشاملة</b><i>03</i></div>
+<div class="tb"><div class="tt"><b>المكتبة الشاملة</b><span class="role">مكتبة طالب العلم</span><span class="price">مجاني</span></div>
+<p>مكتبة رقمية ضخمة لكتب التراث في التفسير والحديث والفقه واللغة، ولها تطبيق رسمي.</p><div class="tip"><b>طريقة الاستخدام:</b> حين تريد التوسّع في مسألة: ابحث في كتب التفسير والحديث واللغة دفعة واحدة.</div>
+<a class="lnk" href="https://shamela.ws" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>shamela.ws</a></div></div></div>
+<div class="pf"><span>القارئ مصطفى محمد</span><span dir="ltr">@moustafamohamed.official</span></div></section>
+<section class="page"><div class="ph"><span class="tp"><i style="background:var(--gold)"></i>ختام الدليل</span><span>إضافات ونصائح</span></div>
+<h2><u>قبل أن تبدأ</u></h2><h3>كيف تستفيد من الدليل فعلًا</h3>
+<div class="box"><h4>خطة بسيطة من 3 خطوات</h4><ul>
+<li><b>اقرأ</b> وردك من مصحف واحد ثابت (Quran.com أو مصحف المدينة).</li>
+<li><b>سمّع</b> ما حفظت (Tarteel أو Quran Companion)، واسمع لقارئ واحد تحفظ على صوته (MP3Quran).</li>
+<li><b>افهم</b> ما تقرأ بتفسير موثوق (التفاسير)، و<b>تحقّق</b> من أي حديث قبل نشره (الدرر السنية).</li></ul></div>
+<div class="box"><h4>أداة إضافية</h4><div class="ex"><b>QuranicAudio</b><p>يصف نفسه بأنه أكبر مجموعة تلاوات بجودة CD، مجاني للاستخدام الشخصي.</p><a class="lnk" href="https://quranicaudio.com" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>quranicaudio.com</a></div></div>
+<div class="box"><h4>ملاحظات أمانة</h4><ul>
+<li>تحقّقتُ من كل أداة عبر موقعها الرسمي أو صفحتها في المتجر بتاريخ 12 ديسمبر 2026.</li>
+<li>الأسعار والمزايا قد تتغيّر؛ ما كُتب «مجاني» قد يحوي مزايا مدفوعة اختيارية.</li>
+<li>التطبيقات تعين على الحفظ ولا تغني عن التلقّي من شيخ متقن.</li></ul></div>
+<div class="box dark"><h4>شاركه مع من تحب</h4><ul><li>أرسل الدليل لصديق يحفظ القرآن لتعمّ الفائدة.</li>
+<li>تابع <span dir="ltr">@moustafamohamed.official</span> لمزيد من الأدلة المجانية.</li></ul></div>
+<div class="pf" style="margin-top:auto"><span>القارئ مصطفى محمد</span><span dir="ltr">@moustafamohamed.official</span></div></section>
+</body></html>
