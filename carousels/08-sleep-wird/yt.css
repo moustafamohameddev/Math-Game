@@ -1,57 +1,37 @@
 
-/* ===================== YouTube 16:9 (1920×1080) ===================== */
-.slide{width:1920px;height:1080px;padding:0 130px}
-.prog{inset-inline:140px;top:44px}
-.head{padding-top:76px}
-.avatar{width:96px;height:96px}
-.foot{padding:20px 0 56px}
-.body{padding:16px 0}
-/* scene slides: picture on the left half, text on the right half */
-.slide .w-scene,.slide .thin{position:absolute;left:150px;top:230px;bottom:170px;width:700px;height:auto;margin:0}
-.slide[data-n="3"] .body,.slide[data-n="4"] .body,.slide[data-n="5"] .body{padding-left:800px;justify-content:center}
-/* cover: scene left, hook right */
-.cover .body{padding-left:860px;justify-content:center;align-items:center}
-.cv-stage{position:absolute;left:150px;top:220px;width:760px}
-.cover-scene{height:600px;transform:rotateX(6deg) rotateY(12deg) rotateZ(-.6deg)}
-.cv-kick{margin-top:0}
-.cv-hook{font-size:74px}
-.cv-sub{font-size:34px}
-/* Ayat al-Kursi: wide slab */
-.slide[data-n="2"] .qbox{padding:26px 60px} .slide[data-n="2"] .qbox .q{font-size:52px;line-height:2}
+/* ===================== YouTube post: square 1080×1080 ===================== */
+.slide{width:1080px;height:1080px;padding:0 84px}
+.prog{top:40px;inset-inline:90px}
+.head{padding-top:70px;gap:18px} .avatar{width:84px;height:84px} .name{font-size:36px} .handle{font-size:24px} .counter{font-size:24px;padding:6px 18px}
+.foot{padding:16px 0 48px;font-size:24px}
+.body{padding:10px 0}
+.peek{height:120px;width:40px}
+/* cover */
+.cover-scene{height:300px} .cv-kick{margin-top:24px;font-size:32px}
+.cv-hook{font-size:74px;line-height:1.4} .cv-sub{font-size:31px;margin-top:4px} .cover .cv-chips{margin-top:16px} .cover .cv-chips i{font-size:24px}
+/* kursi */
+.slide[data-n="2"] .qbox{padding:18px 26px;margin-top:14px} .slide[data-n="2"] .qbox .q{font-size:41px;line-height:1.9}
+.hint{font-size:27px;margin-top:16px} .w-pill{font-size:25px} .w-ref{font-size:22px}
 /* proof */
-.slide[data-n="3"] .w-top{justify-content:flex-start}
-.slide[data-n="3"] .had{font-size:42px}
-/* baqarah */
-.slide[data-n="4"] .qbox.small .q{font-size:30px;line-height:1.95}
-.slide[data-n="4"] .w-top{flex-direction:row}
+.w-scene{height:210px;margin-top:12px}
+.story{font-size:28px;margin-top:12px} .had{font-size:38px;padding:8px 20px;margin-top:8px} .sadaq{font-size:28px;margin-top:10px} .sadaq b{font-size:36px} .src{font-size:22px;margin-top:10px}
+/* baqarah: text first, no picture */
+.slide[data-n="4"] .thin{display:none}
+.slide[data-n="4"] .body{justify-content:center}
+.slide[data-n="4"] .qbox.small{padding:14px 22px} .slide[data-n="4"] .qbox.small .q{font-size:30px;line-height:1.95}
+.hbox{padding:10px 20px} .hbox b{font-size:25px} .hbox .hadi{font-size:38px} .hbox small{font-size:20px}
 /* mu'awwidhat */
-.slide[data-n="5"] .w-scene.short{height:auto}
-.slide[data-n="5"] .x3{margin-top:18px} .muaw .src{margin-top:16px}
-/* checklist + closing: centred column */
-.slide[data-n="6"] .body,.slide[data-n="7"] .body{align-items:center}
-.slide[data-n="6"] .cks{width:1150px;margin-top:30px} .slide[data-n="6"] .ck-h{font-size:68px}
-.slide[data-n="7"] .tips{width:1300px;margin-top:28px} .slide[data-n="7"] .end-h{font-size:62px}
-.slide[data-n="7"] .end-q{margin-top:26px} .slide[data-n="7"] .end-sub{margin-top:18px}
-/* yt v2: bigger type for wide screens */
-.cv-hook{font-size:92px} .cv-sub{font-size:38px} .cv-kick{font-size:42px} .cover .cv-chips i{font-size:30px}
-.cover-scene{height:640px}
-.slide[data-n="2"] .qbox .q{font-size:60px;line-height:1.95} .hint{font-size:36px}
-.w-pill{font-size:32px} .w-ref{font-size:28px}
-.story{font-size:37px} .had{font-size:48px!important} .sadaq{font-size:37px} .sadaq b{font-size:46px}
-.slide[data-n="4"] .qbox.small .q{font-size:34px} .hbox b{font-size:32px} .hbox .hadi{font-size:48px} .hbox small{font-size:26px}
-.st p{font-size:33px} .se{font-size:44px} .sn{width:54px;height:54px;font-size:30px} .x3{font-size:50px} .src{font-size:28px}
-.slide[data-n="6"] .cks{width:1400px} .ck p{font-size:42px} .ck small{font-size:26px} .ck-note{font-size:36px} .slide[data-n="6"] .ck-h{font-size:76px}
-.slide[data-n="7"] .tips{width:1500px} .tips p{font-size:40px} .tips b{width:60px;height:60px;line-height:60px;font-size:34px}
-.slide[data-n="7"] .end-h{font-size:70px} .end-q{font-size:44px} .end-sub{font-size:36px} .save-chip{font-size:34px}
-/* yt v3 fit */
-.cover .body{padding-left:800px} .cv-hook{font-size:84px;white-space:nowrap}
-.had{font-size:44px!important}
-.slide[data-n="4"] .qbox.small .q{font-size:31px} .slide[data-n="4"] .hbox .hadi{font-size:42px} .slide[data-n="4"] .hbox{padding:10px 24px}
-.st p{font-size:30px}
-.slide[data-n="7"] .end-h{font-size:62px;margin-top:20px} .slide[data-n="7"] .tips{gap:16px;margin-top:24px} .tips p{font-size:37px;padding:18px 30px}
-.slide[data-n="7"] .end-q{margin-top:20px} .slide[data-n="7"] .end-sub{margin-top:10px}
-.slide[data-n="7"] .share{width:1500px;margin-top:18px;padding:12px 28px} .slide[data-n="7"] .share b{font-size:42px}
-.slide[data-n="7"] .tips p{padding:14px 30px;font-size:34px} .slide[data-n="7"] .end-h{font-size:56px}
-.slide[data-n="7"] .body{padding:0} .slide[data-n="7"] .end-h{font-size:52px;margin-top:12px}
-.slide[data-n="7"] .tips{gap:12px;margin-top:20px} .slide[data-n="7"] .end-q{margin-top:14px;font-size:38px}
+.w-scene.short{height:170px}
+.steps{gap:10px;margin-top:12px} .st{padding:10px 14px} .st p{font-size:24px} .se{font-size:32px} .sn{width:40px;height:40px;font-size:22px}
+.x3{font-size:36px;margin-top:12px;padding:0 20px} .muaw .src{margin-top:12px}
+/* checklist */
+.slide[data-n="6"] .ck-h{font-size:62px} .slide[data-n="6"] .ck-h span{font-size:46px}
+.cks{gap:14px;margin-top:26px} .ck{padding:14px 22px} .box{width:56px;height:56px} .tick{font-size:36px} .ck p{font-size:31px} .ck small{font-size:19px} .ck-note{font-size:26px;margin-top:22px}
+/* closing */
+.slide[data-n="7"] .body{padding:0}
+.save-chip{font-size:26px;padding:8px 26px}
 .slide[data-n="7"] .save-chip{background:linear-gradient(180deg,#E25B52,#B4473F);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #7d2f29,0 12px 22px rgba(180,71,63,.3)}
+.slide[data-n="7"] .end-h{font-size:50px;margin-top:14px}
+.slide[data-n="7"] .tips{gap:10px;margin-top:16px} .tips p{font-size:27px;padding:12px 20px;gap:14px} .tips b{width:44px;height:44px;line-height:44px;font-size:24px}
+.slide[data-n="7"] .end-q{font-size:30px;margin-top:12px}
+.slide[data-n="7"] .share{margin-top:14px;padding:10px 20px} .share p{font-size:24px} .share b{font-size:36px} .share small{font-size:19px}

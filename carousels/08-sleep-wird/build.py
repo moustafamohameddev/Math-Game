@@ -151,5 +151,5 @@ TY = T.replace("</style>", (HERE / "yt.css").read_text(encoding="utf-8") + "</st
     .replace("@moustafamohamed.official", "@Moustafa_Mohamed")
     .replace("🔖 احفظ المنشور لترجع إليه", "🔔 اشترك في القناة")
     .replace("التقط صورة للشريحة واقرأ منها", "التقط صورة للشاشة واقرأ منها")
-    .replace("والدليل في الشريحة التالية", "والدليل في المشهد التالي"), encoding="utf-8")
+    .replace("والدليل في الشريحة التالية", "والدليل في الصورة التالية"), encoding="utf-8")
 print("built", len(S), "slides")
