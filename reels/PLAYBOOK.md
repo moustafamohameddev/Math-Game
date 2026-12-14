@@ -116,7 +116,8 @@ other ways: finish §7 and tell the user that publishing was skipped and why.
    - `type: REEL`, `accountIds: ["cmxl7t0z60xzz10o8gckwsiqe"]`, `media: [{assetId}]`
    - `caption`: the whole `caption.md` without the leading `# ` (≤ 2200 chars)
    - `scheduledAt`: **today 20:00 Africa/Cairo in UTC** (Cairo is UTC+2 in winter → `18:00:00Z`; UTC+3 during
-     Egyptian summer time → `17:00:00Z`; compute with `TZ=Africa/Cairo date -d 'today 20:00' -u +%FT%TZ`),
+     Egyptian summer time → `17:00:00Z`; compute with
+     `D=$(TZ=Africa/Cairo date +%F); date -u -d "$D 20:00 $(TZ=Africa/Cairo date +%z)" +%FT%TZ`),
      `timeZone: "Africa/Cairo"`
    - `instagram: { trial: { graduation: "manual" } }` — **always a trial reel**, the user shares it with
      followers by hand. Never a normal reel, never `publish_post_now`.
