@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>قصص سورة الكهف · 06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#A8812F;--hi:#F6C451;--gold-soft:#F3E7CC;--gold-bg:#FBF6EA;--gold-line:#EDD9AE;--red:#B4473F;--red-soft:#F6D3CF;
+--ink:#1B1B1B;--night:#14110B;--ink-2:#3a3a3a;--muted:#7A7A7A;--paper:#FFFEFB;--line:#E9E1CF;
+--ui:'Tajawal',sans-serif;--h:'El Messiri','Tajawal',sans-serif;--q:'Amiri Quran','Amiri',serif;--hd:'Amiri',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d4c7;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0;font-family:var(--ui);color:var(--ink)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--paper);padding:0 92px;display:flex;flex-direction:column}
+.q{font-family:var(--q);font-weight:400} .hadi{font-family:var(--hd);font-weight:700}
+b{font-weight:800}
+/* chrome */
+.prog{position:absolute;top:44px;inset-inline:92px;display:flex;gap:8px;z-index:2}
+.prog i{flex:1;height:6px;border-radius:6px;background:rgba(27,27,27,.12)} .prog i.on{background:var(--gold)}
+.head{display:flex;align-items:center;gap:22px;padding-top:80px;position:relative;z-index:1}
+.avatar{width:92px;height:92px;border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 5px var(--gold-soft)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.name{font:800 38px/1.1 var(--ui)} .handle{font:500 26px var(--ui);color:var(--muted);text-align:right;margin-top:4px}
+.counter{margin-inline-start:auto;direction:ltr;font:700 26px var(--ui);color:var(--gold);border:2px solid var(--gold-line);padding:8px 22px;border-radius:40px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:22px 0 62px;border-top:2px solid var(--line);font:500 26px var(--ui);color:var(--muted);position:relative;z-index:1}
+.foot b{color:var(--gold);unicode-bidi:isolate}
+.swipe{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800}
+.arr{width:38px;height:38px}
+.peek{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44px;height:140px;background:var(--gold);border-radius:0 80px 80px 0;display:grid;place-items:center;color:#fff;z-index:3}
+.peek svg{width:28px;height:28px}
+/* animation */
+@keyframes up{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}70%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 30px rgba(246,196,81,.25)}50%{box-shadow:0 0 70px rgba(246,196,81,.6)}}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.35}}
+.a{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.a-pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.a-nudge,.a-peek svg{animation:nudge 1.2s ease-in-out infinite}
+/* titles */
+.t{font:800 66px/1.25 var(--h);color:var(--ink);margin-bottom:26px}
+.t .g{color:var(--gold)}
+.lead{font:500 34px/1.7 var(--ui);color:var(--ink-2)}
+.lead.sm{font-size:31px}
+/* ---- cover (committed: night + gold) ---- */
+.cover{background:radial-gradient(ellipse at 50% 108%,#3A2A0C 0,transparent 62%),var(--night);color:#fff;padding:0 76px}
+.cover .brand{display:flex;align-items:center;gap:20px;padding-top:70px}
+.cover .avatar{width:84px;height:84px;box-shadow:0 0 0 4px rgba(246,196,81,.35)}
+.cover .name{font-size:34px;color:#fff} .cover .handle{color:#bda97a;font-size:24px}
+.cover .body{justify-content:flex-start;padding-top:40px}
+.k{font:700 40px var(--h);color:var(--hi);letter-spacing:0}
+.hook{font:900 112px/1.12 var(--h);margin-top:10px;color:#fff}
+.hook .three{display:block}
+.hook .three em{font-style:normal;color:var(--hi)}
+.hook .four{display:block;font-size:150px;line-height:1.1;margin-top:8px;color:var(--hi)}
+.arches{display:flex;gap:18px;margin-top:46px;justify-content:center}
+.arch{width:216px;height:262px;border-radius:108px 108px 18px 18px;border:3px solid var(--hi);background:linear-gradient(180deg,rgba(246,196,81,.22),rgba(246,196,81,.05));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:20px;gap:6px;animation:glow 3s ease-in-out infinite}
+.arch svg{width:112px;height:112px;margin-bottom:6px}
+.arch b{font:800 40px var(--h);color:#fff}
+.arch small{font:600 20px var(--ui);color:#cdb98a}
+.arch.dark{background:#0a0804;border-color:#6d5a2c;border-style:dashed;animation:none}
+.arch.dark b{color:var(--hi);font-size:76px;line-height:1}
+.arch.dark small{color:#8c7a4b}
+.cover .sub{margin-top:36px;font:600 34px/1.6 var(--ui);color:#d8c9a0;text-align:center}
+.cover .sub b{color:var(--hi)}
+.cover .foot{border-top:2px solid rgba(246,196,81,.25);color:#bda97a;padding-bottom:58px} .cover .swipe{color:var(--hi)} .cover .foot b{color:var(--hi)}
+/* ---- story slides ---- */
+.story-h{display:flex;align-items:center;gap:30px;margin-bottom:30px}
+.badge{flex-shrink:0;width:150px;height:176px;border-radius:75px 75px 14px 14px;border:3px solid var(--gold);background:var(--gold-bg);display:grid;place-items:center}
+.badge svg{width:92px;height:92px}
+.story-h .t{margin-bottom:6px;font-size:68px} .story-h .ref{font:700 28px var(--ui);color:var(--gold)}
+.vcard{background:var(--night);color:#fff;border-radius:36px;padding:26px 34px 30px;box-shadow:0 26px 60px rgba(20,17,11,.28)}
+.vcard .vh{display:flex;justify-content:space-between;align-items:center;font:700 25px var(--ui);color:#cdb98a;margin-bottom:6px}
+.vcard .vh b{background:rgba(246,196,81,.14);color:var(--hi);padding:5px 20px;border-radius:30px;font-weight:800}
+.vcard .v{font-family:var(--q);font-size:50px;line-height:2;text-align:center;color:#fff}
+.vcard .v mark{background:none;color:var(--hi)}
+.vcard .v .an{color:var(--hi);font-size:.8em}
+.vcard.sm .v{font-size:44px}
+.tafsir{margin-top:24px;background:var(--gold-bg);border:3px solid var(--gold-line);border-radius:28px;padding:20px 28px}
+.tafsir small{display:block;font:800 24px var(--ui);color:var(--gold);margin-bottom:6px}
+.tafsir p{font:500 31px/1.65 var(--ui);color:var(--ink-2)} .tafsir p b{color:var(--ink)}
+.tafsir mark{background:var(--gold-soft);color:var(--ink);padding:0 8px;border-radius:8px}
+.chip{align-self:center;margin-top:20px;font:800 26px var(--ui);color:var(--gold);background:var(--gold-bg);border:2px solid var(--gold-line);border-radius:30px;padding:6px 26px}
+.rahma-tag{display:inline-block;background:var(--gold);color:#fff;font:800 32px var(--h);padding:2px 26px 6px;border-radius:30px;margin-bottom:18px}
+/* slide 3 — the garden: night */
+.slide.night{background:var(--night);color:#fff}
+.night .prog i{background:rgba(255,255,255,.14)} .night .prog i.on{background:var(--hi)}
+.night .name{color:#fff} .night .handle{color:#bda97a} .night .counter{color:var(--hi);border-color:rgba(246,196,81,.35)}
+.night .foot{border-color:rgba(246,196,81,.22);color:#bda97a} .night .swipe,.night .foot b{color:var(--hi)}
+.night .t{color:#fff} .night .badge{background:#241c0d;border-color:var(--hi)} .night .story-h .ref{color:var(--hi)}
+.night .vcard{background:#241c0d;border:2px solid rgba(246,196,81,.3)}
+.night .tafsir{background:#1f190d;border-color:rgba(246,196,81,.25)} .night .tafsir p{color:#e3d6b0} .night .tafsir p b{color:#fff} .night .tafsir small{color:var(--hi)}
+.norahma{display:inline-block;border:3px dashed #8c7a4b;color:#cdb98a;font:800 32px var(--h);padding:2px 26px 6px;border-radius:30px;margin-bottom:18px}
+.vcard .v .cry{color:#ff9a8c}
+/* slide 6 — contrast: drenched gold */
+.slide.gold{background:linear-gradient(170deg,#F6C451 0,#E9AC2E 100%);color:var(--night)}
+.gold .prog i{background:rgba(20,17,11,.2)} .gold .prog i.on{background:var(--night)}
+.gold .name{color:var(--night)} .gold .handle{color:#5a4410} .gold .counter{color:var(--night);border-color:rgba(20,17,11,.4)} .gold .avatar{box-shadow:0 0 0 5px rgba(20,17,11,.2)}
+.gold .foot{border-color:rgba(20,17,11,.25);color:#5a4410} .gold .swipe,.gold .foot b{color:var(--night)}
+.gold .t{color:var(--night)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.side{background:var(--night);color:#fff;border-radius:32px;padding:26px 22px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.side.b{background:#fff7e0;color:var(--night);border:3px solid rgba(20,17,11,.25)}
+.side .who{font:800 34px/1.25 var(--h);color:var(--hi)} .side.b .who{color:#7a5a12}
+.side .ref{font:700 22px var(--ui);color:#cdb98a} .side.b .ref{color:#7a5a12}
+.side .v{font-family:var(--q);font-size:44px;line-height:2}
+.side .says{font:600 27px/1.55 var(--ui);color:#e3d6b0} .side.b .says{color:#4a3a14}
+.pause{margin-top:26px;background:var(--night);color:#fff;border-radius:30px;padding:24px 32px;font:600 33px/1.65 var(--ui);text-align:center}
+.pause b{color:var(--hi)} .pause small{display:block;font:800 24px var(--ui);color:var(--hi);margin-bottom:6px}
+/* slide 7 — save */
+.index{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.row{display:flex;align-items:center;gap:22px;background:#fff;border:3px solid var(--line);border-radius:26px;padding:14px 24px}
+.row .mini{flex-shrink:0;width:74px;height:86px;border-radius:37px 37px 8px 8px;border:3px solid var(--gold);background:var(--gold-bg);display:grid;place-items:center}
+.row .mini svg{width:46px;height:46px}
+.row b{font:800 38px var(--h)} .row .rg{margin-inline-start:auto;direction:ltr;font:800 28px var(--ui);color:var(--gold)}
+.row.no .mini{border-style:dashed;background:#f4f1e8}
+.row.no b{color:var(--ink)} .row small{display:block;font:500 25px var(--ui);color:var(--muted)}
+.acts{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.act{display:flex;align-items:center;gap:22px;border-radius:28px;padding:18px 28px}
+.act.main{background:var(--night);color:#fff} .act.alt{background:var(--gold-bg);border:3px solid var(--gold-line)}
+.act .ic{width:52px;height:52px;flex-shrink:0;color:var(--hi)} .act.alt .ic{color:var(--gold)}
+.act b{display:block;font:800 36px var(--h)} .act small{font:500 25px/1.5 var(--ui);color:#d8c9a0} .act.alt small{color:var(--muted)}
+.act small .hadi{font-size:29px;color:#fff}
+
+/* size pass */
+.arches{margin-top:54px;gap:16px}
+.arch{width:222px;height:340px;border-radius:111px 111px 20px 20px;padding-bottom:26px}
+.arch svg{width:128px;height:128px;margin-bottom:12px}
+.arch b{font-size:46px} .arch small{font-size:22px}
+.arch.dark b{font-size:110px}
+.cover .body{padding-top:56px} .cover .sub{margin-top:48px;font-size:38px}
+.hook{font-size:116px} .hook .four{font-size:168px}
+.story-h{margin-bottom:38px} .badge{width:176px;height:206px;border-radius:88px 88px 16px 16px} .badge svg{width:108px;height:108px}
+.story-h .t{font-size:84px} .story-h .ref{font-size:32px}
+.rahma-tag,.norahma{font-size:38px;margin-bottom:24px}
+.vcard{padding:30px 38px 36px} .vcard .vh{font-size:28px;margin-bottom:10px} .vcard .v{font-size:60px;line-height:2.05} .vcard.sm .v{font-size:52px}
+.slide[data-n="3"] .vcard.sm .v{font-size:46px} .slide[data-n="3"] .story-h .t{font-size:74px}
+.slide[data-n="4"] .vcard.sm .v{font-size:48px} .slide[data-n="4"] .story-h .t{font-size:70px}
+.tafsir{margin-top:30px;padding:26px 34px} .tafsir small{font-size:28px;margin-bottom:8px} .tafsir p{font-size:37px;line-height:1.7}
+.slide[data-n="3"] .tafsir p,.slide[data-n="4"] .tafsir p{font-size:34px}
+.side .v{font-size:50px} .side .who{font-size:38px} .side .says{font-size:30px} .side .ref{font-size:26px}
+.pause{font-size:38px;padding:30px 36px;margin-top:34px} .pause small{font-size:28px}
+.gold .t{font-size:78px;margin-bottom:34px}
+.slide[data-n="2"] .vcard .v{font-size:56px}
+.slide[data-n="3"] .story-h{margin-bottom:22px} .slide[data-n="3"] .story-h .t{font-size:70px} .slide[data-n="3"] .badge{width:150px;height:176px}
+.slide[data-n="3"] .norahma{margin-bottom:16px;font-size:34px}
+.slide[data-n="3"] .vcard{padding:22px 32px 24px} .slide[data-n="3"] .vcard.sm .v{font-size:42px;line-height:1.95}
+.slide[data-n="3"] .tafsir{margin-top:20px;padding:18px 30px} .slide[data-n="3"] .tafsir p{font-size:31px}
+.side .v{font-size:42px}
+.slide[data-n="6"] .side{padding:40px 24px 42px;gap:20px;justify-content:center} .slide[data-n="6"] .side .v{font-size:48px;line-height:2.1} .slide[data-n="6"] .side .who{font-size:42px}
+.slide[data-n="6"] .side .says{font-size:32px} .slide[data-n="6"] .pause{font-size:42px;margin-top:40px;padding:38px 40px} .slide[data-n="6"] .t{font-size:84px;margin-bottom:44px}
+.slide[data-n="6"] .side .who{font-size:36px} .slide[data-n="6"] .side .v{font-size:44px}
+.slide[data-n="4"] .vcard.sm .v{font-size:44px} .slide[data-n="4"] .tafsir{margin-top:22px;padding:18px 30px}
+
+</style>
+</head>
+<body>
+<section class="slide cover" data-n="1">
+  <div class="brand"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div></div>
+  <div class="body">
+    <div class="k">٤ قصص في سورة الكهف</div>
+    <h1 class="hook"><span class="three">ثلاثٌ منها فيها <em>«رحمة»</em></span><span class="four">والرابعة؟</span></h1>
+    <div class="arches">
+      <div class="arch"><svg viewBox="0 0 100 100" fill="none" stroke="#F6C451" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 84V52Q12 14 50 14T88 52V84"/><path d="M32 84V60Q32 38 50 38T68 60V84"/><path d="M8 84H92"/><path d="M50 8v0"/></svg><b>رحمة</b><small>الكهف</small></div>
+      <div class="arch"><svg viewBox="0 0 100 100" fill="none" stroke="#F6C451" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66Q20 56 32 66T56 66T80 66T92 62"/><path d="M8 80Q20 70 32 80T56 80T80 80T92 76"/><path d="M50 56V20L72 52H50"/><path d="M30 56H72L66 64H36Z"/></svg><b>رحمة</b><small>موسى والعبد الصالح</small></div>
+      <div class="arch"><svg viewBox="0 0 100 100" fill="none" stroke="#F6C451" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 86L28 34 44 60 54 44 76 86"/><path d="M94 86L78 52"/><path d="M40 86V58H62V86"/><path d="M40 70H62M51 58V86"/><path d="M4 86H96"/></svg><b>رحمة</b><small>ذو القرنين</small></div>
+      <div class="arch dark"><b>؟</b><small>صاحب الجنتين</small></div>
+    </div>
+    <p class="sub">اقرأ القصص الأربع من الآيات نفسها… <b>تجد الفرق</b></p>
+  </div>
+  <div class="foot"><span>سورة الكهف</span><span class="swipe a-nudge">اسحب <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div>
+</section>
+<section class="slide " data-n="2"><div class="prog"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">2 / 7</div></div><div class="body">
+  <div class="story-h"><div class="badge"><svg viewBox="0 0 100 100" fill="none" stroke="#A8812F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 84V52Q12 14 50 14T88 52V84"/><path d="M32 84V60Q32 38 50 38T68 60V84"/><path d="M8 84H92"/><path d="M50 8v0"/></svg></div><div><h2 class="t a" style="--d:0s">أصحاب الكهف</h2><div class="ref">الآيات ٩–٢٦</div></div></div>
+  <div class="rahma-tag a" style="--d:0.2s">فيها رحمة ✓</div>
+  <div class="vcard a" style="--d:0.3s"><div class="vh"><span>سورة الكهف</span><b>الآية ١٠</b></div><div class="v">إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا <span class='an'>﴿١٠﴾</span></div></div>
+  <div class="tafsir a" style="--d:0.9s"><small>التفسير الميسَّر</small><p>«حين لجأ الشبَّان المؤمنون إلى الكهف» وقالوا: «<mark>ربنا أعطنا مِن عندك رحمة</mark>»…</p></div>
+</div><div class="foot"><span>قصص سورة الكهف</span><span class="swipe a-nudge">الثانية <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide night" data-n="3"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">3 / 7</div></div><div class="body">
+  <div class="story-h"><div class="badge"><svg viewBox="0 0 100 100" fill="none" stroke="#F6C451" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 86V44M28 44Q14 40 10 28M28 44Q42 40 46 28M28 44Q28 30 28 22"/><path d="M72 86V50M72 50Q58 46 54 34M72 50Q86 46 90 34M72 50Q72 36 72 28"/><path d="M6 86H94"/></svg></div><div><h2 class="t a" style="--d:0s">صاحب الجنتين</h2><div class="ref">الآيات ٣٢–٤٤</div></div></div>
+  <div class="norahma a" style="--d:0.2s">لا تَرِدُ فيها «رحمة»</div>
+  <div class="vcard sm a" style="--d:0.4s"><div class="vh"><span>سورة الكهف</span><b>الآية ٣٥</b></div><div class="v">﴿وَدَخَلَ جَنَّتَهُۥ وَهُوَ ظَالِمٌ لِّنَفْسِهِۦ قَالَ مَآ أَظُنُّ أَن تَبِيدَ هَـٰذِهِۦٓ أَبَدًا﴾</div></div>
+  <div class="vcard sm a" style="--d:1.1s" style="margin-top:20px;--d:1.1s"><div class="vh"><span>وفي آخر قصته</span><b>الآية ٤٢</b></div><div class="v">﴿وَيَقُولُ <span class='cry'>يَـٰلَيْتَنِى</span> لَمْ أُشْرِكْ بِرَبِّىٓ أَحَدًا﴾</div></div>
+  <div class="tafsir a" style="--d:1.9s"><small>التفسير الميسَّر</small><p>ويقول: «<b>يا ليتني عرفت نِعَمَ الله وقدرته فلم أشرك به أحدًا</b>»</p></div>
+</div><div class="foot"><span>قصص سورة الكهف</span><span class="swipe a-nudge">الثالثة <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="4"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">4 / 7</div></div><div class="body">
+  <div class="story-h"><div class="badge"><svg viewBox="0 0 100 100" fill="none" stroke="#A8812F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66Q20 56 32 66T56 66T80 66T92 62"/><path d="M8 80Q20 70 32 80T56 80T80 80T92 76"/><path d="M50 56V20L72 52H50"/><path d="M30 56H72L66 64H36Z"/></svg></div><div><h2 class="t a" style="--d:0s">موسى والعبد الصالح</h2><div class="ref">الآيات ٦٠–٨٢</div></div></div>
+  <div class="rahma-tag a" style="--d:0.2s">فيها رحمة ✓</div>
+  <div class="vcard sm a" style="--d:0.4s"><div class="vh"><span>سورة الكهف</span><b>الآية ٦٥</b></div><div class="v">﴿فَوَجَدَا عَبْدًا مِّنْ عِبَادِنَآ ءَاتَيْنَـٰهُ <mark>رَحْمَةً</mark> مِّنْ عِندِنَا وَعَلَّمْنَـٰهُ مِن لَّدُنَّا عِلْمًا﴾</div></div>
+  <div class="vcard sm a" style="--d:1s" style="margin-top:20px"><div class="vh"><span>وفي ختام التأويل</span><b>الآية ٨٢</b></div><div class="v">﴿… وَيَسْتَخْرِجَا كَنزَهُمَا <mark>رَحْمَةً</mark> مِّن رَّبِّكَ﴾</div></div>
+  <div class="tafsir a" style="--d:1.7s"><small>التفسير الميسَّر عن الآية ٦٥</small><p>«آتيناه رحمة من عندنا»</p></div>
+</div><div class="foot"><span>قصص سورة الكهف</span><span class="swipe a-nudge">الرابعة <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="5"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">5 / 7</div></div><div class="body">
+  <div class="story-h"><div class="badge"><svg viewBox="0 0 100 100" fill="none" stroke="#A8812F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 86L28 34 44 60 54 44 76 86"/><path d="M94 86L78 52"/><path d="M40 86V58H62V86"/><path d="M40 70H62M51 58V86"/><path d="M4 86H96"/></svg></div><div><h2 class="t a" style="--d:0s">ذو القرنين</h2><div class="ref">الآيات ٨٣–٩٨</div></div></div>
+  <div class="rahma-tag a" style="--d:0.2s">فيها رحمة ✓</div>
+  <div class="vcard a" style="--d:0.3s"><div class="vh"><span>سورة الكهف</span><b>الآية ٩٨</b></div><div class="v">﴿قَالَ هَـٰذَا <mark>رَحْمَةٌ</mark> مِّن رَّبِّى ۖ فَإِذَا جَآءَ وَعْدُ رَبِّى جَعَلَهُۥ دَكَّآءَ ۖ وَكَانَ وَعْدُ رَبِّى حَقًّا﴾</div></div>
+  <div class="tafsir a" style="--d:0.9s"><small>التفسير الميسَّر</small><p>قال ذو القرنين عن السد الذي بناه: «<mark>رحمة من ربي بالناس</mark>»</p></div>
+</div><div class="foot"><span>قصص سورة الكهف</span><span class="swipe a-nudge">الفرق <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide gold" data-n="6"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">6 / 7</div></div><div class="body">
+  <h2 class="t a" style="--d:0s">اقرأ الفرق بين الموضعين</h2>
+  <div class="vs">
+    <div class="side a" style="--d:0.3s"><div class="who">لجأ إلى الله فسأله</div><div class="v">رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةً</div><div class="says">الفتية في الكهف</div><div class="ref">الكهف · ١٠</div></div>
+    <div class="side b a" style="--d:0.7s"><div class="who">اطمأنّ إلى ما بين يديه</div><div class="v">مَآ أَظُنُّ أَن تَبِيدَ هَـٰذِهِۦٓ أَبَدًا</div><div class="says">صاحب الجنتين</div><div class="ref">الكهف · ٣٥</div></div>
+  </div>
+  <div class="pause a" style="--d:1.4s"><small>وقفة</small>الأول <b>خاف فسأل</b>، والثاني <b>أمن فاغترّ</b>… فتأمّل أيهما كان الأقرب إلى الله.</div>
+</div><div class="foot"><span>قصص سورة الكهف</span><span class="swipe a-nudge">احفظه <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div><div class="peek a-peek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></div></section>
+<section class="slide " data-n="7"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="head"><div class="avatar"><img src="assets/portrait.jpg" alt=""></div><div><div class="name">القارئ مصطفى محمد</div><div class="handle" dir="ltr">@moustafamohamed.official</div></div><div class="counter">7 / 7</div></div><div class="body">
+  <h2 class="t a" style="--d:0s">فهرسك لقصص الكهف <span class="g">📌</span></h2>
+  <div class="index"><div class="row a" style="--d:0.3s"><div class="mini"><svg viewBox="0 0 100 100" fill="none" stroke="#A8812F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 84V52Q12 14 50 14T88 52V84"/><path d="M32 84V60Q32 38 50 38T68 60V84"/><path d="M8 84H92"/><path d="M50 8v0"/></svg></div><div><b>أصحاب الكهف</b><small>فيها رحمة</small></div><span class="rg">18:9–26</span></div><div class="row a no" style="--d:0.55s"><div class="mini"><svg viewBox="0 0 100 100" fill="none" stroke="#A8812F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 86V44M28 44Q14 40 10 28M28 44Q42 40 46 28M28 44Q28 30 28 22"/><path d="M72 86V50M72 50Q58 46 54 34M72 50Q86 46 90 34M72 50Q72 36 72 28"/><path d="M6 86H94"/></svg></div><div><b>صاحب الجنتين</b><small>بلا ذكر للرحمة</small></div><span class="rg">18:32–44</span></div><div class="row a" style="--d:0.8s"><div class="mini"><svg viewBox="0 0 100 100" fill="none" stroke="#A8812F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66Q20 56 32 66T56 66T80 66T92 62"/><path d="M8 80Q20 70 32 80T56 80T80 80T92 76"/><path d="M50 56V20L72 52H50"/><path d="M30 56H72L66 64H36Z"/></svg></div><div><b>موسى والعبد الصالح</b><small>فيها رحمة</small></div><span class="rg">18:60–82</span></div><div class="row a" style="--d:1.05s"><div class="mini"><svg viewBox="0 0 100 100" fill="none" stroke="#A8812F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 86L28 34 44 60 54 44 76 86"/><path d="M94 86L78 52"/><path d="M40 86V58H62V86"/><path d="M40 70H62M51 58V86"/><path d="M4 86H96"/></svg></div><div><b>ذو القرنين</b><small>فيها رحمة</small></div><span class="rg">18:83–98</span></div></div>
+  <div class="acts">
+    <div class="act alt a" style="--d:1.5s"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg><div><b>احفظ المنشور</b><small>وارجع إليه حين تقرأ السورة يوم الجمعة</small></div></div>
+    <div class="act main a" style="--d:1.9s"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg><div><b>أرسله لمن يقرأ الكهف معك</b><small>قال النبي صلى الله عليه وسلم: «<span class="hadi">مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ</span>» · مسلم ١٨٩٣</small></div></div>
+  </div>
+</div><div class="foot"><span>قصص سورة الكهف</span><b dir="ltr">@moustafamohamed.official</b></div></section>
+</body>
+</html>
