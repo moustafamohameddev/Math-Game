@@ -99,5 +99,25 @@ Then a final contact sheet from the MP4 (`-vf fps=1/2.5,scale=270:-1,tile=9x2`) 
 - Append a row to `TOPICS.md` (date, topic, verse/hadith refs, folder).
 - Commit (`reels/episodes/<ep>/` + `TOPICS.md`) and push.
 - Send `video.mp4` to the user (SendUserFile, status proactive) with the title, and a push notification.
-- Tell the user, in Egyptian Arabic, in a short message: the topic, the title and caption ready to paste, and a reminder
-  to listen to the recitation of the verse before posting (the narrator is AI).
+- Tell the user, in Egyptian Arabic, in a short message: the topic, the title and caption, the Shatla schedule (§8),
+  and a reminder to listen to the recitation of the verse before 8 PM (the narrator is AI) — they can cancel in Shatla.
+
+## 8. Publish via Shatla (Instagram trial reel, 8 PM Cairo)
+Account: **@moustafamohamed.official**, Shatla id `cmxl7t0z60xzz10o8gckwsiqe` (check with `mcp__Shatla__list_accounts`
+that it is still there with `capabilities.publishing: true`). If the Shatla tools are missing or fail, do not retry
+other ways: finish §7 and tell the user that publishing was skipped and why.
+1. `stat -c %s episodes/<ep>/video.mp4` → exact size.
+2. `mcp__Shatla__create_media_upload` `{kind: VIDEO, mimeType: video/mp4, sizeBytes}` → PUT the bytes within 5 min:
+   ```bash
+   curl -sS -o /dev/null -w "%{http_code}\n" -X PUT -H "Content-Type: video/mp4" --data-binary @video.mp4 '<upload.url>'
+   ```
+   (must print 200), then `mcp__Shatla__confirm_media_upload` `{assetId, width: 1080, height: 1920, durationMs}`.
+3. `mcp__Shatla__create_scheduled_post`:
+   - `type: REEL`, `accountIds: ["cmxl7t0z60xzz10o8gckwsiqe"]`, `media: [{assetId}]`
+   - `caption`: the whole `caption.md` without the leading `# ` (≤ 2200 chars)
+   - `scheduledAt`: **today 20:00 Africa/Cairo in UTC** (Cairo is UTC+2 in winter → `18:00:00Z`; UTC+3 during
+     Egyptian summer time → `17:00:00Z`; compute with `TZ=Africa/Cairo date -d 'today 20:00' -u +%FT%TZ`),
+     `timeZone: "Africa/Cairo"`
+   - `instagram: { trial: { graduation: "manual" } }` — **always a trial reel**, the user shares it with
+     followers by hand. Never a normal reel, never `publish_post_now`.
+4. Save the post id in `caption.md` (`Shatla post: <id> · scheduled 20:00 Cairo`) and include it in the message.
