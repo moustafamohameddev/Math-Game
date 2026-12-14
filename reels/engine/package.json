@@ -1,0 +1,2 @@
+{ "name": "reels-engine", "private": true, "type": "commonjs",
+  "dependencies": { "@fontsource/amiri": "^5.0.0", "@fontsource/cairo": "^5.0.0" } }

@@ -10,6 +10,9 @@
 html,body{margin:0;background:#000}
 </style></head>
 <body><canvas id="cv" width="1080" height="1920"></canvas>
-<script src="words.js"></script>
-<script src="main.js"></script>
+<script>
+// ?ep=<episode folder relative to this file>, e.g. ../episodes/2026-12-14-tumaanina
+const EPDIR = new URLSearchParams(location.search).get('ep');
+document.write(`<script src="${EPDIR}/words.js"><\/script><script src="${EPDIR}/episode.js"><\/script><script src="engine.js"><\/script>`);
+</script>
 </body></html>

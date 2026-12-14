@@ -1,0 +1,47 @@
+// Episode: أربعة أسباب لطمأنينة القلب (v2)
+// Word indices refer to window.VO_WORDS (words.js, audio tags removed).
+window.EP = {
+  lead: 0.5, tail: 3.4,
+  sign: 'ورشة النجّار',
+  items: 4,
+  lanternWords: [8, 18, 25, 37],          // lantern i lights when this word starts
+  endTitle: 'أربعة أسباب لطمأنينة القلب',
+  endTitleEn: 'Four keys to a peaceful heart',
+  cta: ['شاركها… لعلّها تُطمئن قلبًا', 'Share it — it may comfort a heart'],
+  groups: [
+    { at: 0, en: 'Whoever wants a tranquil heart…', ar: 'مَنْ أَرَادَ *طُمَأْنِينَةَ *القَلْبِ' },
+    { at: 4, en: '…let him hold firmly to four causes.', ar: 'فَلْيَلْزَمْ *أَرْبَعَةَ أَسْبَابٍ' },
+    { at: 7, en: 'The first: the remembrance of Allah.', ar: '*أَوَّلُهَا: ذِكْرُ اللَّهِ' },
+    { at: 10, en: 'Allah the Exalted says:', ar: 'قَالَ *تَعَالَى:' },
+    { at: 12, verse: true, en: '"Unquestionably, by the remembrance of Allah hearts are assured." — Ar-Ra\'d 13:28', ar: '﴿ أَلَا *بِذِكْرِ *اللَّهِ *تَطْمَئِنُّ الْقُلُوبُ ﴾٢٨' },
+    { at: 17, en: 'The second: prayer.', ar: '*الثَّانِي: الصَّلَاةُ' },
+    { at: 19, en: 'Allah the Exalted says:', ar: 'قَالَ *تَعَالَى:' },
+    { at: 21, verse: true, en: '"And seek help through patience and prayer." — Al-Baqarah 2:45', ar: '﴿ وَاسْتَعِينُوا *بِالصَّبْرِ *وَالصَّلَاةِ ﴾٤٥' },
+    { at: 24, en: 'The third: reliance upon Allah.', ar: '*الثَّالِثُ: التَّوَكُّلُ عَلَى اللَّهِ' },
+    { at: 28, en: 'Allah the Exalted says:', ar: 'قَالَ *تَعَالَى:' },
+    { at: 30, verse: true, en: '"And whoever relies upon Allah — then He is sufficient for him." — At-Talaq 65:3', ar: '﴿ وَمَن *يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ *حَسْبُهُ ﴾٣' },
+    { at: 36, en: 'The fourth: gratitude.', ar: '*الرَّابِعُ: الشُّكْرُ' },
+    { at: 38, en: 'Allah the Exalted says:', ar: 'قَالَ *تَعَالَى:' },
+    { at: 40, verse: true, en: '"If you are grateful, I will surely increase you." — Ibrahim 14:7', ar: '﴿ لَئِن *شَكَرْتُمْ *لَأَزِيدَنَّكُمْ ﴾٧' },
+    { at: 43, en: 'So hold firmly to them…', ar: 'فَالْزَمْهَا…' },
+    { at: 44, en: '…and rejoice in a tranquil heart and abundant good.', ar: 'وَأَبْشِرْ بِقَلْبٍ *مُطْمَئِنٍّ *وَخَيْرٍ *كَثِيرٍ' },
+  ],
+  scenes: [
+    { at: 0, kind: 'shop', tod: 'night', numbersAt: 5, cast: [{ pose: 'worried', x: 150, y: 1456 }] },
+    { at: 7, kind: 'shop', tod: 'predawn', focus: 0, cast: [{ pose: 'point', kAt: 8, x: 200, y: 1456 }] },
+    { at: 10, kind: 'room', tod: 'dawn', tint: ['#ffb070', .06], cast: [{ pose: 'tasbih', x: 520, y: 1520 }],
+      floatWords: ['الله', 'سبحان الله', 'الحمد لله', 'لا إله إلا الله', 'الله أكبر', 'أستغفر الله', 'سبحان الله'] },
+    { at: 17, kind: 'shop', tod: 'dawn', focus: 1, cast: [{ pose: 'point', kAt: 18, x: 200, y: 1456 }] },
+    { at: 19, kind: 'room', tod: 'morning', rug: true, cast: [{ pose: 'salah', x: 470, y: 1500,
+      k: t => eio(seg(t, wS(22) - .2, wS(22) + .4)) * (1 - eio(seg(t, wE(23) + .1, wE(23) + .7))) }] },
+    { at: 24, kind: 'shop', tod: 'morning', focus: 2, cast: [{ pose: 'point', kAt: 25, x: 200, y: 1456 }] },
+    { at: 28, kind: 'workshop', stopAt: 34 },
+    { at: 36, kind: 'shop', tod: 'afternoon', focus: 3, cast: [{ pose: 'point', kAt: 37, x: 200, y: 1456 }] },
+    { at: 38, kind: 'rooftop' },
+    { at: 43, kind: 'shop', tod: 'golden', sunY: 300, sunX: 200, z0: 1.12, z1: 1.0, cast: [
+      { who: 'wife', pose: 'stand', x: 240, y: 1560, enter: [-160, .2, 2.6] },
+      { who: 'son', pose: 'happy', x: 420, y: 1580, enter: [-200, .2, 2.6] },
+      { who: 'hero', pose: 'give', prop: 'bread', x: 680, y: 1470, flip: true, k: t => eout(seg(t, SCENES[9].a + 2.4, SCENES[9].a + 3.1)) },
+    ] },
+  ],
+};

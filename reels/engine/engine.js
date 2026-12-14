@@ -2,12 +2,14 @@
 const cv = document.getElementById('cv');
 let ctx = cv.getContext('2d');
 const W = 1080, H = 1920;
-const LEAD = 0.5;                 // VO starts at LEAD seconds
-const VW = window.VO_WORDS;       // [{text,start,end}] (tags already filtered)
+const EP = window.EP;              // episode definition (episode.js)
+const LEAD = EP.lead ?? 0.5;      // VO starts at LEAD seconds
+const VW = window.VO_WORDS;       // [{text,start,end}] (audio tags already filtered)
 const wS = i => VW[i].start + LEAD, wE = i => VW[i].end + LEAD;
 const VO_END = VW[VW.length - 1].end + LEAD;
-const TOTAL = VO_END + 2.4;
+const TOTAL = VO_END + (EP.tail ?? 3.4);
 window.TOTAL = TOTAL;
+let CAM = { x: 540, y: 960, z: 1 };
 
 // ---------- helpers ----------
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -229,14 +231,15 @@ function sawProp(h) {
 }
 
 // ---------- exterior ----------
-const LANT_X = [800, 670, 540, 410];
-function lanternLevel(i, t) { const L = window.LANTERN_T[i]; return t < L ? 0 : clamp(eout(seg(t, L, L + .5)) * (t < L + .5 ? .7 + .3 * Math.sin((t - L) * 60) : 1)); }
+const NI = EP.items || 4;
+const LANT_X = Array.from({ length: NI }, (_, i) => 600 + (NI - 1) * 130 / 2 - i * 130);   // index 0 = rightmost (RTL)
+function lanternLevel(i, t) { const L = window.LANTERN_T[i]; if (L == null) return 0; return t < L ? 0 : clamp(eout(seg(t, L, L + .5)) * (t < L + .5 ? .7 + .3 * Math.sin((t - L) * 60) : 1)); }
 function drawExterior(t, o) {
   const P = TOD[o.tod];
-  drawSky(o.tod, t, o.sunY, o.sunX);
-  // hills
+  ctx.save(); bgCam(.3); drawSky(o.tod, t, o.sunY, o.sunX); if (!P.moon) godRays(t, o.sunX ?? 820, o.sunY ?? 360);
+  ctx.restore(); ctx.save(); bgCam(.6);
   ctx.fillStyle = P.hill; ctx.beginPath(); ctx.moveTo(-300, 1100); ctx.quadraticCurveTo(300, 860, 1400, 1020); ctx.lineTo(1400, 1500); ctx.lineTo(-300, 1500); ctx.fill();
-  drawMosque(70, 1080, mix(P.hill, '#ffffff', .25), 1);
+  drawMosque(70, 1080, mix(P.hill, '#ffffff', .25), 1); ctx.restore();
   // building
   ctx.fillStyle = P.wall; ctx.fillRect(180, 440, 1000, 1010);
   ctx.strokeStyle = 'rgba(120,90,60,.16)'; ctx.lineWidth = 3;
@@ -248,7 +251,7 @@ function drawExterior(t, o) {
   // sign
   rr(320, 500, 560, 130, 18); ctx.fillStyle = '#4a2f22'; ctx.fill(); ctx.strokeStyle = '#2b1a12'; ctx.lineWidth = 8; ctx.stroke();
   ctx.fillStyle = '#f5e4c2'; ctx.font = '800 70px Cairo'; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('ورشة النجّار', 600, 568);
+  ctx.fillText(EP.sign || 'ورشة النجّار', 600, 568);
   // awning
   for (let i = 0; i < 12; i++) {
     const x = 290 + i * 52; ctx.fillStyle = i % 2 ? '#f5ecd8' : '#2f7d6d';
@@ -279,7 +282,7 @@ function drawExterior(t, o) {
   // bench
   ctx.fillStyle = '#6b4a33'; ctx.fillRect(40, 1240, 290, 26); ctx.fillRect(60, 1266, 18, 190); ctx.fillRect(292, 1266, 18, 190);
   // lantern strings + bodies (unlit look)
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < NI; i++) {
     const x = LANT_X[i], lv = lanternLevel(i, t), sway = Math.sin(t * 1.4 + i) * 2;
     ctx.strokeStyle = '#b08a4a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 778); ctx.lineTo(x + sway, 830); ctx.stroke();
     ctx.save(); ctx.translate(x + sway, 900);
@@ -291,7 +294,7 @@ function drawExterior(t, o) {
     // number
     const nk = o.numbersOn != null ? o.numbersOn : 1;
     ctx.globalAlpha = nk; ctx.fillStyle = mix('#5a4a3e', '#fff1c8', Math.max(lv, .25)); circle(x, 1030, 28); ctx.fill();
-    ctx.fillStyle = mix('#cbb79a', '#4a2f22', Math.max(lv, .25)); ctx.font = '800 38px Cairo'; ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.fillText('١٢٣٤'[i], x, 1032);
+    ctx.fillStyle = mix('#cbb79a', '#4a2f22', Math.max(lv, .25)); ctx.font = '800 38px Cairo'; ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.fillText('١٢٣٤٥٦'[i], x, 1032);
     ctx.globalAlpha = 1;
   }
   // characters
@@ -300,7 +303,7 @@ function drawExterior(t, o) {
   ctx.fillStyle = P.tint[0]; ctx.globalAlpha = P.tint[1]; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.globalAlpha = 1;
   // lantern glow
   ctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < NI; i++) {
     const lv = lanternLevel(i, t); if (lv <= 0) continue;
     const x = LANT_X[i], pulse = 1 + .04 * Math.sin(t * 5 + i), pop = 1 + .5 * Math.max(0, 1 - (t - window.LANTERN_T[i]) / .6);
     const g = ctx.createRadialGradient(x, 900, 5, x, 900, 190 * pulse * pop);
@@ -308,6 +311,8 @@ function drawExterior(t, o) {
     ctx.fillStyle = g; circle(x, 900, 200 * pulse * pop); ctx.fill();
   }
   ctx.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < NI; i++) sparks(t, window.LANTERN_T[i], LANT_X[i], 900, i);
+  if (P.moon) fireflies(t);
 }
 
 // ---------- interior ----------
@@ -349,6 +354,7 @@ function drawRoom(t, o) {
     ctx.restore();
   }
   if (o.chars) o.chars.forEach(drawChar);
+  motes(t, 540, 1000);
   if (o.tint) { ctx.fillStyle = o.tint[0]; ctx.globalAlpha = o.tint[1]; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.globalAlpha = 1; }
 }
 
@@ -471,169 +477,301 @@ function wrapLatin(s, maxW) {
   out.push(cur); return out;
 }
 
-// ---------- script / timeline ----------
-// display words map to VO word indices (i); gold = keyword.
-const G = (en, ws, verse) => ({ en, verse, words: ws.map(w => typeof w === 'string' ? { d: w } : w) });
-const W_ = (d, i, gold) => ({ d, i, gold });
-const ORN_O = { d: '﴿', dim: true }, ORN_C = n => ({ d: '﴾' + n, dim: true });
-const GROUPS = [
-  [0, 4, G('Whoever wants a tranquil heart…', [W_('مَنْ', 0), W_('أَرَادَ', 1), W_('طُمَأْنِينَةَ', 2, 1), W_('القَلْبِ', 3, 1)])],
-  [4, 7, G('…let him hold firmly to four causes.', [W_('فَلْيَلْزَمْ', 4), W_('أَرْبَعَةَ', 5, 1), W_('أَسْبَابٍ', 6)])],
-  [7, 10, G('The first: the remembrance of Allah.', [W_('أَوَّلُهَا:', 7, 1), W_('ذِكْرُ', 8), W_('اللَّهِ', 9)])],
-  [10, 12, G('Allah the Exalted says:', [W_('قَالَ', 10), W_('تَعَالَى:', 11, 1)])],
-  [12, 17, G('"Unquestionably, by the remembrance of Allah hearts are assured." — Ar-Ra\'d 13:28', [ORN_O, W_('أَلَا', 12), W_('بِذِكْرِ', 13, 1), W_('اللَّهِ', 14, 1), W_('تَطْمَئِنُّ', 15, 1), W_('الْقُلُوبُ', 16), ORN_C('٢٨')], true)],
-  [17, 19, G('The second: prayer.', [W_('الثَّانِي:', 17, 1), W_('الصَّلَاةُ', 18)])],
-  [19, 21, G('Allah the Exalted says:', [W_('قَالَ', 19), W_('تَعَالَى:', 20, 1)])],
-  [21, 24, G('"And seek help through patience and prayer." — Al-Baqarah 2:45', [ORN_O, W_('وَاسْتَعِينُوا', 21), W_('بِالصَّبْرِ', 22, 1), W_('وَالصَّلَاةِ', 23, 1), ORN_C('٤٥')], true)],
-  [24, 28, G('The third: reliance upon Allah.', [W_('الثَّالِثُ:', 24, 1), W_('التَّوَكُّلُ', 25), W_('عَلَى', 26), W_('اللَّهِ', 27)])],
-  [28, 30, G('Allah the Exalted says:', [W_('قَالَ', 28), W_('تَعَالَى:', 29, 1)])],
-  [30, 36, G('"And whoever relies upon Allah — then He is sufficient for him." — At-Talaq 65:3', [ORN_O, W_('وَمَن', 30), W_('يَتَوَكَّلْ', 31, 1), W_('عَلَى', 32), W_('اللَّهِ', 33), W_('فَهُوَ', 34), W_('حَسْبُهُ', 35, 1), ORN_C('٣')], true)],
-  [36, 38, G('The fourth: gratitude.', [W_('الرَّابِعُ:', 36, 1), W_('الشُّكْرُ', 37)])],
-  [38, 40, G('Allah the Exalted says:', [W_('قَالَ', 38), W_('تَعَالَى:', 39, 1)])],
-  [40, 43, G('"If you are grateful, I will surely increase you." — Ibrahim 14:7', [ORN_O, W_('لَئِن', 40), W_('شَكَرْتُمْ', 41, 1), W_('لَأَزِيدَنَّكُمْ', 42, 1), ORN_C('٧')], true)],
-  [43, 49, G('So hold to them, and rejoice in a tranquil heart and abundant good.', [W_('فَالْزَمْهَا…', 43), W_('وَأَبْشِرْ', 44), W_('بِقَلْبٍ', 45), W_('مُطْمَئِنٍّ', 46, 1), W_('وَخَيْرٍ', 47, 1), W_('كَثِيرٍ', 48, 1)])],
-].map(([a, b, g], k, arr) => Object.assign(g, { start: wS(a) - .15, end: k < arr.length - 1 ? wS(arr[k + 1][0]) - .15 : TOTAL - .6 }));
-
-// scene boundaries (by first word index)
-const SB = i => wS(i) - .2;
-const SCENES = [
-  { a: 0, b: SB(7), kind: 'extA' },
-  { a: SB(7), b: SB(10), kind: 'lant', tod: 'predawn', li: 0 },
-  { a: SB(10), b: SB(17), kind: 'dhikr' },
-  { a: SB(17), b: SB(19), kind: 'lant', tod: 'dawn', li: 1 },
-  { a: SB(19), b: SB(24), kind: 'salah' },
-  { a: SB(24), b: SB(28), kind: 'lant', tod: 'morning', li: 2 },
-  { a: SB(28), b: SB(36), kind: 'work' },
-  { a: SB(36), b: SB(38), kind: 'lant', tod: 'afternoon', li: 3 },
-  { a: SB(38), b: SB(43), kind: 'dua' },
-  { a: SB(43), b: TOTAL + 1, kind: 'final' },
-];
-window.LANTERN_T = [wS(8), wS(18), wS(25), wS(37)];
-
-function cam(x, y, z) { ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-x, -y); }
-
-function renderScene(sc, t) {
-  const lt = t - sc.a, d = sc.b - sc.a;
-  ctx.save();
-  if (sc.kind === 'extA') {
-    const z = lerp(1.0, 1.08, eio(seg(t, 0, sc.b)));
-    cam(540, 1000, z);
-    drawExterior(t, {
-      tod: 'night', numbersOn: seg(t, wS(5), wS(5) + .6), chars: [{
-        x: 150, y: 1456, t, legs: 'sit', lean: .12, tilt: .28, armF: [2.2, -2.5], armB: [.3, 1.2],
-        face: { eyes: 'open', mouth: 'worried', brow: 'worried' }
-      }]
-    });
-  } else if (sc.kind === 'lant') {
-    const x = LANT_X[sc.li], k = eio(seg(lt, 0, d * .8));
-    cam(lerp(540, x, k), lerp(1000, 920, k), lerp(1.0, 1.45, k));
-    const sunY = { predawn: 0, dawn: 760, morning: 300, afternoon: 420 }[sc.tod];
-    drawExterior(t, {
-      tod: sc.tod, sunY, sunX: 160, chars: [{
-        x: 200, y: 1456, t, legs: 'stand', lean: .04, tilt: -.12, armF: [2.3, 2.5], armB: [-.1, -.05],
-        face: { eyes: 'open', mouth: 'smile' }
-      }]
-    });
-  } else if (sc.kind === 'dhikr') {
-    cam(540, lerp(1060, 1120, eio(seg(lt, 0, d))), lerp(1.02, 1.14, eio(seg(lt, 0, d))));
-    drawRoom(t, {
-      tod: 'dawn', tint: ['#ffb070', .06], chars: [{
-        x: 520, y: 1520, t, legs: 'cross', tilt: .05, armF: [.55, 1.45], armB: [.3, 1.2], prop: h => beads(h, t),
-        face: { eyes: 'closed', mouth: 'calm' }
-      }]
-    });
-    floatingWords(t, sc.a + .3, ['الله', 'سبحان الله', 'الحمد لله', 'لا إله إلا الله', 'الله أكبر', 'أستغفر الله', 'سبحان الله'], 540, 1100);
-  } else if (sc.kind === 'salah') {
-    cam(540, 1080, lerp(1.0, 1.08, eio(seg(lt, 0, d))));
-    const rk = eio(seg(t, wS(22) - .2, wS(22) + .4)) * (1 - eio(seg(t, wE(23) + .1, wE(23) + .7)));
-    const qiy = [.35, -2.0], ruk = [.05, -.05];
-    drawRoom(t, {
-      tod: 'morning', rug: true, chars: [{
-        x: 470, y: 1500, t, legs: 'stand', lean: rk * 1.4, tilt: .08 * (1 - rk),
-        armF: [lerp(qiy[0], ruk[0], rk), lerp(qiy[1], ruk[1], rk)], armB: [lerp(.25, -.05, rk), lerp(-2.1, -.1, rk)],
-        face: { eyes: 'closed', mouth: 'calm' }
-      }]
-    });
-  } else if (sc.kind === 'work') {
-    cam(560, 1050, lerp(1.0, 1.07, eio(seg(lt, 0, d))));
-    const stopT = wS(34) - .2, sawing = t < stopT;
-    const ph = Math.sin(t * 9);
-    const look = eio(seg(t, stopT, stopT + .5));
-    drawWorkshop(t, {
-      birds: stopT - .2, dust: sawing, chars: [{
-        x: 340, y: 1470, t, legs: 'stand', lean: lerp(.18, 0, look), tilt: lerp(.15, -.25, look),
-        armF: sawing ? [1.25 + ph * .25, 1.75 + ph * .1] : [lerp(1.25, .2, look), lerp(1.75, .1, look)],
-        armB: [lerp(1.4, -.1, look), lerp(1.9, -.05, look)],
-        prop: sawing || look < .5 ? sawProp : null,
-        face: { eyes: look > .3 ? 'happy' : 'open', mouth: look > .3 ? 'big' : 'calm' }
-      }]
-    });
-  } else if (sc.kind === 'dua') {
-    cam(540, lerp(1150, 1200, eio(seg(lt, 0, d))), lerp(1.0, 1.12, eio(seg(lt, 0, d))));
-    drawRooftop(t, {
-      chars: [{
-        x: 500, y: 1600, t, legs: 'cross', tilt: -.12, armF: [1.05, 2.75], armB: [.85, 2.7],
-        face: { eyes: 'closed', mouth: 'smile' }
-      }]
-    });
-    for (let i = 0; i < 16; i++) { const k = ((lt * .35 + i / 16) % 1); sparkle(560 + Math.sin(i * 3.3) * 220, 1300 - k * 600, .5 + (i % 3) * .3, Math.sin(k * Math.PI) * .9); }
-  } else if (sc.kind === 'final') {
-    const k = eio(seg(lt, 0, 3));
-    cam(lerp(560, 540, k), lerp(980, 1010, k), lerp(1.12, 1.0, k));
-    const wk = seg(t, sc.a + .2, sc.a + 2.6), arrive = eout(wk);
-    const walking = wk > 0 && wk < 1;
-    const wave = t > sc.a + 2.2;
-    drawExterior(t, {
-      tod: 'golden', sunY: 300, sunX: 200, chars: [
-        { x: lerp(-160, 330, arrive), y: 1560, s: .92, t, legs: 'dress', walk: walking ? t * 9 : 0, style: { dress: '#4a3f72', hijab: '#2f2a4a', apron: null, beard: false, blinkOff: 1.1 }, armF: [.2, .1], armB: [-.1, -.05], face: { eyes: 'open', mouth: 'smile' } },
-        { x: lerp(-330, 180, arrive), y: 1580, s: .62, t, legs: 'stand', walk: walking ? t * 11 : 0, style: { shirt: '#ee8a3a', pants: '#3a4f7a', apron: null, beard: false, hair: '#3a2a22', blinkOff: 2 }, armF: wave ? [2.5, 2.9 + Math.sin(t * 8) * .3] : [.2, .1], face: { eyes: 'open', mouth: 'big' } },
-        { x: 760, y: 1470, t, legs: 'stand', flip: true, tilt: .05, armF: wave ? [2.45, 2.85 + Math.sin(t * 7) * .3] : [.15, .05], face: { eyes: wave ? 'happy' : 'open', mouth: 'big' } },
-      ]
-    });
+// ====================== camera / fx ======================
+function cam(x, y, z) { CAM = { x, y, z }; ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-x, -y); }
+// parallax: re-apply the current camera at strength f (0 = static, 1 = full)
+function bgCam(f) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const z = 1 + (CAM.z - 1) * f;
+  ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-(540 + (CAM.x - 540) * f), -(960 + (CAM.y - 960) * f));
+}
+function godRays(t, x, y) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * .03); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 9; i++) {
+    const a = i / 9 * Math.PI * 2, al = .045 + .03 * Math.sin(t * .8 + i * 1.7);
+    ctx.fillStyle = `rgba(255,240,200,${al})`;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 1300, a, a + .12); ctx.fill();
   }
   ctx.restore();
 }
+function fireflies(t) {
+  const r = rng(99); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 14; i++) {
+    const bx = r() * 1080, by = 1000 + r() * 500, ph = r() * 9;
+    const x = bx + Math.sin(t * .6 + ph) * 40, y = by + Math.cos(t * .5 + ph) * 30, a = .5 + .5 * Math.sin(t * 3 + ph);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 16); g.addColorStop(0, `rgba(255,236,150,${a})`); g.addColorStop(1, 'rgba(255,236,150,0)');
+    ctx.fillStyle = g; circle(x, y, 16); ctx.fill();
+  }
+  ctx.restore();
+}
+function sparks(t, t0, x, y, seed) {
+  if (t0 == null) return; const k = t - t0; if (k < 0 || k > 1.1) return;
+  const r = rng(seed * 31 + 5); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  // light ring
+  ctx.strokeStyle = `rgba(255,220,140,${.6 * (1 - k / 1.1)})`; ctx.lineWidth = 6 * (1 - k / 1.1);
+  circle(x, y, 40 + k * 260); ctx.stroke();
+  for (let i = 0; i < 22; i++) {
+    const a = r() * Math.PI * 2, v = 180 + r() * 320, px = x + Math.cos(a) * v * k, py = y + Math.sin(a) * v * k + 240 * k * k;
+    ctx.fillStyle = `rgba(255,${200 + r() * 50 | 0},120,${1 - k / 1.1})`; circle(px, py, 3 + r() * 4); ctx.fill();
+  }
+  ctx.restore();
+}
+function motes(t, cx, cy) {
+  const r = rng(77); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 26; i++) {
+    const ph = r() * 10, x = cx - 260 + r() * 520 + Math.sin(t * .4 + ph) * 30, y = cy + r() * 600 - ((t * 12 + ph * 40) % 120);
+    ctx.fillStyle = `rgba(255,240,210,${.25 + .25 * Math.sin(t + ph)})`; circle(x, y, 2 + r() * 2.5); ctx.fill();
+  }
+  ctx.restore();
+}
+const GRAIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const d = g.createImageData(256, 256); const r = rng(1234);
+  for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; })();
+function grain(t) {
+  const f = Math.floor(t * 30), r = rng(f + 1);
+  ctx.save(); ctx.globalAlpha = .045; ctx.globalCompositeOperation = 'overlay';
+  ctx.fillStyle = ctx.createPattern(GRAIN, 'repeat'); ctx.translate(-r() * 256, -r() * 256); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore();
+}
+
+// ====================== more environments ======================
+function drawGarden(t, o) {
+  const tod = o.tod || 'morning', P = TOD[tod];
+  ctx.save(); bgCam(.3); drawSky(tod, t, o.sunY ?? 380, o.sunX ?? 260); if (!P.moon) godRays(t, o.sunX ?? 260, o.sunY ?? 380); ctx.restore();
+  ctx.save(); bgCam(.6);
+  ctx.fillStyle = mix(P.hill, '#ffffff', .2); ctx.beginPath(); ctx.moveTo(-300, 1050); ctx.quadraticCurveTo(500, 820, 1400, 1000); ctx.lineTo(1400, 1400); ctx.lineTo(-300, 1400); ctx.fill();
+  drawMosque(880, 1040, mix(P.hill, '#ffffff', .4), .8); ctx.restore();
+  ctx.fillStyle = P.hill; ctx.fillRect(-400, 1150, W + 800, 900);
+  ctx.fillStyle = mix(P.hill, '#000000', .12); ctx.fillRect(-400, 1380, W + 800, 700);
+  // path
+  ctx.fillStyle = '#d8c3a0'; ctx.beginPath(); ctx.moveTo(380, 1150); ctx.lineTo(700, 1150); ctx.lineTo(1000, 2000); ctx.lineTo(80, 2000); ctx.fill();
+  // trees
+  const tree = (x, y, s) => {
+    ctx.fillStyle = '#7a5236'; ctx.fillRect(x - 14 * s, y - 220 * s, 28 * s, 220 * s);
+    ctx.fillStyle = '#4f9a4a'; circle(x, y - 270 * s, 110 * s); ctx.fill(); circle(x - 80 * s, y - 220 * s, 75 * s); ctx.fill(); circle(x + 80 * s, y - 215 * s, 80 * s); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; circle(x - 30 * s, y - 300 * s, 50 * s); ctx.fill();
+    if (o.fruit) { ctx.fillStyle = '#e8573f'; const r = rng(x | 0); for (let i = 0; i < 7; i++) { circle(x + (r() - .5) * 180 * s, y - 220 * s - r() * 120 * s, 10 * s); ctx.fill(); } }
+  };
+  tree(130, 1300, 1.1); tree(950, 1260, .9);
+  // flowers
+  const r = rng(8); for (let i = 0; i < 26; i++) { const x = r() * 1080, y = 1420 + r() * 420; if (x > 250 && x < 860 && y < 1700) continue;
+    ctx.fillStyle = ['#e8577a', '#f5c451', '#ffffff', '#b07ad8'][i % 4]; const sw = Math.sin(t * 2 + i) * 3; circle(x + sw, y, 9); ctx.fill(); ctx.fillStyle = '#3f7f3a'; ctx.fillRect(x - 2, y + 8, 4, 22); }
+  if (o.chars) o.chars.forEach(drawChar);
+  if (P.tint[1]) { ctx.fillStyle = P.tint[0]; ctx.globalAlpha = P.tint[1]; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.globalAlpha = 1; }
+  if (P.moon) fireflies(t);
+}
+function drawMosqueInterior(t, o) {
+  ctx.fillStyle = '#f1e6d0'; ctx.fillRect(-400, -400, W + 800, 1800);
+  // arches
+  for (let i = 0; i < 4; i++) {
+    const x = 70 + i * 270;
+    ctx.fillStyle = '#e6d6b8'; ctx.beginPath(); ctx.moveTo(x, 1380); ctx.lineTo(x, 620); ctx.arc(x + 110, 620, 110, Math.PI, 0); ctx.lineTo(x + 220, 1380); ctx.fill();
+    ctx.strokeStyle = '#c9a66e'; ctx.lineWidth = 10; ctx.stroke();
+  }
+  // mihrab
+  ctx.fillStyle = '#2f6d5d'; ctx.beginPath(); ctx.moveTo(430, 1380); ctx.lineTo(430, 820); ctx.arc(540, 820, 110, Math.PI, 0); ctx.lineTo(650, 1380); ctx.fill();
+  ctx.strokeStyle = '#e7b54a'; ctx.lineWidth = 12; ctx.stroke();
+  ctx.fillStyle = '#e7b54a'; ctx.font = '700 44px Amiri'; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.fillText('اللَّه', 540, 880);
+  // lamps
+  for (let i = 0; i < 3; i++) { const x = 270 + i * 270, sw = Math.sin(t * 1.2 + i) * 2;
+    ctx.strokeStyle = '#8a6a36'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + sw, 470); ctx.stroke();
+    ctx.fillStyle = '#e7b54a'; ctx.beginPath(); ctx.moveTo(x - 40 + sw, 470); ctx.lineTo(x + 40 + sw, 470); ctx.lineTo(x + 20 + sw, 540); ctx.lineTo(x - 20 + sw, 540); ctx.fill();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(x, 520, 5, x, 520, 160); g.addColorStop(0, 'rgba(255,214,120,.5)'); g.addColorStop(1, 'rgba(255,214,120,0)'); ctx.fillStyle = g; circle(x, 520, 160); ctx.fill(); ctx.restore(); }
+  // carpet rows
+  ctx.fillStyle = '#9e3b34'; ctx.fillRect(-400, 1380, W + 800, 700);
+  ctx.strokeStyle = 'rgba(240,200,110,.45)'; ctx.lineWidth = 6; for (let y = 1430; y < 2000; y += 130) { ctx.beginPath(); ctx.moveTo(-400, y); ctx.lineTo(1500, y); ctx.stroke(); }
+  if (o.chars) o.chars.forEach(drawChar);
+  motes(t, 540, 900);
+}
+function drawHome(t, o) {
+  drawRoom(t, Object.assign({ wall: '#f3e4cc' }, o, { chars: null, rug: false }));
+  // table + food
+  if (o.table !== false) {
+    ctx.fillStyle = '#8a5f3f'; rr(250, 1330, 580, 40, 10); ctx.fill(); ctx.fillStyle = '#6b4a33'; ctx.fillRect(290, 1370, 26, 160); ctx.fillRect(764, 1370, 26, 160);
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(420, 1318, 70, 18, 0, 0, 7); ctx.ellipse(640, 1318, 70, 18, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#d99a4a'; ctx.beginPath(); ctx.ellipse(420, 1305, 46, 16, 0, Math.PI, 0); ctx.ellipse(640, 1305, 46, 16, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = '#d24b3a'; circle(530, 1300, 16); ctx.fill(); ctx.fillStyle = '#f5c451'; circle(555, 1306, 12); ctx.fill();
+  }
+  if (o.chars) o.chars.forEach(drawChar);
+}
+
+// ====================== extra props ======================
+function bookProp(h) { // open Quran in hands
+  ctx.save(); ctx.translate(h.x + 10, h.y - 20);
+  ctx.fillStyle = '#2f6d5d'; ctx.beginPath(); ctx.moveTo(-70, 0); ctx.lineTo(0, 14); ctx.lineTo(70, 0); ctx.lineTo(70, 50); ctx.lineTo(0, 64); ctx.lineTo(-70, 50); ctx.fill();
+  ctx.fillStyle = '#fbf3df'; ctx.beginPath(); ctx.moveTo(-62, -6); ctx.lineTo(0, 8); ctx.lineTo(62, -6); ctx.lineTo(62, 42); ctx.lineTo(0, 56); ctx.lineTo(-62, 42); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-52, 6 + i * 9); ctx.lineTo(-10, 14 + i * 9); ctx.moveTo(10, 14 + i * 9); ctx.lineTo(52, 6 + i * 9); ctx.stroke(); }
+  ctx.restore();
+}
+function bagProp(h) { ctx.save(); ctx.translate(h.x + 20, h.y + 10); ctx.fillStyle = '#c99a3e'; ctx.beginPath(); ctx.ellipse(0, 20, 34, 30, 0, 0, 7); ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = '#8a6a36'; ctx.fillRect(-12, -14, 24, 12); ctx.restore(); }
+function breadProp(h) { ctx.save(); ctx.translate(h.x + 26, h.y); ctx.fillStyle = '#d99a4a'; ctx.beginPath(); ctx.ellipse(0, 0, 44, 20, -.2, 0, 7); ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 4; ctx.stroke(); ctx.restore(); }
+function canProp(h, el, t) {
+  ctx.save(); ctx.translate(h.x + 30, h.y); ctx.fillStyle = '#4f8fbf'; rr(-30, -20, 70, 56, 10); ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 4; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(40, -5); ctx.lineTo(95, 30); ctx.lineWidth = 10; ctx.strokeStyle = '#4f8fbf'; ctx.stroke();
+  ctx.fillStyle = 'rgba(120,190,255,.9)'; for (let i = 0; i < 6; i++) { const k = ((t * 1.5 + i / 6) % 1); circle(100 + k * 20, 40 + k * 200, 5); ctx.fill(); }
+  ctx.restore();
+}
+const PROPS = { beads: (h, el, t) => beads(h, t), saw: sawProp, book: bookProp, bag: bagProp, bread: breadProp, can: canProp };
+
+// ====================== poses ======================
+// each returns partial char spec; scene supplies x, y, flip
+const POSES = {
+  stand: () => ({ legs: 'stand', armF: [.12, .04], armB: [-.08, -.04], face: { eyes: 'open', mouth: 'smile' } }),
+  worried: t => ({ legs: 'sit', lean: .12 + .03 * Math.sin(t * 1.3), tilt: .28, armF: [2.2, -2.5], armB: [.3, 1.2], face: { eyes: 'open', mouth: 'worried', brow: 'worried' } }),
+  think: t => ({ legs: 'stand', tilt: -.15, armF: [1.6, -2.4], armB: [-.08, -.04], face: { eyes: 'up', mouth: 'calm' } }),
+  point: (t, k) => ({ legs: 'stand', lean: .04, tilt: lerp(.05, -.12, k), armF: [lerp(.12, 2.3, k), lerp(.04, 2.5, k)], face: { eyes: k > .8 ? 'happy' : 'open', mouth: k > .5 ? 'big' : 'smile' } }),
+  wave: t => ({ legs: 'stand', tilt: .05, armF: [2.45, 2.85 + Math.sin(t * 7) * .3], face: { eyes: 'happy', mouth: 'big' } }),
+  tasbih: () => ({ legs: 'cross', tilt: .05, armF: [.55, 1.45], armB: [.3, 1.2], prop: 'beads', face: { eyes: 'closed', mouth: 'calm' } }),
+  reading: () => ({ legs: 'cross', tilt: .18, armF: [.7, 1.75], armB: [.5, 1.6], prop: 'book', face: { eyes: 'closed', mouth: 'calm' } }),
+  dua: () => ({ legs: 'cross', tilt: -.12, armF: [1.05, 2.75], armB: [.85, 2.7], face: { eyes: 'closed', mouth: 'smile' } }),
+  salah: (t, rk) => ({ legs: 'stand', lean: rk * 1.4, tilt: .08 * (1 - rk), armF: [lerp(.35, .05, rk), lerp(-2.0, -.05, rk)], armB: [lerp(.25, -.05, rk), lerp(-2.1, -.1, rk)], face: { eyes: 'closed', mouth: 'calm' } }),
+  give: (t, k) => ({ legs: 'stand', lean: .06 * k, armF: [lerp(.12, .85, k), lerp(.04, 1.25, k)], face: { eyes: k > .6 ? 'happy' : 'open', mouth: 'big' } }),
+  water: t => ({ legs: 'stand', lean: .05, armF: [1.2, 1.5], prop: 'can', face: { eyes: 'happy', mouth: 'smile' } }),
+  sit: () => ({ legs: 'cross', armF: [.5, 1.3], armB: [.3, 1.2], face: { eyes: 'open', mouth: 'smile' } }),
+  happy: t => ({ legs: 'stand', tilt: .04 * Math.sin(t * 3), armF: [.6, .3], armB: [-.5, -.3], face: { eyes: 'happy', mouth: 'big' } }),
+  sad: t => ({ legs: 'stand', tilt: .3, lean: .05, armF: [.05, 0], armB: [-.03, 0], face: { eyes: 'open', mouth: 'worried', brow: 'worried' } }),
+};
+const CAST = {
+  hero: {},
+  wife: { s: .92, style: { dress: '#4a3f72', hijab: '#2f2a4a', apron: null, beard: false, blinkOff: 1.1 }, legs: 'dress' },
+  son: { s: .62, style: { shirt: '#ee8a3a', pants: '#3a4f7a', apron: null, beard: false, hair: '#3a2a22', blinkOff: 2 } },
+  boy2: { s: .58, style: { shirt: '#4f8fbf', pants: '#3a3440', apron: null, beard: false, hair: '#2a2426', blinkOff: 2.6 } },
+  elder: { s: .98, style: { shirt: '#d9d2c3', apron: null, hair: '#bdb6aa', beard: true, blinkOff: .7 } },
+  poor: { s: .95, style: { shirt: '#8a8f7a', pants: '#4a4a4a', apron: null, beard: true, hair: '#3a3430', blinkOff: 1.7 } },
+  neighbor: { s: 1, style: { shirt: '#5a7f6a', pants: '#3a3440', apron: null, beard: true, hair: '#2a2426', blinkOff: 1.3 } },
+};
+// actor spec in an episode: {who:'hero', pose:'wave', x, y, flip, enter:[fromX, t0, t1], k: (t)=>0..1}
+function actor(t, a, sc) {
+  const base = CAST[a.who || 'hero'] || {};
+  const k = typeof a.k === 'function' ? a.k(t) : (a.kAt != null ? eout(seg(t, wS(a.kAt) - .6, wS(a.kAt) - .05)) : 1);
+  const pose = (POSES[a.pose || 'stand'] || POSES.stand)(t, k);
+  let x = a.x ?? 540, walk = 0;
+  if (a.enter) { const [fx, w0, w1] = a.enter; const t0 = sc.a + (w0 ?? .2), t1 = sc.a + (w1 ?? 2.4); const e = eout(seg(t, t0, t1)); x = lerp(fx, x, e); if (t > t0 && t < t1) walk = t * 9; }
+  const spec = Object.assign({ t, y: a.y ?? 1470, s: base.s || 1, flip: a.flip, style: base.style }, pose, { x, walk });
+  if (base.legs === 'dress' && spec.legs === 'stand') spec.legs = 'dress';
+  if (a.face) spec.face = a.face;
+  if (spec.prop && typeof spec.prop === 'string') { const pr = PROPS[spec.prop]; spec.prop = (h, el) => pr(h, el, t); }
+  if (a.prop) { const pr = PROPS[a.prop]; spec.prop = (h, el) => pr(h, el, t); }
+  return spec;
+}
+
+// ====================== scene kinds ======================
+const SCENE_KINDS = {
+  // shop exterior; sc.focus = lantern index to push into; sc.tod; sc.cast = actors
+  shop(t, lt, d, sc) {
+    if (sc.focus != null) { const x = LANT_X[sc.focus], k = eio(seg(lt, 0, d * .8)); cam(lerp(540, x, k), lerp(1000, 920, k), lerp(1.0, 1.45, k)); }
+    else { const k = eio(seg(lt, 0, d)); cam(lerp(560, 540, k), lerp(1000, 990, k), lerp(sc.z0 ?? 1.0, sc.z1 ?? 1.08, k)); }
+    const sunY = sc.sunY ?? { night: 0, predawn: 0, dawn: 760, morning: 300, afternoon: 420, sunset: 900, golden: 300 }[sc.tod];
+    drawExterior(t, { tod: sc.tod, sunY, sunX: sc.sunX ?? 160, numbersOn: sc.numbersAt != null ? seg(t, wS(sc.numbersAt), wS(sc.numbersAt) + .6) : 1, chars: (sc.cast || []).map(a => actor(t, a, sc)) });
+  },
+  room(t, lt, d, sc) {
+    const k = eio(seg(lt, 0, d)); cam(540, lerp(1060, 1110, k), lerp(1.02, 1.12, k));
+    drawRoom(t, { tod: sc.tod || 'morning', rug: sc.rug, tint: sc.tint, chars: (sc.cast || []).map(a => actor(t, a, sc)) });
+    if (sc.floatWords) floatingWords(t, sc.a + .3, sc.floatWords, 540, 1100);
+  },
+  workshop(t, lt, d, sc) {
+    cam(560, 1050, lerp(1.0, 1.07, eio(seg(lt, 0, d))));
+    const stopT = sc.stopAt != null ? wS(sc.stopAt) - .2 : sc.a + d * .55, sawing = t < stopT, ph = Math.sin(t * 9), look = eio(seg(t, stopT, stopT + .5));
+    drawWorkshop(t, { birds: sc.birds === false ? null : stopT - .2, dust: sawing, chars: [{
+      x: 340, y: 1470, t, legs: 'stand', lean: lerp(.18, 0, look), tilt: lerp(.15, -.25, look),
+      armF: sawing ? [1.25 + ph * .25, 1.75 + ph * .1] : [lerp(1.25, .2, look), lerp(1.75, .1, look)], armB: [lerp(1.4, -.1, look), lerp(1.9, -.05, look)],
+      prop: sawing || look < .5 ? sawProp : null, face: { eyes: look > .3 ? 'happy' : 'open', mouth: look > .3 ? 'big' : 'calm' } }] });
+  },
+  rooftop(t, lt, d, sc) {
+    const k = eio(seg(lt, 0, d)); cam(540, lerp(1150, 1200, k), lerp(1.0, 1.12, k));
+    drawRooftop(t, { chars: (sc.cast || [{ pose: 'dua', x: 500, y: 1600 }]).map(a => actor(t, a, sc)) });
+    if (sc.sparkles !== false) for (let i = 0; i < 16; i++) { const q = ((lt * .35 + i / 16) % 1); sparkle(560 + Math.sin(i * 3.3) * 220, 1300 - q * 600, .5 + (i % 3) * .3, Math.sin(q * Math.PI) * .9); }
+  },
+  garden(t, lt, d, sc) {
+    const k = eio(seg(lt, 0, d)); cam(540, lerp(1150, 1180, k), lerp(1.0, 1.1, k));
+    drawGarden(t, { tod: sc.tod, fruit: sc.fruit, sunX: sc.sunX, sunY: sc.sunY, chars: (sc.cast || []).map(a => actor(t, a, sc)) });
+  },
+  mosque(t, lt, d, sc) {
+    const k = eio(seg(lt, 0, d)); cam(540, lerp(1100, 1150, k), lerp(1.0, 1.1, k));
+    drawMosqueInterior(t, { chars: (sc.cast || []).map(a => actor(t, a, sc)) });
+  },
+  home(t, lt, d, sc) {
+    const k = eio(seg(lt, 0, d)); cam(540, lerp(1080, 1120, k), lerp(1.0, 1.08, k));
+    drawHome(t, { tod: sc.tod || 'afternoon', table: sc.table, chars: (sc.cast || []).map(a => actor(t, a, sc)) });
+  },
+};
+
+// ====================== captions from episode ======================
+// group: {at: firstWordIndex, en, ar: 'tokens separated by spaces', verse}
+// ar tokens: '*word' = gold keyword, tokens starting with ﴿ or ﴾ are ornaments (not spoken)
+const GROUPS = EP.groups.map((g, k, arr) => {
+  let wi = g.at;
+  const words = g.ar.trim().split(/\s+/).map(tok => {
+    if (/^[﴿﴾]/.test(tok)) return { d: tok, dim: true };
+    const gold = tok.startsWith('*'); return { d: gold ? tok.slice(1) : tok, i: wi++, gold };
+  });
+  const next = k < arr.length - 1 ? arr[k + 1].at : VW.length;
+  if (wi !== next) console.error(`CAPTION MISMATCH group ${k} (at ${g.at}): uses ${wi - g.at} words but next group starts at ${next}`);
+  return { en: g.en, verse: g.verse, words, start: wS(g.at) - .15, end: k < arr.length - 1 ? wS(next) - .15 : VO_END + .4 };
+});
+const SCENES = EP.scenes.map((s, k, arr) => Object.assign({}, s, {
+  a: k === 0 ? 0 : wS(s.at) - .2, b: k < arr.length - 1 ? wS(arr[k + 1].at) - .2 : TOTAL + 1,
+}));
+window.LANTERN_T = (EP.lanternWords || []).map(i => wS(i));
+// timeline export for the audio mixer
+window.TIMELINE = () => ({ total: TOTAL, lead: LEAD, scenes: SCENES.map(s => ({ a: s.a, b: Math.min(s.b, TOTAL), kind: s.kind, tod: s.tod || null })), lanterns: window.LANTERN_T });
+
+function renderScene(sc, t) {
+  ctx.save();
+  const fn = (EP.custom && EP.custom[sc.kind]) || SCENE_KINDS[sc.kind];
+  if (!fn) console.error('unknown scene kind ' + sc.kind); else fn(t, t - sc.a, sc.b - sc.a, sc);
+  ctx.restore();
+}
+const OFF = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; });
+function renderTo(c, sc, t) { const prev = ctx; ctx = c.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); renderScene(sc, t); ctx = prev; }
 
 function drawFrame(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  const i = SCENES.findIndex(s => t >= s.a && t < s.b);
-  const sc = SCENES[Math.max(0, i)];
-  renderScene(sc, t);
-  // crossfade from previous scene
-  const X = .35;
+  const i = Math.max(0, SCENES.findIndex(s => t >= s.a && t < s.b));
+  const sc = SCENES[i], X = .45;
   if (i > 0 && t - sc.a < X) {
-    const k = (t - sc.a) / X;
-    ctx.save(); ctx.globalAlpha = 1 - eio(k);
-    // draw previous scene on offscreen
-    off.ctx.setTransform(1, 0, 0, 1, 0, 0); off.ctx.clearRect(0, 0, W, H);
-    const saved = ctxSwap(off.ctx); renderScene(SCENES[i - 1], t); ctxSwap(saved);
-    ctx.drawImage(off.cv, 0, 0); ctx.restore();
+    // glow-zoom transition: outgoing pushes in and fades, incoming settles from 1.06, warm flash at the middle
+    const k = eio((t - sc.a) / X);
+    renderTo(OFF[0], SCENES[i - 1], t); renderTo(OFF[1], sc, t);
+    ctx.save(); ctx.translate(540, 960); ctx.scale(1 + .06 * k, 1 + .06 * k); ctx.translate(-540, -960); ctx.drawImage(OFF[0], 0, 0); ctx.restore();
+    ctx.save(); ctx.globalAlpha = k; const s = 1.06 - .06 * k; ctx.translate(540, 960); ctx.scale(s, s); ctx.translate(-540, -960); ctx.drawImage(OFF[1], 0, 0); ctx.restore();
+    ctx.fillStyle = `rgba(255,236,200,${.22 * Math.sin(k * Math.PI)})`; ctx.fillRect(0, 0, W, H);
+  } else {
+    renderScene(sc, t);
   }
-  // vignette
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // vignette + grain
   const v = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.28)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  grain(t);
   // captions
-  GROUPS.forEach(g => {
-    const a = Math.min(seg(t, g.start - .05, g.start + .25), 1 - seg(t, g.end - .2, g.end + .05));
-    drawCaption(t, g, a);
-  });
-  // end title
-  const et = seg(t, VO_END - .6, VO_END + .2);
+  GROUPS.forEach(g => drawCaption(t, g, Math.min(seg(t, g.start - .05, g.start + .25), 1 - seg(t, g.end - .2, g.end + .05))));
+  // end card
+  const et = seg(t, VO_END - .4, VO_END + .4);
   if (et > 0) {
     ctx.save(); ctx.globalAlpha = et; const s = .9 + .1 * eback(et);
-    ctx.translate(540, 1690); ctx.scale(s, s);
+    ctx.translate(540, 1560); ctx.scale(s, s);
     ctx.font = '800 58px Cairo'; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const w = ctx.measureText('أربعة أسباب لطمأنينة القلب').width + 80;
-    rr(-w / 2, -55, w, 110, 26); ctx.fillStyle = 'rgba(40,30,24,.82)'; ctx.fill(); ctx.strokeStyle = '#f5c451'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.fillText('أربعة أسباب لطمأنينة القلب', 0, 4);
+    const title = EP.endTitle || '', w = ctx.measureText(title).width + 80;
+    rr(-w / 2, -55, w, 110, 26); ctx.fillStyle = 'rgba(40,30,24,.85)'; ctx.fill(); ctx.strokeStyle = '#f5c451'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.fillText(title, 0, 4);
+    if (EP.endTitleEn) { ctx.font = '600 32px CairoL'; ctx.direction = 'ltr'; ctx.fillStyle = '#f5e4c2'; ctx.fillText(EP.endTitleEn, 0, 92); }
     ctx.restore();
   }
-  // fade in/out
+  const ct = seg(t, VO_END + .9, VO_END + 1.5);
+  if (ct > 0 && EP.cta) {
+    ctx.save(); ctx.globalAlpha = ct; ctx.translate(540, 1780 + 20 * (1 - eout(ct)));
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 40px Cairo'; ctx.direction = 'rtl'; const w1 = ctx.measureText(EP.cta[0]).width;
+    ctx.font = '600 28px CairoL'; const w2 = ctx.measureText(EP.cta[1]).width; const w = Math.max(w1, w2) + 130;
+    rr(-w / 2, -50, w, 104, 24); ctx.fillStyle = 'rgba(255,248,235,.92)'; ctx.fill();
+    // heart
+    ctx.fillStyle = '#e0546e'; ctx.save(); ctx.translate(-w / 2 + 42, -4); const hb = 1 + .08 * Math.sin(t * 6); ctx.scale(hb, hb);
+    ctx.beginPath(); ctx.moveTo(0, 10); ctx.bezierCurveTo(-26, -8, -12, -26, 0, -12); ctx.bezierCurveTo(12, -26, 26, -8, 0, 10); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#3a2a22'; ctx.font = '800 40px Cairo'; ctx.direction = 'rtl'; ctx.fillText(EP.cta[0], 22, -14);
+    ctx.font = '600 28px CairoL'; ctx.direction = 'ltr'; ctx.fillStyle = '#6b4a33'; ctx.fillText(EP.cta[1], 22, 28);
+    ctx.restore();
+  }
   const fo = Math.max(1 - seg(t, 0, .4), seg(t, TOTAL - .5, TOTAL));
   if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
 }
-const off = (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return { cv: c, ctx: c.getContext('2d') }; })();
-let mainCtx = ctx;
-function ctxSwap(c) { const prev = ctx; ctx = c; return prev; }

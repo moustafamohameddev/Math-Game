@@ -1,7 +1,9 @@
-// node render.mjs --stills t1,t2,... --out dir      -> JPEG stills
-// node render.mjs --video out.mp4 [--from s --to s --fps n --scale k]
+// node render.mjs --ep ../episodes/<folder> --stills t1,t2,... --out dir [--scale k]   -> JPEG stills
+// node render.mjs --ep ../episodes/<folder> --video out.mp4 [--from s --to s --fps n --scale k]
+// node render.mjs --ep ../episodes/<folder> --timeline timeline.json                     -> timings for mix.py
 import { createRequire } from 'module';
-const { chromium } = createRequire('/root/')(process.env.PW || 'playwright');
+const req = createRequire(import.meta.url);
+const { chromium } = req(process.env.PW || (() => { try { return req.resolve('playwright'); } catch { return '/opt/node-tools/node_modules/playwright/index.js'; } })());
 import { spawn } from 'child_process';
 import fs from 'fs';
 import path from 'path';
@@ -10,7 +12,9 @@ const dir = path.dirname(new URL(import.meta.url).pathname);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('pageerror', e => console.error('PAGEERR', e.message));
-await page.goto('file://' + dir + '/index.html');
+page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE', m.text()); });
+if (!args.ep) { console.error('need --ep ../episodes/<folder>'); process.exit(1); }
+await page.goto('file://' + dir + '/index.html?ep=' + encodeURIComponent(args.ep));
 await page.evaluate(async () => { await Promise.all(['700 64px Amiri', '400 40px Amiri', '800 60px Cairo', '600 40px Cairo', '600 31px CairoL'].map(f => document.fonts.load(f, 'أبجد abc'))); await document.fonts.ready; });
 const total = await page.evaluate(() => window.TOTAL);
 const scale = +(args.scale || 1);
@@ -20,7 +24,8 @@ const grab = t => page.evaluate(([t, s]) => {
   if (s !== 1) { const o = document.createElement('canvas'); o.width = 1080 * s; o.height = 1920 * s; o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); c = o; }
   return c.toDataURL('image/jpeg', 0.92).split(',')[1];
 }, [t, scale]);
-if (args.stills) {
+if (args.timeline) { fs.writeFileSync(args.timeline, JSON.stringify(await page.evaluate(() => window.TIMELINE()), null, 1)); }
+else if (args.stills) {
   fs.mkdirSync(args.out, { recursive: true });
   for (const [i, t] of args.stills.split(',').map(Number).entries())
     fs.writeFileSync(path.join(args.out, `s${String(i).padStart(3, '0')}.jpg`), Buffer.from(await grab(t), 'base64'));
