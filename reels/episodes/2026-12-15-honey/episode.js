@@ -28,7 +28,7 @@ window.EP = {
     /* 19 */ { vo: '[serious] وَتَنْبِيهٌ مُهِمٌّ: لَا تُعْطِ العَسَلَ لِطِفْلٍ عُمْرُهُ أَقَلُّ مِنْ سَنَةٍ.', ar: 'وتنبيه مهم: لا تُعطِ العسل لطفل عمره أقل من سنة.', en: 'Important: never give honey to a baby under one year old.' },
     /* 20 */ { vo: '[warmly] وَالعَجِيبُ… أَنَّ كُلَّ هَذَا بَدَأَ بِأَمْرٍ مِنَ اللَّهِ… لِحَشَرَةٍ صَغِيرَةٍ.', ar: 'والعجيب… أن كل هذا بدأ بأمرٍ من الله لحشرة صغيرة.', en: 'And amazingly, all of this began with a command from Allah to a small creature.' },
     /* 21 */ { vo: 'قَالَ تَعَالَى: [pause]', ar: 'قال تعالى:', en: 'Allah the Exalted says:' },
-    /* 22 */ { vo: '[slowly] [softly] ثُمَّ كُلِي مِنْ كُلِّ الثَّمَرَاتِ فَاسْلُكِي سُبُلَ رَبِّكِ ذُلُلًا… يَخْرُجُ مِنْ بُطُونِهَا شَرَابٌ مُخْتَلِفٌ أَلْوَانُهُ فِيهِ شِفَاءٌ لِلنَّاسِ.',
+    /* 22 */ { vo: '[slowly] [softly] ثُمَّ كُلِيْ مِنْ كُلِّ الثَّمَرَاتِ فَاسْلُكِي سُبُلَ رَبِّكِ ذُلُلًا… يَخْرُجُ مِنْ بُطُونِهَا شَرَابٌ مُخْتَلِفٌ أَلْوَانُهُ فِيهِ شِفَاءٌ لِلنَّاسِ.',
              verse: 'ثُمَّ كُلِي مِن كُلِّ الثَّمَرَاتِ فَاسْلُكِي سُبُلَ رَبِّكِ ذُلُلًا ۚ يَخْرُجُ مِن بُطُونِهَا شَرَابٌ مُّخْتَلِفٌ أَلْوَانُهُ فِيهِ شِفَاءٌ لِّلنَّاسِ',
              ref: 'سورة النحل: ٦٩', en: '"Then eat from all the fruits and follow the ways of your Lord laid down [for you]." There emerges from their bellies a drink, varying in colors, in which there is healing for people. — An-Nahl 16:69' },
     /* 23 */ { vo: '[warmly] نَحْلَةٌ… عَمَلُهَا كُلُّهُ أَقَلُّ مِنْ مِلْعَقَةٍ…', ar: 'نحلة… عملها كله أقل من ملعقة…', en: 'A bee whose whole life\'s work is less than a spoon…' },
