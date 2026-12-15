@@ -158,7 +158,7 @@ function wordsLine(text, x, y, px, style, dir, hl, alpha) {
 }
 function captions(t) {
   const gi = GROUPS.findIndex(g => t >= g.a && t < g.b); if (gi < 0) return; const g = GROUPS[gi];
-  const a = eout(seg(t, g.a, g.a + .45)) * (gi === GROUPS.length - 1 ? 1 : 1 - seg(t, g.b - .3, g.b));
+  const a = (gi === 0 && EP.hook ? 1 : eout(seg(t, g.a, g.a + .45))) * (gi === GROUPS.length - 1 ? 1 : 1 - seg(t, g.b - .3, g.b));
   const lines = g.ar.split('\n'); const lh = 92, y0 = 300 - (lines.length - 1) * lh / 2 + (1 - a) * 10;
   lines.forEach((l, k) => wordsLine(l, 540, y0 + k * lh, 68, '700', 'rtl', g.hl, a));
   const en = g.en.split('\n'); en.forEach((l, k) => wordsLine(l, 540, y0 + (lines.length - 1) * lh + 92 + k * 46, 38, 'italic 400', 'ltr', null, a));
@@ -169,7 +169,9 @@ const BUF = document.createElement('canvas'); BUF.width = W; BUF.height = H;
 function camAt(t, C) {
   const zi = eio(seg(t, T(B.zoom) - .35, T(B.zoom) + .9)), zo = eio(seg(t, T(B.zoom + 1) - .5, T(B.zoom + 1) + .4));
   const z = lerp(1, 3.4, zi * (1 - zo)); const base = lerp(1, 1.06, seg(t, 0, TOTAL));
-  return { z: z * base, cx: lerp(540, C.cx, zi * (1 - zo)), cy: lerp(900, C.cy, zi * (1 - zo)), inside: zi * (1 - zo) };
+  const hk = EP.hook ? 1 - eio(seg(t, 0, EP.hook.d || 3)) : 0; // hook: start close on the burden, ease out to the wide shot
+  const hz = lerp(1, EP.hook ? EP.hook.z || 1.9 : 1, hk);
+  return { z: z * base * hz, cx: lerp(lerp(540, C.cx, zi * (1 - zo)), C.cx, hk), cy: lerp(lerp(900, C.cy, zi * (1 - zo)), C.cy + 230, hk), inside: zi * (1 - zo) };
 }
 function scene(t) {
   const d = eio(seg(t, T(B.dawn) - .6, T(B.dawn) + 3.2)); const P = poseAt(t); const breath = Math.sin(t * 1.6) * 3; const C = cloudState(t, P); const cam = camAt(t, C);
@@ -196,8 +198,18 @@ function drawFrame(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   scene(t);
   if (t > TOTAL - LOOP - .25) { const k = eio(seg(t, TOTAL - LOOP - .25, TOTAL - LOOP)); const prev = ctx; ctx = BUF.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; scene(.4); ctx = prev; ctx.globalAlpha = k; ctx.drawImage(BUF, 0, 0); ctx.globalAlpha = 1; }
+  if (EP.flashes) for (const ft of EP.flashes) { const k = t - ft; if (k > 0 && k < .6) { const fl = k < .08 ? 1 : k < .16 ? .25 : k < .24 ? .7 : Math.max(0, 1 - (k - .24) / .36) * .5; ctx.fillStyle = `rgba(215,225,255,${fl * .55})`; ctx.fillRect(0, 0, W, H); } }
+  if (EP.grain) grain(t);
   captions(t);
-  const f = seg(t, 0, .25); if (f < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - f})`; ctx.fillRect(0, 0, W, H); }
+  if (!EP.hook) { const f = seg(t, 0, .25); if (f < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - f})`; ctx.fillRect(0, 0, W, H); } }
+}
+// film grain: a few pre-baked noise tiles, picked per frame (deterministic)
+let GR = null;
+function grain(t) {
+  if (!GR) { GR = []; const r = rng(4242); for (let n = 0; n < 6; n++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'), im = g.createImageData(540, 960);
+    for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); GR.push(c); } }
+  ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = EP.grain; ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(GR[Math.floor(t * 30) % GR.length], 0, 0, W, H); ctx.restore();
 }
 window.drawFrame = drawFrame;
 window.TIMELINE = () => ({ total: TOTAL, lead: LEAD, rainEnd: T(B.release) + 1.2, zoom: T(B.zoom), zoomOut: T(B.zoom + 1), release: T(B.release), dawn: T(B.dawn), bloom: T(B.bloom), loop: TOTAL - LOOP, scenes: [], lanterns: [], pops: [] });
