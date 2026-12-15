@@ -57,5 +57,6 @@ window.EP = {
     { g: 25, kind: 'hadith', title: 'حديث شريف' },
     { g: 28, kind: 'cta', title: '' },
   ],
+  cover: { title: 'لماذا لا يفسد العسل؟', sub: '٣ أسرار علمية', badge: 'آلاف', badgeSub: 'السنين!', hook: 'عسل من مقابر مصر… ولم يفسد!' },
   cta: { ar: 'احفظ الفيديو', en: 'Save it for later' },
 };

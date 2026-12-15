@@ -1,5 +1,6 @@
 // node render.mjs --ep ../episodes/<folder> --stills t1,t2,... --out dir [--scale k]   -> JPEG stills
 // node render.mjs --ep ../episodes/<folder> --video out.mp4 [--from s --to s --fps n --scale k]
+// node render.mjs --ep ../episodes/<folder> --cover cover.jpg                            -> cover image (EP.cover)
 // node render.mjs --ep ../episodes/<folder> --timeline timeline.json                     -> timings for mix.py
 import { createRequire } from 'module';
 const req = createRequire(import.meta.url);
@@ -24,7 +25,8 @@ const grab = t => page.evaluate(([t, s]) => {
   if (s !== 1) { const o = document.createElement('canvas'); o.width = 1080 * s; o.height = 1920 * s; o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); c = o; }
   return c.toDataURL('image/jpeg', 0.92).split(',')[1];
 }, [t, scale]);
-if (args.timeline) { fs.writeFileSync(args.timeline, JSON.stringify(await page.evaluate(() => window.TIMELINE()), null, 1)); }
+if (args.cover) { await page.evaluate(() => drawCover()); const d = await page.evaluate(() => document.getElementById('cv').toDataURL('image/jpeg', 0.95).split(',')[1]); fs.writeFileSync(args.cover, Buffer.from(d, 'base64')); }
+else if (args.timeline) { fs.writeFileSync(args.timeline, JSON.stringify(await page.evaluate(() => window.TIMELINE()), null, 1)); }
 else if (args.stills) {
   fs.mkdirSync(args.out, { recursive: true });
   for (const [i, t] of args.stills.split(',').map(Number).entries())

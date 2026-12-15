@@ -534,3 +534,26 @@ function drawFrame(t) {
 }
 window.drawFrame = drawFrame;
 window.TIMELINE = () => ({ total: TOTAL, lead: LEAD, scenes: SCENES.map(s => ({ a: s.a, b: s.b, kind: s.kind, tod: s.kind === 'hadith' ? 'night' : 'day' })), lanterns: [], pops: [] });
+
+// ---------- cover (thumbnail) ----------
+// EP.cover = { title, sub, badge, hook } ; drawn at a frozen t for stable animation bits
+window.drawCover = function () {
+  const C = EP.cover || {}; const t = 2.0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  bgRays(t, '#ffc93a', '#ffd968', 540, 1000);
+  // ancient amphora behind, jar in front
+  amphora(240, 1260, .6, { glow: .5, open: 1 });
+  honeyJar(580, 1060, 1.35, { glow: 1, fill: .82 });
+  // drip from the lid
+  ctx.fillStyle = HONEY; ctx.beginPath(); ctx.moveTo(460, 790); ctx.bezierCurveTo(460, 830, 452, 860, 462, 880); ctx.arc(466, 888, 12, -Math.PI / 2, Math.PI * 1.5); ctx.bezierCurveTo(478, 860, 472, 830, 480, 790); ctx.fill();
+  bee(860, 790, 1.15, t, -.15); bee(190, 880, .8, t + .3, .2);
+  // badge with years
+  withT(870, 1330, 1, .12, () => { shadow(20, 10); ctx.fillStyle = '#e5483f'; circle(0, 0, 135); ctx.fill(); noShadow(); ctx.lineWidth = 9; ctx.strokeStyle = '#fff'; circle(0, 0, 120); ctx.stroke();
+    otext(C.badge || '', 0, -12, { px: 64, fill: '#fff', sw: 0, shadowOn: false }); otext(C.badgeSub || '', 0, 50, { px: 44, fill: '#ffe9a8', sw: 0, shadowOn: false }); });
+  // title block (kept inside the 3:4 grid-safe area)
+  otext(C.title || '', 540, 420, { px: 128, fill: '#fff', sw: 22, maxW: 980, lh: 1.15 });
+  pill(540, 640, C.sub || '', { px: 62, bg: NAVY, fg: '#ffd23f', border: '#fff' });
+  // bottom hook bar
+  ctx.fillStyle = 'rgba(29,39,86,.92)'; rr(70, 1480, 940, 150, 40); ctx.fill();
+  otext(C.hook || '', 540, 1556, { px: 58, fill: '#ffd23f', sw: 0, shadowOn: false, maxW: 880 });
+};
