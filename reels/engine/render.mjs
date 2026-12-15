@@ -15,7 +15,7 @@ page.on('pageerror', e => console.error('PAGEERR', e.message));
 page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE', m.text()); });
 if (!args.ep) { console.error('need --ep ../episodes/<folder>'); process.exit(1); }
 await page.goto('file://' + dir + '/index.html?ep=' + encodeURIComponent(args.ep));
-await page.evaluate(async () => { await Promise.all(['700 64px Amiri', '400 40px Amiri', '800 60px Cairo', '600 40px Cairo', '600 31px CairoL'].map(f => document.fonts.load(f, 'أبجد abc'))); await document.fonts.ready; });
+await page.evaluate(async () => { await Promise.all(['700 64px Amiri', '400 40px Amiri', '800 60px Cairo', '600 40px Cairo', '600 31px CairoL', '800 60px Baloo', '600 40px Baloo', '800 40px Baloo'].map(f => document.fonts.load(f, 'أبجد abc 123'))); await document.fonts.ready; });
 const total = await page.evaluate(() => window.TOTAL);
 const scale = +(args.scale || 1);
 const grab = t => page.evaluate(([t, s]) => {
