@@ -350,14 +350,14 @@ const KINDS = {
         // honey drop with water level
         withT(-110, 20, 1, 0, () => { ctx.save(); ctx.beginPath(); ctx.moveTo(0, -200); ctx.bezierCurveTo(120, -40, 150, 40, 150, 80); ctx.arc(0, 80, 150, 0, Math.PI); ctx.bezierCurveTo(-150, 40, -120, -40, 0, -200); ctx.closePath(); ctx.fillStyle = HONEY; ctx.fill(); ctx.clip();
           const lv = 230 - 430 * .18 * eout(seg(t, sc.a + .6, sc.a + 1.8)); ctx.fillStyle = '#4fb3f5'; ctx.fillRect(-200, lv, 400, 400); ctx.restore(); });
-        withT(160, -40, 1, 0, () => { ptext('18%', 0, 0, 110, '#1b6fb3', 800, 'ltr'); ptext('مية بس', 0, 90, 46, NAVY, 800); });
+        withT(160, -40, 1, 0, () => { ptext('18%', 0, 0, 110, '#1b6fb3', 800, 'ltr'); ptext('ماء فقط', 0, 90, 46, NAVY, 800); });
         ctx.globalAlpha = 1; }
       if (k > 0) { ctx.globalAlpha = k; ctx.fillStyle = '#fff3d0'; ctx.fillRect(-w / 2, -h / 2, w, h);
         const dry = eio(seg(t, g6 + .4, gE(6) - .3)); bacteria(0, 0, 1.15, dry, t);
         for (let i = 0; i < 6; i++) { const a = i / 6 * 7 + .3, q = ((t * .9 + i / 6) % 1) * (dry > .02 ? 1 : 0); drop(Math.cos(a) * (120 + q * 170), Math.sin(a) * (95 + q * 140), .8 * (1 - q * .6), '#4fb3f5'); }
         ctx.globalAlpha = 1; }
     });
-    fileCard(540, 1205, 700, 'مية قليلة', 'Low moisture', 'سر ١', pop(t, sc.a + .4));
+    fileCard(540, 1205, 700, 'ماء قليل', 'Low moisture', 'سر ١', pop(t, sc.a + .4));
     title(sc, lt);
   },
   secret2(t, lt, d, sc) {
@@ -406,7 +406,7 @@ const KINDS = {
     // counter
     const v = Math.round(2000000 * eio(seg(t, g11 - .3, gE(11) + .2)));
     if (t > g11 - .5) card(540, 470, 640, 170, pop(t, g11 - .5), () => { ptext(v.toLocaleString('en-US'), 0, -10, 92, NAVY, 800, 'ltr'); ptext('زهرة', 0, 58, 36, '#b5432f', 800); });
-    else pill(540, 470, 'نص كيلو عسل ≈ ؟', { px: 44, s: pop(t, sc.a + .6) });
+    else pill(540, 470, 'نصف كيلو عسل ≈ ؟', { px: 44, s: pop(t, sc.a + .6) });
     title(sc, lt);
   },
   spoon(t, lt, d, sc) {
@@ -415,7 +415,7 @@ const KINDS = {
     spoon(620, 980, 1.6, .25 * eout(seg(t, sc.a + 1, gE(12))), -.08);
     // bee's tiny drop travelling to the spoon
     const k = seg(t, sc.a + .6, sc.a + 1.4); if (k < 1) drop(lerp(420, 420, k), lerp(700, 960, eio(k)), .7, HONEY);
-    pill(540, 1220, 'أقل من معلقة… طول عمرها', { px: 42, s: pop(t, wS(GROUPS[12].i1 - 3)) });
+    pill(540, 1220, 'أقل من ملعقة… في عمرها كله', { px: 42, s: pop(t, wS(GROUPS[12].i1 - 3)) });
     title(sc, lt);
   },
   myths(t, lt, d, sc) {
@@ -428,12 +428,12 @@ const KINDS = {
       ctx.restore(); }
     // phase 2: home tests
     if (p1 > 0 && p2 < 1) { ctx.save(); ctx.globalAlpha = p1 * (1 - p2);
-      iconCard(330, 820, pop(t, g15 - .2), 'glass', 'اختبار المية', false); iconCard(750, 820, pop(t, g15), 'flame', 'اختبار النار', false);
-      pill(540, 1100, 'مش دليل أكيد', { px: 48, s: pop(t, wS(GROUPS[15].i1 - 1)), bg: '#ffecea', border: '#e5483f' }); ctx.restore(); }
+      iconCard(330, 820, pop(t, g15 - .2), 'glass', 'اختبار الماء', false); iconCard(750, 820, pop(t, g15), 'flame', 'اختبار النار', false);
+      pill(540, 1100, 'ليس دليلًا أكيدًا', { px: 48, s: pop(t, wS(GROUPS[15].i1 - 1)), bg: '#ffecea', border: '#e5483f' }); ctx.restore(); }
     // phase 3: certain
     if (p2 > 0) { ctx.save(); ctx.globalAlpha = p2;
       iconCard(330, 820, pop(t, g16), 'shield', 'مصدر موثوق', true); iconCard(750, 820, pop(t, wS(GROUPS[16].i1 - 1)), 'flask', 'تحليل معمل', true);
-      pill(540, 1100, 'ده الأكيد', { px: 48, s: pop(t, g16 + .4), bg: '#e9fbef', border: '#2fb565' }); ctx.restore(); }
+      pill(540, 1100, 'هذا هو الأكيد', { px: 48, s: pop(t, g16 + .4), bg: '#e9fbef', border: '#2fb565' }); ctx.restore(); }
     title(sc, lt);
   },
   store(t, lt, d, sc) {
@@ -443,11 +443,11 @@ const KINDS = {
       const ts = [G.i0 + 2, G.i0 + 4, G.i1 - 1].map(wS);
       iconCard(220, 760, pop(t, ts[0]), 'lid', 'غطاء محكم', true, 280, 300);
       card(540, 760, 280, 300, pop(t, ts[1]), () => { ICON.sun(1); noSign(0, 0, 80, 1); ptext('بعيد عن الشمس', 0, 102, 32, NAVY, 800); check(128, -138, 34, true, 1); });
-      iconCard(860, 760, pop(t, ts[2]), 'spoon', 'معلقة ناشفة', true, 280, 300);
+      iconCard(860, 760, pop(t, ts[2]), 'spoon', 'ملعقة جافة', true, 280, 300);
       ctx.restore(); }
     if (p > 0) { ctx.save(); ctx.globalAlpha = p;
       honeyJar(540, 560, .45, { crystal: 1, label: '' });
-      iconCard(330, 900, pop(t, g18 + .3), 'bowl', 'مية دافية', true); iconCard(750, 900, pop(t, wS(GROUPS[18].i1) - .2), 'micro', 'ميكروويف', false);
+      iconCard(330, 900, pop(t, g18 + .3), 'bowl', 'ماء دافئ', true); iconCard(750, 900, pop(t, wS(GROUPS[18].i1) - .2), 'micro', 'ميكروويف', false);
       ctx.restore(); }
     honeyJar(140, 1010, .34, { label: '' }); honeyJar(950, 1010, .3, { label: '', crystal: .8 });
     title(sc, lt);
