@@ -530,7 +530,7 @@ function drawFrame(t) {
   else ctx.drawImage(BUF[0], 0, 0);
   captions(t);
   // fade in/out
-  const f = Math.min(seg(t, 0, .3), 1 - seg(t, TOTAL - .6, TOTAL)); if (f < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - f})`; ctx.fillRect(0, 0, W, H); }
+  const f = EP.loop ? 1 : Math.min(seg(t, 0, .3), 1 - seg(t, TOTAL - .6, TOTAL)); if (f < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - f})`; ctx.fillRect(0, 0, W, H); }
 }
 window.drawFrame = drawFrame;
 window.TIMELINE = () => ({ total: TOTAL, lead: LEAD, scenes: SCENES.map(s => ({ a: s.a, b: s.b, kind: s.kind, tod: s.kind === 'hadith' ? 'night' : 'day' })), lanterns: [], pops: [] });
@@ -540,6 +540,7 @@ window.TIMELINE = () => ({ total: TOTAL, lead: LEAD, scenes: SCENES.map(s => ({ 
 window.drawCover = function () {
   const C = EP.cover || {}; const t = 2.0;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  if (EP.drawCover) return EP.drawCover();
   bgRays(t, '#ffc93a', '#ffd968', 540, 1000);
   // ancient amphora behind, jar in front
   amphora(240, 1260, .6, { glow: .5, open: 1 });
