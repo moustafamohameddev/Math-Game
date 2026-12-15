@@ -171,12 +171,18 @@ function camAt(t, C) {
   const z = lerp(1, 3.4, zi * (1 - zo)); const base = lerp(1, 1.06, seg(t, 0, TOTAL));
   const hk = EP.hook ? 1 - eio(seg(t, 0, EP.hook.d || 3)) : 0; // hook: start close on the burden, ease out to the wide shot
   const hz = lerp(1, EP.hook ? EP.hook.z || 1.9 : 1, hk);
-  return { z: z * base * hz, cx: lerp(lerp(540, C.cx, zi * (1 - zo)), C.cx, hk), cy: lerp(lerp(900, C.cy, zi * (1 - zo)), C.cy + 230, hk), inside: zi * (1 - zo) };
+  // optional slow push-in on the figure across a run of groups (keeps long static stretches moving)
+  const pu = EP.push ? eio(seg(t, T(EP.push.from), T(EP.push.to))) * (1 - eio(seg(t, T(EP.push.to) - .2, T(EP.push.to) + 1.2))) : 0;
+  const pz = lerp(1, EP.push ? EP.push.z || 1.2 : 1, pu);
+  const bx = lerp(lerp(540, C.cx, zi * (1 - zo)), C.cx, hk), by = lerp(lerp(900, C.cy, zi * (1 - zo)), C.cy + 230, hk);
+  return { z: z * base * hz * pz, cx: lerp(bx, 575, pu), cy: lerp(by, 1020, pu), inside: zi * (1 - zo) };
 }
 function scene(t) {
   const d = eio(seg(t, T(B.dawn) - .6, T(B.dawn) + 3.2)); const P = poseAt(t); const breath = Math.sin(t * 1.6) * 3; const C = cloudState(t, P); const cam = camAt(t, C);
   ctx.save(); ctx.translate(540, 900); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy);
-  sky(t, d); city(t, d); lantern(t, d); floor(d);
+  sky(t, d); city(t, d); lantern(t, d);
+  if (EP.light != null) heavenLight(t, d);
+  floor(d);
   // reflection
   ctx.save(); ctx.translate(0, FLOOR * 2); ctx.scale(1, -1); ctx.globalAlpha = .22; figure(P, breath); flowers(t); ctx.restore();
   const fg = ctx.createLinearGradient(0, FLOOR, 0, FLOOR + 420); fg.addColorStop(0, 'rgba(10,10,16,0)'); fg.addColorStop(1, mix('07080d', '1a1416', d)); ctx.fillStyle = fg; ctx.fillRect(0, FLOOR, W, 420);
@@ -192,6 +198,18 @@ function scene(t) {
   // cinematic vignette + top shade for the text
   const v = ctx.createRadialGradient(540, 960, 500, 540, 960, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   const tg = ctx.createLinearGradient(0, 0, 0, 560); tg.addColorStop(0, 'rgba(5,6,14,.55)'); tg.addColorStop(1, 'rgba(5,6,14,0)'); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 560);
+}
+// a soft column of light descending from the sky (e.g. the hadith of the descent), fades as dawn comes
+function heavenLight(t, d) {
+  const k = eio(seg(t, T(EP.light) - .3, T(EP.light) + 1.8)) * (1 - eio(seg(t, T(B.dawn) - .5, T(B.dawn) + 2.5)));
+  if (k <= 0) return;
+  const top = -200, bot = FLOOR, reach = lerp(top, bot, eout(seg(t, T(EP.light) - .3, T(EP.light) + 2.2)));
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createLinearGradient(0, top, 0, reach); g.addColorStop(0, `rgba(255,236,190,${.30 * k})`); g.addColorStop(.75, `rgba(255,226,170,${.12 * k})`); g.addColorStop(1, 'rgba(255,226,170,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(470, top); ctx.lineTo(680, top); ctx.lineTo(790, reach); ctx.lineTo(360, reach); ctx.closePath(); ctx.fill();
+  const r = rng(909); for (let i = 0; i < 40; i++) { const x = 400 + r() * 360, sp = 40 + r() * 70, y = top + ((r() * 2000 + t * sp) % (FLOOR - top)); if (y > reach) continue;
+    ctx.fillStyle = `rgba(255,240,205,${(.35 + .5 * r()) * k})`; circle(x, y, 1.5 + r() * 2.5); ctx.fill(); }
+  ctx.restore();
 }
 const LOOP = .45; // last moments cut back to the opening night so the reel loops
 function drawFrame(t) {
