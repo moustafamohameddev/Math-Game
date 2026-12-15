@@ -12,4 +12,4 @@ Honey found in ancient Egyptian tombs was still edible. 3 science secrets, commo
 المصادر / Sources: National Honey Board (honey.com) · NASA HoneyBeeNet · Canadian Honey Council · WSU Ask Dr. Universe · Discover Magazine
 الآية: النحل ٦٩ — الحديث: البخاري ٦٤٦٤، مسلم ٧٨٣
 
-Status: visuals done, voice pending (ElevenLabs credits).
+التلاوة: الشيخ مشاري راشد العفاسي (Quran.com)
