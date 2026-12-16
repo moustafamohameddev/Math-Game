@@ -53,12 +53,13 @@ if SOFT:
     notes=[392.0,440.0,329.6,293.7]   # G A E D — pentatonic, calm
     bells=[bell(f) for f in notes]; lowbell=bell(196.0,5.0)
     shs=lp(shim.copy(),0.25)
+    tt=np.arange(int(0.9*SR))/SR; fq=58*np.exp(-tt*0.6)   # soft felt pulse, non-musical
+    thum=(np.sin(2*np.pi*np.cumsum(fq)/SR)*np.clip(tt/0.04,0,1)*np.exp(-tt/0.28)).astype(np.float32)
     for k in range(N):
         e=LEAD+reps[k]['e']; mile=(k+1)%11==0
-        put(fx,bells[k%4],e+0.05,db(-35))
-        put(fx,shs,e+0.15,db(-36))
-        if mile: put(fx,lowbell,e+0.05,db(-29))
-    fx=reverb(fx,3.2,.55)
+        put(fx,thum,e+0.03,db(-29 if not mile else -25))
+        put(fx,shs,e+0.08,db(-31 if not mile else -26))
+    fx=reverb(fx,2.4,.35)
 for k in (range(N) if not SOFT else []):
     e=LEAD+reps[k]['e']; mile=(k+1)%11==0
     put(fx,tink[k%3],e+0.02,db(-15 if not mile else -12))
@@ -71,14 +72,14 @@ for k in (range(N) if not SOFT else []):
 t=np.arange(L)/SR
 drone=(np.sin(2*np.pi*49*t)+0.5*np.sin(2*np.pi*98*t))*(0.8+0.2*np.sin(2*np.pi*0.1*t))
 bed+=drone.astype(np.float32)*db(-31 if not SOFT else -34)
-if SOFT:
+if False:
     pad=sum(a*np.sin(2*np.pi*f*t+ph) for f,a,ph in ((98,1,0),(146.8,.6,1),(196,.5,2),(246.9,.25,3)))*(0.75+0.25*np.sin(2*np.pi*0.05*t))
     bed+=lp(pad.astype(np.float32),0.05)*db(-30)*np.clip(t/4,0,1)
 cand=load('sfx/fs-651861.mp3'); cand=np.tile(cand,int(np.ceil(L/len(cand))))[:L]
-bed+=cand*db(-8 if not SOFT else -13)*np.clip(t/3,0,1)          # candle wick crackle (source is quiet)
+bed+=cand*db(-8)*np.clip(t/3,0,1)*(0 if SOFT else 1)          # candle wick crackle (source is quiet)
 bowl=load('sfx/fs-48325.mp3'); bowl=np.tile(bowl,int(np.ceil(L/len(bowl))))[:L]
 bowlg=db(-34)+ (db(-24)-db(-34))*np.clip((t-OUT0)/2,0,1)
-bed+=bowl*bowlg
+bed+=bowl*bowlg*(0 if SOFT else 1)
 birds=load('sfx/fs-624015.mp3'); bb=np.zeros(L,np.float32); put(bb,birds,TOTAL-len(birds)/SR if len(birds)/SR<45 else TOTAL-45)
 bed+=bb*db(-22)*np.clip((t-(LAST-35))/20,0,1)
 sw=load('sfx/fs-521052.mp3'); put(fx,fade(sw,0.01,0.4),OUT0-0.4,db(-20)); put(fx,fade(sw,0.01,0.4),OUT1-0.4,db(-22))
