@@ -1,0 +1,8 @@
+# Sound effects (all Creative Commons 0, freesound.org)
+- fs-198385 — "ANI - Cocktail Glass - Hard 1a" by ani_music (count tink)
+- fs-361704 — "Shimmer glass" by Dasgoat (gold heal shimmer)
+- fs-398661 — "Chime.wav" by Psykoosiossi (milestones 11/22/33)
+- fs-651861 — "Wood Wick Candle.wav" by SlowMoManVL (candle bed)
+- fs-48325 — "SingingBowl.wav" by Monkay (bowl bed / outro)
+- fs-624015 — birds at dawn (from matar-v2 episode)
+- fs-521052 — soft whoosh by Alex_hears_things (outro transitions)

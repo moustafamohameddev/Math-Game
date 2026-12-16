@@ -142,12 +142,12 @@ function lamp(t, p, fl) {
     for (let i = 0; i < 10; i++) { const q = cr.pts[Math.floor(r() * cr.pts.length)], a = r() * 6.28, d = eout(k) * (20 + r() * 50);
       ctx.fillStyle = `rgba(255,225,150,${(1 - k) * .9})`; ctx.beginPath(); ctx.arc(q[0] + Math.cos(a) * d, q[1] + Math.sin(a) * d - k * 30, 2.5, 0, 6.28); ctx.fill(); } } }
 }
-function flame(t, fl, pulse) {
+function flame(t, fl, pulse, sc = 1) {
   if (fl <= 0) return;
-  const [x, y] = WICK, s = (0.45 + 0.75 * fl) * (1 + .12 * pulse), fk = 1 + .05 * Math.sin(t * 17) + .04 * Math.sin(t * 7.3);
+  const [x, y] = WICK, s = sc * (0.45 + 0.75 * fl) * (1 + .12 * pulse), fk = 1 + .05 * Math.sin(t * 17) + .04 * Math.sin(t * 7.3);
   // halo
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const R = (140 + 360 * fl) * (1 + .1 * pulse), hg = ctx.createRadialGradient(x, y - 60 * s, 5, x, y - 60 * s, R);
+  const R = sc * (140 + 360 * fl) * (1 + .1 * pulse), hg = ctx.createRadialGradient(x, y - 60 * s, 5, x, y - 60 * s, R);
   hg.addColorStop(0, `rgba(255,190,100,${.45 * fl + .15 * pulse})`); hg.addColorStop(.35, `rgba(255,150,70,${.16 * fl})`); hg.addColorStop(1, 'rgba(255,150,70,0)');
   ctx.fillStyle = hg; ctx.fillRect(x - R, y - 60 * s - R, R * 2, R * 2); ctx.restore();
   // body of the flame
@@ -209,7 +209,44 @@ function outro(t) {
     text(E.en, 540, 572, 'italic 400 32px Amiri', 'rgba(246,241,231,.85)', 'center', 'ltr', b); }
 }
 
+// ---------- Blender background mode (EP.bg = folder with s00..s33.jpg + wick.json) ----------
+let BG = null, BGW = null;
+if (EP.bg) {
+  BG = []; const base = EPDIR + '/' + EP.bg + '/';
+  window.READY = Promise.all([...Array(N + 1).keys()].map(i => new Promise(res => { const im = new Image(); im.onload = res; im.onerror = res; im.src = base + 's' + String(i).padStart(2, '0') + '.jpg'; BG[i] = im; })));
+  BGW = EP.wick;
+}
+function sceneBG(t) {
+  const p = progAt(t), c = countAt(t);
+  const fl = c === 0 ? eout(seg(t, REPS[0].e - .2, REPS[0].e + .6)) * .3 : lerp(.3, 1, p);
+  const lastE = c > 0 ? REPS[c - 1].e : -9, pulse = c > 0 ? 1 - eout(seg(t, lastE, lastE + .8)) : 0;
+  const z = lerp(1.0, 1.08, eio(seg(t, 0, TOTAL))), cx = 540, cy = 1240;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+  const prev = Math.max(0, c - 1), k = c > 0 ? eout(seg(t, lastE, lastE + .8)) : 1;
+  ctx.globalAlpha = 1; ctx.drawImage(BG[c > 0 ? prev : 0], 0, 0, W, H);
+  if (c > 0 && k < 1) { ctx.globalAlpha = k; ctx.drawImage(BG[c], 0, 0, W, H); ctx.globalAlpha = 1; }
+  else if (c > 0) ctx.drawImage(BG[c], 0, 0, W, H);
+  // soften the horizon line with a thin band of haze
+  { const hy = EP.horizon ?? 770, pp = eio(p), hr = lerp(22, 215, pp) | 0, hgc = lerp(26, 150, pp) | 0, hb = lerp(48, 105, pp) | 0;
+    const hg = ctx.createLinearGradient(0, hy - 90, 0, hy + 90); hg.addColorStop(0, `rgba(${hr},${hgc},${hb},0)`); hg.addColorStop(.5, `rgba(${hr},${hgc},${hb},.55)`); hg.addColorStop(1, `rgba(${hr},${hgc},${hb},0)`);
+    ctx.fillStyle = hg; ctx.fillRect(-100, hy - 90, W + 200, 180); }
+  // gold bloom + rising sparks where the newest crack healed (healing travels spout -> handle)
+  if (c > 0 && c <= N) { const q = seg(t, lastE, lastE + 1.3); if (q < 1) {
+    const hx = lerp(330, 860, (c - 1) / (N - 1)), hy = 1265;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(hx, hy, 4, hx, hy, 200); g.addColorStop(0, `rgba(255,200,110,${.42 * (1 - q)})`); g.addColorStop(1, 'rgba(255,200,110,0)');
+    ctx.fillStyle = g; ctx.fillRect(hx - 200, hy - 200, 400, 400);
+    const r = rng(c * 31); for (let i = 0; i < 16; i++) { const a = r() * 6.28, d = eout(q) * (30 + r() * 90), x = hx + Math.cos(a) * d * 1.4, y = hy + Math.sin(a) * d * .5 - q * (60 + r() * 80);
+      ctx.fillStyle = `rgba(255,226,150,${(1 - q) * .95})`; ctx.beginPath(); ctx.arc(x, y, 1.6 + r() * 2.4, 0, 6.28); ctx.fill(); }
+    ctx.restore(); } }
+  if (BGW) { WICK[0] = BGW[0]; WICK[1] = BGW[1]; }
+  flame(t, fl, pulse, EP.flameScale ?? .5);
+  ctx.restore();
+  const v = ctx.createRadialGradient(540, 1150, 450, 540, 1150, 1300); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  const tg = ctx.createLinearGradient(0, 0, 0, 820); tg.addColorStop(0, 'rgba(4,6,12,.5)'); tg.addColorStop(1, 'rgba(4,6,12,0)'); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 820);
+}
 function scene(t) {
+  if (BG) return sceneBG(t);
   const p = progAt(t), c = countAt(t);
   const fl = c === 0 ? eout(seg(t, REPS[0].e - .2, REPS[0].e + .6)) * .3 : lerp(.3, 1, p);
   const lastE = c > 0 ? REPS[c - 1].e : -9, pulse = c > 0 ? 1 - eout(seg(t, lastE, lastE + .8)) : 0;
